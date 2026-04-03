@@ -1,0 +1,91 @@
+CREATE TABLE IF NOT EXISTS student_resumes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL UNIQUE,
+  full_name VARCHAR(150) NOT NULL,
+  email VARCHAR(150) NOT NULL,
+  phone VARCHAR(20) DEFAULT NULL,
+  linkedin_url VARCHAR(255) DEFAULT NULL,
+  github_url VARCHAR(255) DEFAULT NULL,
+  portfolio_url VARCHAR(255) DEFAULT NULL,
+  objective TEXT DEFAULT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS resume_education (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  resume_id INT NOT NULL,
+  institution_name VARCHAR(255) NOT NULL,
+  degree VARCHAR(150) NOT NULL,
+  specialization VARCHAR(150) DEFAULT NULL,
+  start_year VARCHAR(10) DEFAULT NULL,
+  end_year VARCHAR(10) DEFAULT NULL,
+  cgpa_percentage VARCHAR(20) DEFAULT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (resume_id) REFERENCES student_resumes(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS resume_skills (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  resume_id INT NOT NULL,
+  skill_name VARCHAR(120) NOT NULL,
+  skill_type VARCHAR(80) DEFAULT 'TECHNICAL',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (resume_id) REFERENCES student_resumes(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS resume_projects (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  resume_id INT NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  description TEXT NOT NULL,
+  tech_stack VARCHAR(255) DEFAULT NULL,
+  github_url VARCHAR(255) DEFAULT NULL,
+  live_url VARCHAR(255) DEFAULT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (resume_id) REFERENCES student_resumes(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS resume_experience (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  resume_id INT NOT NULL,
+  company_name VARCHAR(255) NOT NULL,
+  role VARCHAR(150) NOT NULL,
+  start_date VARCHAR(30) DEFAULT NULL,
+  end_date VARCHAR(30) DEFAULT NULL,
+  description TEXT DEFAULT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (resume_id) REFERENCES student_resumes(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS resume_certifications (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  resume_id INT NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  provider VARCHAR(150) DEFAULT NULL,
+  year VARCHAR(10) DEFAULT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (resume_id) REFERENCES student_resumes(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS resume_achievements (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  resume_id INT NOT NULL,
+  achievement_text TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (resume_id) REFERENCES student_resumes(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS resume_scores (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  resume_id INT NOT NULL,
+  user_id INT NOT NULL,
+  ats_score DECIMAL(5,2) NOT NULL DEFAULT 0,
+  score_label VARCHAR(50) NOT NULL,
+  missing_sections TEXT,
+  weak_areas TEXT,
+  keyword_suggestions TEXT,
+  feedback TEXT,
+  analyzed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (resume_id) REFERENCES student_resumes(id) ON DELETE CASCADE
+);
