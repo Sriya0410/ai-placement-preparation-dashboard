@@ -1,0 +1,447 @@
+.studentDashboardPage {
+  min-height: 100vh;
+  padding: 28px 20px 40px;
+  background:
+    radial-gradient(circle at top left, rgba(124, 58, 237, 0.14), transparent 28%),
+    radial-gradient(circle at top right, rgba(34, 197, 94, 0.10), transparent 30%),
+    linear-gradient(180deg, #07112a 0%, #0a1736 100%);
+  color: #eaf1ff;
+}
+
+.dashboardHeroCard,
+.dashboardStatCard,
+.dashboardPanel,
+.quickLinkCard,
+.heroScoreCard,
+.scoreCardMini,
+.progressMiniCard {
+  background: rgba(9, 18, 45, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+.dashboardHeroCard {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 22px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.dashboardEyebrow {
+  margin: 0 0 10px;
+  color: #8b5cf6;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dashboardHeroLeft h1 {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.1;
+  color: #f8fbff;
+}
+
+.dashboardSubtext {
+  margin: 14px 0 0;
+  max-width: 760px;
+  color: #9eb0d0;
+  line-height: 1.7;
+}
+
+.dashboardHeroActions {
+  display: flex;
+  gap: 14px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.heroPrimaryBtn,
+.heroSecondaryBtn,
+.panelLinkBtn {
+  text-decoration: none;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-weight: 700;
+  transition: 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heroPrimaryBtn {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  color: white;
+}
+
+.heroSecondaryBtn {
+  background: rgba(255, 255, 255, 0.06);
+  color: #eaf1ff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.panelLinkBtn {
+  background: transparent;
+  color: #c4b5fd;
+  border: 1px solid rgba(196, 181, 253, 0.28);
+}
+
+.heroPrimaryBtn:hover,
+.heroSecondaryBtn:hover,
+.panelLinkBtn:hover,
+.quickLinkCard:hover {
+  transform: translateY(-1px);
+}
+
+.dashboardHeroRight {
+  display: flex;
+  align-items: stretch;
+}
+
+.heroScoreCard {
+  width: 100%;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.heroScoreCard span {
+  display: block;
+  color: #8ea5cb;
+  font-size: 13px;
+}
+
+.heroScoreCard strong {
+  display: block;
+  font-size: 54px;
+  line-height: 1;
+  margin: 12px 0 10px;
+  color: #ffffff;
+}
+
+.heroScoreCard small {
+  color: #c4b5fd;
+  font-weight: 700;
+}
+
+.dashboardStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.dashboardStatCard {
+  padding: 22px;
+}
+
+.statLabel {
+  display: block;
+  color: #8ea5cb;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.dashboardStatCard strong {
+  display: block;
+  font-size: 28px;
+  color: #ffffff;
+}
+
+.dashboardStatCard small {
+  display: block;
+  margin-top: 8px;
+  color: #9eb0d0;
+  line-height: 1.5;
+}
+
+.dashboardExtraGrid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.streakCard {
+  padding: 22px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(34, 197, 94, 0.12));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.streakCard strong {
+  display: block;
+  font-size: 34px;
+  color: #ffffff;
+}
+
+.streakCard span {
+  display: block;
+  margin-top: 8px;
+  color: #c7d2fe;
+}
+
+.dashboardProgressSection {
+  margin-bottom: 24px;
+}
+
+.progressGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.progressMiniCard {
+  padding: 20px;
+  border-radius: 20px;
+}
+
+.progressMiniCard span {
+  display: block;
+  color: #8ea5cb;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.progressMiniCard strong {
+  display: block;
+  font-size: 26px;
+  color: #ffffff;
+}
+
+.dashboardMainGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 22px;
+}
+
+.dashboardPanel {
+  padding: 24px;
+}
+
+.dashboardPanel.large {
+  min-height: 100%;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.panelHeader h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #f8fbff;
+}
+
+.panelHeader p {
+  margin: 6px 0 0;
+  color: #93a7c8;
+  font-size: 14px;
+}
+
+.emptyBox {
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #dce8ff;
+}
+
+.inlineBtn {
+  margin-top: 14px;
+}
+
+.predictionTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.statusBadge.notReady {
+  background: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+}
+
+.statusBadge.moderatelyReady {
+  background: rgba(250, 204, 21, 0.14);
+  color: #fde68a;
+}
+
+.statusBadge.placementReady {
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+}
+
+.scoreCardMini {
+  padding: 16px 18px;
+  min-width: 190px;
+}
+
+.scoreCardMini span {
+  display: block;
+  font-size: 12px;
+  color: #8ea5cb;
+}
+
+.scoreCardMini strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 24px;
+  color: #ffffff;
+}
+
+.predictionBlocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.predictionBlock {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.predictionBlock h3 {
+  margin: 0 0 12px;
+  color: #ffffff;
+}
+
+.chipGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chipDanger {
+  background: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+}
+
+.mutedText {
+  margin: 0;
+  color: #9eb0d0;
+  line-height: 1.6;
+}
+
+.recommendList {
+  margin: 0;
+  padding-left: 18px;
+  color: #dfe7f7;
+}
+
+.recommendList li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.dashboardSideStack {
+  display: grid;
+  gap: 20px;
+}
+
+.quickLinks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quickLinkCard {
+  padding: 18px;
+  text-decoration: none;
+  color: inherit;
+  min-height: 110px;
+}
+
+.quickLinkCard strong {
+  display: block;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.quickLinkCard span {
+  display: block;
+  color: #9eb0d0;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+@media (max-width: 1180px) {
+  .dashboardHeroCard,
+  .dashboardStatsGrid,
+  .dashboardMainGrid,
+  .dashboardExtraGrid,
+  .predictionBlocks,
+  .progressGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .quickLinks {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .studentDashboardPage {
+    padding: 18px 12px 28px;
+  }
+
+  .dashboardHeroCard,
+  .dashboardStatCard,
+  .dashboardPanel,
+  .quickLinkCard,
+  .heroScoreCard,
+  .scoreCardMini,
+  .progressMiniCard {
+    border-radius: 18px;
+  }
+
+  .dashboardHeroCard,
+  .dashboardStatCard,
+  .dashboardPanel {
+    padding: 18px;
+  }
+
+  .dashboardHeroLeft h1 {
+    font-size: 30px;
+  }
+
+  .heroScoreCard strong {
+    font-size: 44px;
+  }
+}

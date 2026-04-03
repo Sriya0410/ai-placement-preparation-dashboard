@@ -1,0 +1,381 @@
+:root {
+  --admin-surface: #0d1430;
+  --admin-surface-2: #121b3d;
+  --admin-border: rgba(255, 255, 255, 0.1);
+  --admin-border-strong: rgba(255, 255, 255, 0.16);
+  --admin-text: rgba(255, 255, 255, 0.92);
+  --admin-muted: rgba(255, 255, 255, 0.7);
+  --admin-accent: #ec4899;
+  --admin-accent-2: #8b5cf6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  background: var(--admin-surface);
+}
+
+/* =====================
+   PAGE OUTER WRAPPER
+===================== */
+
+.adminShell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(236, 72, 153, 0.1), transparent 20%),
+    radial-gradient(circle at bottom left, rgba(139, 92, 246, 0.12), transparent 24%),
+    var(--admin-surface);
+  padding: 14px;
+  isolation: isolate;
+}
+
+/* =====================
+   MAIN LAYOUT
+===================== */
+
+.adminShellLayout {
+  height: calc(100vh - 28px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.adminTopbarWrap {
+  flex: 0 0 auto;
+}
+
+.adminPageBody {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.adminContentWrap {
+  min-height: 100%;
+}
+
+/* =====================
+   TOPBAR
+===================== */
+
+.adminTopbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 18px;
+  background: rgba(13, 20, 48, 0.85);
+  border: 1px solid var(--admin-border);
+  border-radius: 18px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(14px);
+}
+
+.adminTopbarRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.adminHamburger {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--admin-border);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  transition: 0.25s ease;
+}
+
+.adminHamburger:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--admin-border-strong);
+  transform: scale(1.05);
+}
+
+.adminHamburger span {
+  width: 18px;
+  height: 2px;
+  background: white;
+  border-radius: 999px;
+}
+
+.adminTopTitle {
+  flex: 1;
+  text-align: center;
+  font-weight: 900;
+  color: var(--admin-text);
+  font-size: 22px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 12px rgba(236, 72, 153, 0.35);
+}
+
+.adminTopRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--admin-border);
+  padding: 8px 14px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.adminWelcomeText {
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+.adminWelcomeName {
+  font-weight: 800;
+  color: var(--admin-text);
+  font-size: 14px;
+}
+
+/* =====================
+   SIDEBAR
+===================== */
+
+.adminSidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 300px;
+  padding: 18px;
+  background: linear-gradient(180deg, #0a1028 0%, #0d1430 100%);
+  border-right: 1px solid var(--admin-border);
+  transform: translateX(-110%);
+  transition: transform 0.3s ease;
+  z-index: 5000;
+  box-shadow: 20px 0 60px rgba(0, 0, 0, 0.5);
+}
+
+.adminSidebar.open {
+  transform: translateX(0);
+}
+
+.adminSidebarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.adminSidebarBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  color: var(--admin-text);
+  font-size: 16px;
+}
+
+.adminBrandDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--admin-accent), var(--admin-accent-2));
+  box-shadow: 0 0 16px rgba(236, 72, 153, 0.9);
+}
+
+.adminCloseBtn {
+  border: 1px solid var(--admin-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: white;
+  border-radius: 12px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.adminCloseBtn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: rotate(90deg);
+}
+
+.adminSidebarNav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+  overflow-y: auto;
+  height: calc(100vh - 120px);
+}
+
+.adminSidebarNav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.adminSidebarNav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+.adminNavSectionLabel {
+  margin: 8px 0 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7f92b5;
+}
+
+.adminNavDivider {
+  height: 1px;
+  margin: 14px 0;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.adminNavItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #c9d6ee;
+  font-weight: 600;
+  border: 1px solid var(--admin-border);
+  background: rgba(255, 255, 255, 0.03);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.adminNavItem:hover {
+  background: rgba(79, 124, 255, 0.12);
+  color: #ffffff;
+  transform: translateX(2px);
+  border-color: var(--admin-border-strong);
+}
+
+.adminNavItem.active {
+  background: linear-gradient(
+    135deg,
+    rgba(79, 124, 255, 0.18),
+    rgba(109, 93, 252, 0.18)
+  );
+  color: #ffffff;
+  border: 1px solid rgba(104, 132, 255, 0.24);
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.15);
+}
+
+.adminSidebarLogout {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #fecaca;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.adminSidebarLogout:hover {
+  background: rgba(239, 68, 68, 0.18);
+  transform: translateY(-1px);
+}
+
+/* =====================
+   BACKDROP
+===================== */
+
+.adminBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 4500;
+}
+
+.adminBackdrop.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =====================
+   CONTENT HELPERS
+===================== */
+
+.adminCard {
+  border: 1px solid var(--admin-border);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 18px;
+  padding: 16px;
+  margin-top: 14px;
+  color: var(--admin-text);
+}
+
+.adminMuted {
+  color: var(--admin-muted);
+}
+
+/* =====================
+   DESKTOP
+===================== */
+
+@media (min-width: 1100px) {
+  .adminShell {
+    padding-left: 14px;
+  }
+
+  .adminSidebar {
+    transform: translateX(-110%);
+  }
+
+  .adminSidebar.open {
+    transform: translateX(0);
+  }
+
+  .adminBackdrop {
+    display: none;
+  }
+}
+
+/* =====================
+   MOBILE
+===================== */
+
+@media (max-width: 768px) {
+  .adminTopTitle {
+    font-size: 18px;
+  }
+
+  .adminWelcomeText {
+    display: none;
+  }
+
+  .adminWelcomeName {
+    font-size: 13px;
+  }
+
+  .adminPageBody {
+    padding-top: 12px;
+  }
+
+  .adminSidebar {
+    width: 86%;
+    max-width: 320px;
+  }
+}

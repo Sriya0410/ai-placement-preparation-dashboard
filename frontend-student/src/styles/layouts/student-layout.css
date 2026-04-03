@@ -1,0 +1,368 @@
+:root{
+  --student-surface: #0d1430;
+  --student-surface-2: #121b3d;
+  --border: rgba(255,255,255,.10);
+  --border-strong: rgba(255,255,255,.16);
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.70);
+  --accent: #7c5cff;
+  --accent-2: #2f65ff;
+}
+
+*{
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root{
+  margin: 0;
+  min-height: 100%;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  background: var(--student-surface);
+}
+
+/* =====================
+   PAGE OUTER WRAPPER
+===================== */
+
+.studentShell{
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(124,92,255,.10), transparent 20%),
+    radial-gradient(circle at bottom left, rgba(47,101,255,.12), transparent 24%),
+    var(--student-surface);
+  padding: 14px;
+  isolation: isolate;
+}
+
+/* =====================
+   MAIN LAYOUT
+===================== */
+
+.studentShellLayout{
+  height: calc(100vh - 28px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.studentTopbarWrap{
+  flex: 0 0 auto;
+}
+
+.studentPageBody{
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* =====================
+   TOPBAR
+===================== */
+
+.studentTopbar{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 18px;
+  background: rgba(13,20,48,.85);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 15px 35px rgba(0,0,0,.4);
+  backdrop-filter: blur(14px);
+}
+
+.topbarRow{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.hamburger{
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  transition: .25s ease;
+}
+
+.hamburger:hover{
+  background: rgba(255,255,255,.08);
+  border-color: var(--border-strong);
+  transform: scale(1.05);
+}
+
+.hamburger span{
+  width: 18px;
+  height: 2px;
+  background: white;
+  border-radius: 999px;
+}
+
+.topTitle{
+  flex: 1;
+  text-align: center;
+  font-weight: 900;
+  color: var(--text);
+  font-size: 22px;
+  letter-spacing: .5px;
+  text-shadow: 0 2px 12px rgba(124,92,255,.4);
+}
+
+.topRight{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  background: rgba(255,255,255,.05);
+}
+
+.welcomeText{
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.welcomeName{
+  font-weight: 800;
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* =====================
+   SIDEBAR
+===================== */
+
+.sidebar{
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 300px;
+  padding: 18px;
+  background: linear-gradient(180deg, #0a1028 0%, #0d1430 100%);
+  border-right: 1px solid var(--border);
+  transform: translateX(-110%);
+  transition: transform .3s ease;
+  z-index: 5000;
+  box-shadow: 20px 0 60px rgba(0,0,0,.5);
+}
+
+.sidebar.open{
+  transform: translateX(0);
+}
+
+.sidebarHeader{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.sidebarBrand{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.brandDot{
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 16px rgba(124,92,255,.9);
+}
+
+.closeBtn{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.04);
+  color: white;
+  border-radius: 12px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.closeBtn:hover{
+  background: rgba(255,255,255,.08);
+  transform: rotate(90deg);
+}
+
+.sidebarNav{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+  overflow-y: auto;
+  height: calc(100vh - 120px);
+}
+
+.sidebarNav::-webkit-scrollbar{
+  width: 6px;
+}
+
+.sidebarNav::-webkit-scrollbar-thumb{
+  background: rgba(255,255,255,.12);
+  border-radius: 999px;
+}
+
+.navSectionLabel{
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-top: 12px;
+  font-weight: 800;
+}
+
+.navDivider{
+  height: 1px;
+  background: rgba(255,255,255,.08);
+  margin: 8px 0;
+}
+
+.navItem{
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  transition: .25s ease;
+}
+
+.navItem:hover{
+  background: rgba(255,255,255,.08);
+  border-color: var(--border-strong);
+  transform: translateX(4px);
+}
+
+.navItem.active{
+  background: linear-gradient(90deg, rgba(124,92,255,.3), rgba(47,101,255,.3));
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(124,92,255,.3);
+}
+
+.sidebarLogout{
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  color: white;
+  font-weight: 900;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.sidebarLogout:hover{
+  background: rgba(255,255,255,.08);
+  transform: translateY(-2px);
+}
+
+/* =====================
+   BACKDROP
+===================== */
+
+.backdrop{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+  z-index: 4500;
+}
+
+.backdrop.show{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =====================
+   COMMON CARD
+===================== */
+
+.card{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  border-radius: 18px;
+  padding: 16px;
+  margin-top: 14px;
+  color: var(--text);
+}
+
+.muted{
+  color: var(--muted);
+}
+
+/* =====================
+   DESKTOP
+===================== */
+
+@media (min-width: 1100px){
+  .studentShell{
+    padding-left: 14px;
+  }
+
+  .sidebar{
+    transform: translateX(-110%);
+  }
+
+  .sidebar.open{
+    transform: translateX(0);
+  }
+
+  .backdrop{
+    display: none;
+  }
+}
+
+/* =====================
+   MOBILE
+===================== */
+
+@media (max-width: 768px){
+  .topTitle{
+    font-size: 18px;
+  }
+
+  .welcomeText{
+    display: none;
+  }
+
+  .welcomeName{
+    font-size: 13px;
+  }
+
+  .studentPageBody{
+    padding-top: 12px;
+  }
+
+  .sidebar{
+    width: 86%;
+    max-width: 320px;
+  }
+}

@@ -1,0 +1,393 @@
+.communicationPage,
+.mockInterviewPage,
+.dashboardPage,
+.adminInterviewQuestionsPage,
+.adminInterviewResultsPage {
+  min-height: 100%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #eef2ff;
+  box-sizing: border-box;
+}
+
+.premiumHero,
+.dashboardHero,
+.adminHero {
+  background: linear-gradient(135deg, rgba(42, 59, 142, 0.9), rgba(98, 35, 132, 0.82));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+}
+
+.heroEyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 12px;
+  color: #c7d2fe;
+}
+
+.premiumHero h1,
+.dashboardHero h1,
+.adminHero h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.heroText {
+  margin-top: 12px;
+  max-width: 760px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.7;
+}
+
+.glass,
+.panel {
+  background: rgba(13, 20, 45, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+}
+
+.panel {
+  padding: 22px;
+}
+
+.panel h2 {
+  margin: 0 0 18px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.panel h3,
+.panel h4 {
+  margin-top: 0;
+  color: #f8fafc;
+}
+
+.heroStatsGrid,
+.dashboardCards,
+.miniCards {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.statCard,
+.dashboardCard,
+.miniCard {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.statCard span,
+.dashboardCard span,
+.miniCard span {
+  display: block;
+  color: #cbd5e1;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.statCard strong,
+.dashboardCard strong,
+.miniCard strong,
+.bigScore,
+.resultHeroScore {
+  font-size: 30px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.commGrid,
+.mockTopGrid,
+.dashboardBottomGrid,
+.adminQuestionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.commForm,
+.adminQuestionForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.commForm label,
+.adminQuestionForm label,
+.formGrid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #dbe4ff;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.formGrid {
+  display: grid;
+  gap: 16px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  outline: none;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+.darkSelect {
+  background: rgba(10, 16, 40, 0.95) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.darkSelect option {
+  background: #0b1430;
+  color: #ffffff;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(124, 58, 237, 0.7);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.primaryBtn,
+.secondaryBtn,
+.dangerBtn,
+.logoutBtn,
+.adminLogoutBtn {
+  border: none;
+  cursor: pointer;
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-weight: 700;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.primaryBtn:hover,
+.secondaryBtn:hover,
+.dangerBtn:hover,
+.logoutBtn:hover,
+.adminLogoutBtn:hover {
+  transform: translateY(-1px);
+}
+
+.primaryBtn:disabled,
+.secondaryBtn:disabled,
+.dangerBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.primaryBtn {
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  color: #ffffff;
+}
+
+.secondaryBtn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.dangerBtn,
+.logoutBtn,
+.adminLogoutBtn {
+  background: rgba(239, 68, 68, 0.9);
+  color: #ffffff;
+}
+
+.continueBtn {
+  min-width: 110px;
+}
+
+.inputMetaRow,
+.badgeRow,
+.btnRow,
+.questionHead,
+.sectionTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.scoreGrid,
+.twoColInfo,
+.formGrid.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.scoreGrid > div,
+.twoColInfo > div,
+.feedbackCard,
+.emptyCard,
+.questionCard,
+.adminQuestionCard,
+.readinessTag {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.scoreBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bigScore,
+.resultHeroScore {
+  text-align: center;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.questionList,
+.questionListAdmin {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.questionCard h3,
+.adminQuestionCard h3 {
+  margin: 10px 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.feedbackCard p,
+.emptyCard,
+.twoColInfo p,
+.questionCard p,
+.adminQuestionCard p {
+  margin: 0;
+  line-height: 1.7;
+  color: #dbe4ff;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 95px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.activeBadge {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.completedBadge {
+  background: rgba(34, 197, 94, 0.16);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.pendingBadge {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.completedText {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.historyTableWrap {
+  overflow-x: auto;
+}
+
+.premiumTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.premiumTable th,
+.premiumTable td {
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.premiumTable th {
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+.premiumTable td {
+  color: #dbe4ff;
+}
+
+.nextActionList {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+@media (max-width: 980px) {
+  .commGrid,
+  .mockTopGrid,
+  .dashboardBottomGrid,
+  .adminQuestionGrid,
+  .scoreGrid,
+  .twoColInfo,
+  .formGrid.two {
+    grid-template-columns: 1fr;
+  }
+
+  .premiumHero h1,
+  .dashboardHero h1,
+  .adminHero h1 {
+    font-size: 28px;
+  }
+}

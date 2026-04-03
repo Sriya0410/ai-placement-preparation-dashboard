@@ -1,0 +1,397 @@
+.solveProblemPage {
+  min-height: 100%;
+  padding: 24px;
+  background:
+    radial-gradient(circle at top left, rgba(82, 109, 255, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(20, 184, 166, 0.14), transparent 24%),
+    linear-gradient(180deg, #0b1120 0%, #111827 100%);
+  color: #e5eefc;
+}
+
+.solveTopNav {
+  max-width: 1450px;
+  margin: 0 auto 18px;
+}
+
+.backBtn,
+.viewSubmissionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #dbe8ff;
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
+
+.backBtn:hover,
+.viewSubmissionBtn:hover {
+  color: #ffffff;
+  transform: translateX(-2px);
+}
+
+.solveGrid {
+  max-width: 1450px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.solveCard {
+  background: rgba(14, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(14px);
+  height: 100%;
+}
+
+.problemPanel,
+.editorPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  min-height: 780px;
+}
+
+.solveEyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8fb3ff;
+  font-weight: 700;
+}
+
+.problemPanel h1,
+.editorPanel h2,
+.solveCard h2 {
+  margin: 0;
+  color: #ffffff;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.problemPanel h1 {
+  font-size: 30px;
+}
+
+.editorPanel h2,
+.solveCard h2 {
+  font-size: 22px;
+}
+
+.problemPanel h3,
+.editorPanel h3,
+.solveCard h3 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.problemPanel h4 {
+  margin: 0 0 10px;
+  color: #dbe8ff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.problemPanel p,
+.editorPanel p,
+.solveCard p,
+.problemPanel span,
+.editorPanel span,
+.problemPanel label,
+.editorPanel label {
+  line-height: 1.6;
+}
+
+.solveMeta,
+.problemStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.solveMeta span,
+.problemStats span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(79, 124, 255, 0.1);
+  border: 1px solid rgba(104, 132, 255, 0.22);
+  color: #dbe8ff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sectionBlock {
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.problemPanel .sectionBlock {
+  flex: 0 0 auto;
+}
+
+.editorTopBar,
+.editorActions,
+.submissionRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.editorTopBar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.editorTopBar select,
+.customInputBox,
+.codeEditor {
+  background: rgba(10, 15, 29, 0.9);
+  color: #e5eefc;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.editorTopBar select:focus,
+.customInputBox:focus,
+.codeEditor:focus {
+  border-color: rgba(99, 146, 255, 0.9);
+  box-shadow: 0 0 0 4px rgba(79, 124, 255, 0.12);
+}
+
+.editorTopBar select {
+  min-width: 150px;
+  font-weight: 700;
+}
+
+.codeEditor {
+  width: 100%;
+  height: 300px;
+  min-height: 300px;
+  max-height: 300px;
+  resize: none;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.customInputBox {
+  width: 100%;
+  min-height: 120px;
+  max-height: 180px;
+  resize: vertical;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 14px;
+}
+
+.editorActions {
+  flex-wrap: wrap;
+}
+
+.runBtn,
+.submitBtn {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+.runBtn:hover,
+.submitBtn:hover {
+  transform: translateY(-1px);
+  opacity: 0.96;
+}
+
+.runBtn:disabled,
+.submitBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.runBtn {
+  background: linear-gradient(135deg, #4f7cff, #6d5dfc);
+  color: #ffffff;
+}
+
+.submitBtn {
+  background: linear-gradient(135deg, #14b8a6, #22c55e);
+  color: #04130a;
+}
+
+.bottomConsoleGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.testCaseCard,
+.submissionCard {
+  background: rgba(11, 18, 32, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 16px;
+  padding: 15px;
+  margin-top: 12px;
+}
+
+.testCaseCard:first-child,
+.submissionCard:first-child {
+  margin-top: 0;
+}
+
+.submissionCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.submissionLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.submissionVerdict {
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.submissionMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #a9b7d3;
+  font-size: 13px;
+}
+
+.submissionScore {
+  background: rgba(79, 124, 255, 0.14);
+  color: #dbe8ff;
+  border: 1px solid rgba(104, 132, 255, 0.22);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.runResultBox {
+  min-height: 180px;
+  max-height: 240px;
+  overflow: auto;
+}
+
+pre {
+  margin: 0;
+  background: rgba(10, 15, 29, 0.95);
+  color: #e5eefc;
+  padding: 14px;
+  border-radius: 14px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: Consolas, Monaco, monospace;
+  line-height: 1.6;
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.solveCard > p {
+  margin: 10px 0;
+  color: #c7d3ea;
+  font-size: 14px;
+}
+
+.solveCard > p strong {
+  color: #ffffff;
+  margin-right: 8px;
+}
+
+.problemPanel .sectionBlock:last-child,
+.editorPanel .sectionBlock:last-child {
+  margin-bottom: 0;
+}
+
+.editorPanel > .sectionBlock:last-child {
+  flex: 1;
+  overflow: auto;
+}
+
+@media (max-width: 1100px) {
+  .solveGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .problemPanel,
+  .editorPanel {
+    min-height: auto;
+  }
+
+  .codeEditor {
+    height: 260px;
+    min-height: 260px;
+    max-height: 260px;
+  }
+}
+
+@media (max-width: 700px) {
+  .solveProblemPage {
+    padding: 16px;
+  }
+
+  .solveCard {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .problemPanel h1 {
+    font-size: 24px;
+  }
+
+  .editorTopBar,
+  .editorActions,
+  .submissionCard,
+  .submissionRight {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .editorTopBar select,
+  .runBtn,
+  .submitBtn,
+  .viewSubmissionBtn {
+    width: 100%;
+  }
+
+  .submissionRight {
+    width: 100%;
+  }
+
+  .codeEditor {
+    height: 240px;
+    min-height: 240px;
+    max-height: 240px;
+  }
+}

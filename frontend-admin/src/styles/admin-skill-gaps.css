@@ -1,0 +1,68 @@
+.adminSkillGapPage {
+  padding: 24px;
+  min-height: 100vh;
+  background: #0b1220;
+  color: #e8eefc;
+}
+
+.adminSkillGapHeader {
+  margin-bottom: 24px;
+}
+
+.adminSkillGapSubtitle {
+  color: #9fb0ca;
+  margin-top: 8px;
+}
+
+.adminSkillGapLoading,
+.adminSkillGapError {
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.adminSkillGapStats,
+.adminSkillGapGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.adminSkillGapCard {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.adminSkillGapCard strong {
+  font-size: 28px;
+  display: block;
+  margin-top: 8px;
+}
+
+.adminSkillGapSection {
+  margin-top: 28px;
+}
+
+.adminSkillGapTableWrap {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+.adminSkillGapTable {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.adminSkillGapTable th,
+.adminSkillGapTable td {
+  padding: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: left;
+}
+
+.adminSkillGapTable th {
+  color: #7dd3fc;
+}

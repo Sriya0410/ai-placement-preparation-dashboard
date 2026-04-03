@@ -1,0 +1,160 @@
+.adminInterviewQuestionsPage,
+.adminInterviewResultsPage {
+  min-height: 100%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #eef2ff;
+}
+
+.adminHero {
+  background: linear-gradient(135deg, rgba(42, 59, 142, 0.9), rgba(98, 35, 132, 0.82));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+}
+
+.heroEyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 12px;
+  color: #c7d2fe;
+}
+
+.adminHero h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.15;
+}
+
+.glass,
+.panel {
+  background: rgba(13, 20, 45, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+}
+
+.panel {
+  padding: 22px;
+}
+
+.adminQuestionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.adminQuestionForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formGrid {
+  display: grid;
+  gap: 16px;
+}
+
+.formGrid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.adminQuestionForm label,
+.formGrid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #dbe4ff;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.primaryBtn,
+.secondaryBtn,
+.dangerBtn {
+  border: none;
+  cursor: pointer;
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-weight: 700;
+}
+
+.primaryBtn {
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  color: white;
+}
+
+.secondaryBtn {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+}
+
+.dangerBtn {
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+}
+
+.badgeRow,
+.btnRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.questionListAdmin {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.adminQuestionCard,
+.emptyCard {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.historyTableWrap {
+  overflow-x: auto;
+}
+
+.premiumTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.premiumTable th,
+.premiumTable td {
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+@media (max-width: 980px) {
+  .adminQuestionGrid,
+  .formGrid.two {
+    grid-template-columns: 1fr;
+  }
+}

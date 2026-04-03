@@ -1,0 +1,313 @@
+.adminDashboardPage {
+  min-height: 100vh;
+  padding: 28px 20px 40px;
+  background:
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.14), transparent 28%),
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.10), transparent 30%),
+    linear-gradient(180deg, #07112a 0%, #0a1736 100%);
+  color: #eaf1ff;
+}
+
+.adminDashboardHero,
+.adminStatCard,
+.adminDashboardPanel,
+.adminQuickCard,
+.adminHeroPanel,
+.adminMiniStat,
+.adminHighlightCard {
+  background: rgba(9, 18, 45, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+.adminDashboardHero {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 22px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.adminHeroLeft h1 {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.1;
+  color: #f8fbff;
+}
+
+.adminDashboardEyebrow {
+  margin: 0 0 10px;
+  color: #60a5fa;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.adminDashboardSubtext {
+  margin: 14px 0 0;
+  max-width: 760px;
+  color: #9eb0d0;
+  line-height: 1.7;
+}
+
+.adminDashboardActions {
+  display: flex;
+  gap: 14px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.adminPrimaryBtn,
+.adminSecondaryBtn,
+.adminOutlineBtn {
+  text-decoration: none;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-weight: 700;
+  transition: 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.adminPrimaryBtn {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+}
+
+.adminSecondaryBtn {
+  background: rgba(255, 255, 255, 0.06);
+  color: #eaf1ff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.adminOutlineBtn {
+  background: transparent;
+  color: #93c5fd;
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  margin-top: 16px;
+}
+
+.adminPrimaryBtn:hover,
+.adminSecondaryBtn:hover,
+.adminOutlineBtn:hover {
+  transform: translateY(-1px);
+}
+
+.adminHeroRight {
+  display: grid;
+  gap: 18px;
+}
+
+.adminHeroPanel {
+  padding: 24px;
+}
+
+.adminHeroPanel span {
+  display: block;
+  color: #8ea5cb;
+  font-size: 13px;
+}
+
+.adminHeroPanel strong {
+  display: block;
+  font-size: 38px;
+  margin: 10px 0 8px;
+  color: #ffffff;
+}
+
+.adminHeroPanel small {
+  color: #9eb0d0;
+  line-height: 1.6;
+}
+
+.adminHeroMiniGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.adminMiniStat {
+  padding: 18px;
+}
+
+.adminMiniStat span {
+  display: block;
+  color: #8ea5cb;
+  font-size: 12px;
+}
+
+.adminMiniStat strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 24px;
+  color: #ffffff;
+}
+
+.adminDashboardStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.adminStatCard {
+  padding: 22px;
+}
+
+.adminStatLabel {
+  margin: 0 0 10px;
+  color: #8ea5cb;
+  font-size: 13px;
+}
+
+.adminStatCard h3 {
+  margin: 0;
+  font-size: 30px;
+  color: #ffffff;
+}
+
+.adminStatCard span {
+  display: block;
+  margin-top: 8px;
+  color: #9eb0d0;
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+.adminDashboardContentGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 22px;
+}
+
+.adminDashboardPanel {
+  padding: 24px;
+}
+
+.adminDashboardPanel.large {
+  min-height: 100%;
+}
+
+.adminPanelHeader {
+  margin-bottom: 18px;
+}
+
+.adminPanelHeader h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #f8fbff;
+}
+
+.adminPanelHeader p {
+  margin: 6px 0 0;
+  color: #93a7c8;
+  font-size: 14px;
+}
+
+.adminDashboardQuickGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.adminQuickCard {
+  padding: 22px;
+}
+
+.adminQuickCard h3 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 19px;
+}
+
+.adminQuickCard p {
+  margin: 0;
+  color: #a8bad8;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.adminDashboardSideStack {
+  display: grid;
+  gap: 20px;
+}
+
+.adminHighlightList {
+  display: grid;
+  gap: 16px;
+}
+
+.adminHighlightCard {
+  padding: 18px;
+}
+
+.adminHighlightTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.adminHighlightTop span {
+  color: #dce8ff;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.adminHighlightTop strong {
+  color: #60a5fa;
+  font-size: 16px;
+}
+
+.adminHighlightCard p {
+  margin: 0;
+  color: #9eb0d0;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+@media (max-width: 1180px) {
+  .adminDashboardHero,
+  .adminDashboardStatsGrid,
+  .adminDashboardContentGrid,
+  .adminDashboardQuickGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .adminDashboardPage {
+    padding: 18px 12px 28px;
+  }
+
+  .adminDashboardHero,
+  .adminStatCard,
+  .adminDashboardPanel,
+  .adminQuickCard,
+  .adminHeroPanel,
+  .adminMiniStat,
+  .adminHighlightCard {
+    border-radius: 18px;
+  }
+
+  .adminDashboardHero {
+    padding: 22px;
+  }
+
+  .adminHeroLeft h1 {
+    font-size: 30px;
+  }
+
+  .adminHeroPanel strong {
+    font-size: 32px;
+  }
+
+  .adminHeroMiniGrid {
+    grid-template-columns: 1fr;
+  }
+}

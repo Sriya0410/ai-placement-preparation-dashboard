@@ -1,0 +1,453 @@
+.assessmentPage {
+  min-height: 100%;
+  color: #e8ecf8;
+  padding: 24px;
+}
+
+.assessmentHero {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 24px;
+  padding: 24px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at top right, rgba(114, 91, 255, 0.28), transparent 30%),
+    linear-gradient(135deg, #11182c, #18213d 55%, #0d1325);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #9fb3ff;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.assessmentHero h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.heroText {
+  margin: 12px 0 0;
+  max-width: 760px;
+  color: #b8c3e0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.heroBadgeCard {
+  min-width: 240px;
+  border-radius: 20px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  backdrop-filter: blur(14px);
+}
+
+.badgeLabel {
+  display: inline-flex;
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(120, 141, 255, 0.18);
+  color: #cfd9ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.heroBadgeCard strong {
+  font-size: 20px;
+}
+
+.heroBadgeCard small {
+  color: #b9c5df;
+  font-size: 13px;
+}
+
+.assessmentGrid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+}
+
+.assessmentCard {
+  border-radius: 24px;
+  background: linear-gradient(180deg, #131b31, #0f1527);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+}
+
+.cardHeader {
+  padding: 22px 22px 0;
+}
+
+.cardHeader h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.cardHeader p {
+  margin: 8px 0 0;
+  color: #9faecc;
+  font-size: 14px;
+}
+
+.assessmentForm {
+  padding: 22px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.formGrid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formGrid label span {
+  color: #d7def3;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.formGrid input {
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  outline: none;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f5f7ff;
+  padding: 0 14px;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.formGrid input:focus {
+  border-color: rgba(117, 141, 255, 0.7);
+  box-shadow: 0 0 0 4px rgba(117, 141, 255, 0.12);
+}
+
+.autoScoreField input {
+  background: rgba(107, 124, 255, 0.1);
+  border-color: rgba(107, 124, 255, 0.25);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: not-allowed;
+}
+
+.readonlyField input:disabled {
+  opacity: 0.9;
+  cursor: not-allowed;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.fieldHint {
+  color: #98a8cc;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.autofillInfoBox {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.autofillInfoRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.statusDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.statusDot.ok {
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.12);
+}
+
+.statusDot.off {
+  background: #64748b;
+  box-shadow: 0 0 0 4px rgba(100, 116, 139, 0.12);
+}
+
+.actionRow {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.primaryBtn,
+.secondaryBtn {
+  height: 46px;
+  border: none;
+  border-radius: 14px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primaryBtn {
+  background: linear-gradient(135deg, #6b7cff, #8b5cf6);
+  color: white;
+  box-shadow: 0 14px 28px rgba(107, 124, 255, 0.28);
+}
+
+.secondaryBtn {
+  background: rgba(255, 255, 255, 0.06);
+  color: #d8e0f7;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.primaryBtn:disabled,
+.secondaryBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.resultCard {
+  padding-bottom: 14px;
+}
+
+.resultContent {
+  padding: 22px;
+}
+
+.resultTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.readinessPill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  border-radius: 999px;
+  padding: 0 16px;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.readinessPill.not-ready {
+  background: rgba(255, 95, 95, 0.16);
+  color: #ff9494;
+  border: 1px solid rgba(255, 95, 95, 0.28);
+}
+
+.readinessPill.moderately-ready {
+  background: rgba(255, 196, 92, 0.16);
+  color: #ffca78;
+  border: 1px solid rgba(255, 196, 92, 0.28);
+}
+
+.readinessPill.placement-ready {
+  background: rgba(65, 210, 142, 0.16);
+  color: #74e8b2;
+  border: 1px solid rgba(65, 210, 142, 0.28);
+}
+
+.scoreBox {
+  min-width: 150px;
+  border-radius: 18px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  text-align: right;
+}
+
+.scoreBox span {
+  display: block;
+  color: #9ba8c8;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.scoreBox strong {
+  font-size: 24px;
+}
+
+.resultSection + .resultSection {
+  margin-top: 22px;
+}
+
+.resultSection h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.chipWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.chip.danger {
+  background: rgba(255, 95, 95, 0.14);
+  color: #ff9d9d;
+  border: 1px solid rgba(255, 95, 95, 0.22);
+}
+
+.recommendationList {
+  margin: 0;
+  padding-left: 18px;
+  color: #dbe4fb;
+}
+
+.recommendationList li + li {
+  margin-top: 10px;
+}
+
+.probabilityList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.probRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.probLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #dce6ff;
+  font-size: 14px;
+}
+
+.probBar {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.probFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6b7cff, #8b5cf6);
+}
+
+.emptyState {
+  padding: 24px 22px 28px;
+  color: #b5c2de;
+  line-height: 1.7;
+}
+
+.mutedText {
+  color: #a8b6d4;
+  margin: 0;
+}
+
+.errorBox {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 95, 95, 0.14);
+  border: 1px solid rgba(255, 95, 95, 0.22);
+  color: #ffafaf;
+  font-size: 14px;
+}
+
+@media (max-width: 1100px) {
+  .assessmentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .assessmentHero {
+    flex-direction: column;
+  }
+
+  .heroBadgeCard {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .autofillInfoBox {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .assessmentPage {
+    padding: 16px;
+  }
+
+  .assessmentHero h1 {
+    font-size: 28px;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .resultTop {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .scoreBox {
+    width: 100%;
+    text-align: left;
+  }
+
+  .actionRow {
+    flex-direction: column;
+  }
+}
+
+.warningBox {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 196, 92, 0.14);
+  border: 1px solid rgba(255, 196, 92, 0.22);
+  color: #ffd98a;
+  font-size: 14px;
+}

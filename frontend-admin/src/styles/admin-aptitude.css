@@ -1,0 +1,361 @@
+.adminAptitudePage {
+  padding: 24px;
+  color: #eaf0ff;
+}
+
+.adminAptitudeHeader {
+  margin-bottom: 20px;
+}
+
+.adminAptitudeHeader h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  color: #ffffff;
+}
+
+.adminAptitudeHeader p {
+  margin: 0;
+  color: #b9c6e4;
+}
+
+.adminAptitudeGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.adminAptitudeCard {
+  background: rgba(14, 21, 38, 0.9);
+  border: 1px solid rgba(120, 148, 255, 0.16);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+.adminAptitudeCard h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: #ffffff;
+}
+
+.adminAptitudeForm,
+.adminAptitudeFilters {
+  display: grid;
+  gap: 14px;
+}
+
+.adminAptitudeRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.adminAptitudeRow.twoCol {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.adminAptitudeForm input,
+.adminAptitudeForm select,
+.adminAptitudeForm textarea,
+.adminAptitudeFilters input,
+.adminAptitudeFilters select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.adminAptitudeForm input::placeholder,
+.adminAptitudeForm textarea::placeholder,
+.adminAptitudeFilters input::placeholder {
+  color: #9fb0d8;
+}
+
+.adminAptitudeForm textarea {
+  resize: vertical;
+}
+
+.adminAptitudeCheckbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d7e3ff;
+}
+
+.adminAptitudeActions,
+.tableActions,
+.adminCardActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.adminAptitudeActions button,
+.adminAptitudeFilters button,
+.tableActions button,
+.adminCardActions button {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(135deg, #5b7cfa, #7d5cff);
+  color: #ffffff;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.adminAptitudeActions button:hover,
+.adminAptitudeFilters button:hover,
+.adminCardActions button:hover {
+  transform: translateY(-1px);
+}
+
+.adminAptitudeActions button.secondary {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.adminCardActions .danger,
+.tableActions .danger {
+  background: rgba(255, 88, 88, 0.22);
+}
+
+.tableCard {
+  overflow: hidden;
+}
+
+.adminAptitudeTableWrap {
+  overflow-x: auto;
+}
+
+.adminAptitudeTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.adminAptitudeTable th,
+.adminAptitudeTable td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  vertical-align: top;
+}
+
+.adminAptitudeTable th {
+  color: #b7c8ef;
+  font-size: 14px;
+}
+
+.questionCell {
+  min-width: 320px;
+  color: #eaf0ff;
+}
+
+/* NEW CARD GRID */
+.adminAptitudeGridCards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.adminAptitudeCardItem {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(120, 148, 255, 0.14);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  min-height: 290px;
+}
+
+.adminAptitudeCardItem:hover {
+  transform: translateY(-3px);
+  border-color: rgba(91, 124, 250, 0.42);
+}
+
+.adminCardTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.adminTag {
+  font-size: 11px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-weight: 700;
+  background: rgba(91, 124, 250, 0.2);
+  color: #d9e4ff;
+}
+
+.adminTag.section.quant {
+  background: rgba(91, 124, 250, 0.18);
+}
+
+.adminTag.section.logical {
+  background: rgba(125, 92, 255, 0.18);
+}
+
+.adminTag.section.verbal {
+  background: rgba(77, 181, 149, 0.18);
+}
+
+.adminTag.difficulty.easy {
+  background: rgba(77, 181, 149, 0.18);
+}
+
+.adminTag.difficulty.medium {
+  background: rgba(255, 196, 87, 0.16);
+}
+
+.adminTag.difficulty.hard {
+  background: rgba(255, 88, 88, 0.16);
+}
+
+.adminQuestionText {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.5;
+  min-height: 64px;
+  margin: 0;
+}
+
+.adminOptions {
+  font-size: 12px;
+  color: #cbd5ff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.adminOptions span {
+  line-height: 1.4;
+}
+
+.adminOptions .correctOption {
+  color: #97f2b8;
+  font-weight: 700;
+}
+
+.adminCardMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #9bb1ff;
+}
+
+.adminCardBottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #cfd9ff;
+}
+
+.status {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.status.active {
+  background: rgba(83, 206, 141, 0.16);
+  color: #95f0b7;
+}
+
+.status.inactive {
+  background: rgba(255, 108, 108, 0.14);
+  color: #ffb0b0;
+}
+
+.adminCardActions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adminCardActions button {
+  padding: 8px 10px;
+  font-size: 12px;
+  border-radius: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1400px) {
+  .adminAptitudeGridCards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1200px) {
+  .adminAptitudeGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1100px) {
+  .adminAptitudeGridCards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .adminAptitudeGridCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .adminAptitudePage {
+    padding: 16px;
+  }
+
+  .adminAptitudeRow,
+  .adminAptitudeRow.twoCol {
+    grid-template-columns: 1fr;
+  }
+
+  .adminAptitudeActions,
+  .tableActions,
+  .adminCardActions {
+    flex-direction: column;
+  }
+
+  .adminAptitudeGridCards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Fix select dropdown */
+.adminAptitudeForm select,
+.adminAptitudeFilters select {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+/* Dropdown options (important) */
+.adminAptitudeForm select option,
+.adminAptitudeFilters select option {
+  background-color: #0f172a; /* dark */
+  color: #ffffff;
+}
+
+/* On focus */
+.adminAptitudeForm select:focus,
+.adminAptitudeFilters select:focus {
+  border-color: #5b7cfa;
+  box-shadow: 0 0 0 2px rgba(91, 124, 250, 0.2);
+}

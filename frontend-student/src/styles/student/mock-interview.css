@@ -1,0 +1,9 @@
+@import "./communication-practice.css";
+
+.interviewSessionPanel,
+.resultPanel,
+.historyPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
