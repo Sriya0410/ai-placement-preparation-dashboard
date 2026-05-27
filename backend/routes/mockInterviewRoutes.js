@@ -1,42 +1,56 @@
 const express = require("express");
+
 const router = express.Router();
 
 const controller = require("../controllers/mockInterviewController");
 const auth = require("../middleware/authMiddleware");
 const allowRoles = require("../middleware/roleMiddleware");
 
+const studentAccess = [
+  "STUDENT",
+  "ADMIN",
+  "student",
+  "admin",
+  "Student",
+  "Admin",
+  "USER",
+  "user",
+];
+
+const adminAccess = ["ADMIN", "admin", "Admin"];
+
 router.post(
   "/start",
   auth,
-  allowRoles("STUDENT", "ADMIN", "student", "admin"),
+  allowRoles(...studentAccess),
   controller.startMockInterview
 );
 
 router.post(
   "/submit",
   auth,
-  allowRoles("STUDENT", "ADMIN", "student", "admin"),
+  allowRoles(...studentAccess),
   controller.submitMockInterview
 );
 
 router.get(
   "/my-attempts",
   auth,
-  allowRoles("STUDENT", "ADMIN", "student", "admin"),
+  allowRoles(...studentAccess),
   controller.getMyMockInterviews
 );
 
 router.get(
   "/my-attempts/:id",
   auth,
-  allowRoles("STUDENT", "ADMIN", "student", "admin"),
+  allowRoles(...studentAccess),
   controller.getMockInterviewDetails
 );
 
 router.get(
   "/admin/results",
   auth,
-  allowRoles("ADMIN", "admin"),
+  allowRoles(...adminAccess),
   controller.getAdminMockResults
 );
 

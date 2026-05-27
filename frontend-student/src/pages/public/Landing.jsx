@@ -1,16 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import "../../styles/pages/landing.css";
 
 const Landing = () => {
-  const navigate = useNavigate();
   const [currentFeature, setCurrentFeature] = useState(0);
 
   const features = [
     "📊 Real-time Skill Analysis",
     "🎯 Placement Readiness Prediction",
     "📈 AI-Powered Gap Analysis",
-    "💼 Company-Specific Recommendations"
   ];
 
   useEffect(() => {
@@ -20,13 +18,6 @@ const Landing = () => {
 
     return () => clearInterval(interval);
   }, [features.length]);
-
-  useEffect(() => {
-    const user = localStorage.getItem("user");
-    if (user) {
-      navigate("/dashboard");
-    }
-  }, [navigate]);
 
   return (
     <div className="landing">
@@ -53,8 +44,6 @@ const Landing = () => {
             areas, and improve your placement chances with smart AI-driven
             analytics and recommendations.
           </p>
-
-          
 
           <div className="buttons">
             <Link to="/login">

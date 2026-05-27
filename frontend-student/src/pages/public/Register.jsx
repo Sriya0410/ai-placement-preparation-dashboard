@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import API from "../../services/api";
 import "../../styles/pages/register.css";
@@ -21,14 +21,6 @@ const Register = () => {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    const user = localStorage.getItem("user");
-    if (token && user) {
-      navigate("/student/dashboard", { replace: true });
-    }
-  }, [navigate]);
 
   const passwordStrength = useMemo(() => {
     const password = form.password;

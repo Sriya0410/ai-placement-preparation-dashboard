@@ -2,6 +2,20 @@ import React, { useEffect, useMemo, useState } from "react";
 import { getStudentSkillGap } from "../../services/skillGapService";
 import "../../styles/pages/skill-gap.css";
 
+const fallbackModules = [
+  "Coding",
+  "Aptitude",
+  "Communication",
+  "Interview",
+  "Resume",
+  "Profile",
+];
+
+const safeNumber = (value) => {
+  const num = Number(value || 0);
+  return Number.isNaN(num) ? 0 : Math.round(num);
+};
+
 const getGapLevel = (gap) => {
   if (gap <= 0) return "Strong";
   if (gap <= 10) return "Mild Gap";
@@ -16,30 +30,65 @@ const getPriority = (gap) => {
   return "Urgent";
 };
 
-const getRecommendation = (moduleName, gap) => {
-  const name = moduleName.toLowerCase();
-
+const getDefaultMeaning = (name, current, target, gap) => {
   if (gap <= 0) {
-    return "You are meeting the target. Keep practicing consistently.";
+    return `Your ${name} score is meeting the target benchmark. Keep practicing regularly.`;
   }
 
-  if (name.includes("coding")) {
-    return "Practice topic-wise coding problems daily and improve problem-solving speed.";
-  }
-  if (name.includes("aptitude")) {
-    return "Focus on arithmetic, percentages, time-work, and logical reasoning tests.";
-  }
-  if (name.includes("communication")) {
-    return "Practice speaking, grammar correction, and mock HR answers regularly.";
-  }
-  if (name.includes("resume")) {
-    return "Improve project descriptions, skills section, formatting, and measurable achievements.";
-  }
-  if (name.includes("interview")) {
-    return "Attend mock interviews and work on confidence, structure, and technical explanations.";
+  return `Your ${name} score is ${current}%, while the target is ${target}%. You need focused practice to reduce this gap.`;
+};
+
+const getDefaultRecommendation = (name, gap) => {
+  const moduleName = String(name || "").toLowerCase();
+
+  if (gap <= 0) return "Continue consistent practice and maintain your performance.";
+
+  if (moduleName.includes("coding")) {
+    return "Solve 2–3 coding problems daily and revise basic DSA concepts.";
   }
 
-  return "Work on this area consistently to reduce the skill gap.";
+  if (moduleName.includes("aptitude")) {
+    return "Practice arithmetic, reasoning, percentages, time-work, and number series.";
+  }
+
+  if (moduleName.includes("communication")) {
+    return "Practice speaking for 2 minutes daily and prepare HR answers.";
+  }
+
+  if (moduleName.includes("interview")) {
+    return "Attend mock interviews and improve answer structure and confidence.";
+  }
+
+  if (moduleName.includes("resume")) {
+    return "Improve project points, ATS keywords, skills, GitHub links, and achievements.";
+  }
+
+  if (moduleName.includes("profile")) {
+    return "Complete phone, college, branch, CGPA, skills, and project details.";
+  }
+
+  return "Practice this area consistently.";
+};
+
+const normalizeModule = (item) => {
+  const name = item?.name || "Module";
+  const current = safeNumber(item?.current);
+  const target = safeNumber(item?.target || 70);
+  const gap = Math.max(target - current, 0);
+
+  return {
+    name,
+    current,
+    target,
+    gap: safeNumber(item?.gap ?? gap),
+    level: item?.level || getGapLevel(gap),
+    priority: item?.priority || getPriority(gap),
+    meaning: item?.meaning || getDefaultMeaning(name, current, target, gap),
+    recommendation:
+      item?.recommendation || getDefaultRecommendation(name, gap),
+    progress:
+      target > 0 ? Math.min(Math.round((current / target) * 100), 100) : 0,
+  };
 };
 
 export default function SkillGap() {
@@ -47,50 +96,109 @@ export default function SkillGap() {
   const [error, setError] = useState("");
   const [data, setData] = useState(null);
 
-  useEffect(() => {
-    const loadSkillGap = async () => {
-      try {
-        setLoading(true);
-        setError("");
-        const res = await getStudentSkillGap();
-        setData(res?.data || res || null);
-      } catch (err) {
-        console.error("Skill gap load error:", err);
-        setError("Failed to load skill gap analysis.");
-      } finally {
-        setLoading(false);
-      }
-    };
+  const loadSkillGap = async () => {
+    try {
+      setLoading(true);
+      setError("");
 
+      const res = await getStudentSkillGap();
+
+      if (res?.success || res?.ok) {
+        setData(res?.data || null);
+      } else {
+        setError(res?.message || "Failed to load skill gap analysis.");
+      }
+    } catch (err) {
+      console.error("Skill gap load error:", err);
+      setError(
+        err?.response?.data?.message ||
+          err?.message ||
+          "Failed to load skill gap analysis."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
     loadSkillGap();
   }, []);
 
   const processedModules = useMemo(() => {
-    if (!data?.modules) return [];
+    if (data?.modules?.length) {
+      return data.modules.map(normalizeModule);
+    }
 
-    return data.modules.map((item) => {
-      const current = Number(item.current || 0);
-      const target = Number(item.target || 0);
-      const gap = Math.max(target - current, 0);
-
-      return {
-        ...item,
-        current,
-        target,
-        gap,
-        level: getGapLevel(gap),
-        priority: getPriority(gap),
-        recommendation: getRecommendation(item.name, gap),
-      };
-    });
+    return fallbackModules.map((name) =>
+      normalizeModule({
+        name,
+        current: 0,
+        target: name === "Profile" ? 85 : 70,
+      })
+    );
   }, [data]);
 
-  const topWeakAreas = useMemo(() => {
+  const weakAreas = useMemo(() => {
     return [...processedModules]
       .filter((item) => item.gap > 0)
-      .sort((a, b) => b.gap - a.gap)
-      .slice(0, 3);
+      .sort((a, b) => b.gap - a.gap);
   }, [processedModules]);
+
+  const strongAreas = useMemo(() => {
+    return [...processedModules]
+      .filter((item) => item.gap <= 0)
+      .sort((a, b) => b.current - a.current);
+  }, [processedModules]);
+
+  const topWeakAreas = weakAreas.slice(0, 3);
+
+  const readinessScore = safeNumber(data?.readinessScore);
+  const readinessLevel = data?.readinessLevel || "Needs Improvement";
+  const readinessMeaning =
+    data?.readinessMeaning ||
+    "Skill Gap compares your current preparation with the target score required for placements.";
+  const topFocus = data?.topFocus || weakAreas[0]?.name || "Maintain Progress";
+
+  const sevenDayPlan =
+    data?.sevenDayPlan?.length > 0
+      ? data.sevenDayPlan
+      : [
+          {
+            day: "Day 1",
+            title: "Understand Weak Areas",
+            task: "Review your lowest scoring modules and note what needs improvement.",
+          },
+          {
+            day: "Day 2",
+            title: "Coding Practice",
+            task: "Solve basic coding problems and revise important concepts.",
+          },
+          {
+            day: "Day 3",
+            title: "Aptitude Practice",
+            task: "Practice arithmetic and logical reasoning questions.",
+          },
+          {
+            day: "Day 4",
+            title: "Communication Practice",
+            task: "Practice self-introduction and project explanation.",
+          },
+          {
+            day: "Day 5",
+            title: "Mock Interview",
+            task: "Attend one mock interview and review feedback.",
+          },
+          {
+            day: "Day 6",
+            title: "Resume/Profile Update",
+            task: "Improve resume, profile details, skills, and projects.",
+          },
+          {
+            day: "Day 7",
+            title: "Review Progress",
+            task: "Retake practice tests and check whether your score improved.",
+          },
+        ];
 
   if (loading) {
     return (
@@ -106,7 +214,13 @@ export default function SkillGap() {
     return (
       <div className="skillGapPage">
         <div className="skillGapShell">
-          <div className="skillGapStateCard">{error}</div>
+          <div className="skillGapStateCard">
+            <h2>Unable to load Skill Gap</h2>
+            <p>{error}</p>
+            <button type="button" className="skillGapRetryBtn" onClick={loadSkillGap}>
+              Retry
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -120,15 +234,67 @@ export default function SkillGap() {
             <p className="skillGapKicker">Improvement Planner</p>
             <h1>Skill Gap Roadmap</h1>
             <p className="skillGapHeroText">
-              Compare your current scores with target benchmarks and focus on the
-              modules that need immediate improvement.
+              Skill Gap compares your current performance with placement target
+              benchmarks. It helps you understand which areas are strong, which
+              areas need improvement, and what actions you should take next.
             </p>
+
+            <div className="skillGapHeroChips">
+              <span>Top Focus: {topFocus}</span>
+              <span>{processedModules.length} Modules Tracked</span>
+            </div>
           </div>
 
           <div className="skillGapHeroRight">
             <span>Overall Readiness</span>
-            <strong>{data?.readinessScore ?? 0}%</strong>
-            <small>{data?.readinessLevel || "Unknown"}</small>
+            <strong>{readinessScore}%</strong>
+            <small>{readinessLevel}</small>
+          </div>
+        </section>
+
+        <section className="skillGapMeaningPanel">
+          <div>
+            <h2>What Your Skill Gap Means</h2>
+            <p>{readinessMeaning}</p>
+          </div>
+
+          <div className="skillGapLegendGrid">
+            <div>
+              <strong>Strong</strong>
+              <span>You are meeting the target score.</span>
+            </div>
+            <div>
+              <strong>Mild Gap</strong>
+              <span>You are close to the target.</span>
+            </div>
+            <div>
+              <strong>Moderate Gap</strong>
+              <span>This area needs regular practice.</span>
+            </div>
+            <div>
+              <strong>Critical Gap</strong>
+              <span>This needs immediate focus.</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="skillGapQuickGrid">
+          <div className="skillGapQuickCard">
+            <span>Weak Areas</span>
+            <strong>{weakAreas.length}</strong>
+            <p>Modules below target benchmark</p>
+          </div>
+
+          <div className="skillGapQuickCard">
+            <span>Strong Areas</span>
+            <strong>{strongAreas.length}</strong>
+            <p>Modules meeting expected benchmark</p>
+          </div>
+
+          <div className="skillGapQuickCard">
+            <span>Highest Gap</span>
+            <strong>{weakAreas[0]?.gap || 0}</strong>
+            <p>{weakAreas[0]?.name || "No major gap"}</p>
           </div>
         </section>
 
@@ -137,7 +303,7 @@ export default function SkillGap() {
             <div className="skillGapPanelHeader">
               <div>
                 <h2>Top Weak Areas</h2>
-                <p>Your most important focus areas right now</p>
+                <p>Your most important focus areas right now.</p>
               </div>
             </div>
 
@@ -146,13 +312,16 @@ export default function SkillGap() {
                 topWeakAreas.map((item, index) => (
                   <div className="skillGapFocusItem" key={item.name}>
                     <div className="focusRank">0{index + 1}</div>
+
                     <div className="focusBody">
                       <h3>{item.name}</h3>
                       <p>
                         Current <strong>{item.current}</strong> · Target{" "}
-                        <strong>{item.target}</strong> · Gap <strong>{item.gap}</strong>
+                        <strong>{item.target}</strong> · Gap{" "}
+                        <strong>{item.gap}</strong>
                       </p>
                     </div>
+
                     <span className={`focusPriority ${item.priority.toLowerCase()}`}>
                       {item.priority}
                     </span>
@@ -169,21 +338,27 @@ export default function SkillGap() {
           <div className="skillGapActionPanel">
             <div className="skillGapPanelHeader">
               <div>
-                <h2>Action Plan</h2>
-                <p>Recommended next steps based on your current gaps</p>
+                <h2>Personalized Recommendations</h2>
+                <p>Actions based on your current weak areas.</p>
               </div>
             </div>
 
             <div className="skillGapActionList">
-              {processedModules
-                .filter((item) => item.gap > 0)
-                .sort((a, b) => b.gap - a.gap)
-                .map((item) => (
+              {weakAreas.length > 0 ? (
+                weakAreas.map((item) => (
                   <div className="skillGapActionItem" key={item.name}>
-                    <h3>{item.name}</h3>
+                    <div className="actionTitleRow">
+                      <h3>{item.name}</h3>
+                      <span>{item.priority}</span>
+                    </div>
                     <p>{item.recommendation}</p>
                   </div>
-                ))}
+                ))
+              ) : (
+                <div className="skillGapEmptyBox">
+                  Great! Keep practicing to maintain your readiness level.
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -191,8 +366,8 @@ export default function SkillGap() {
         <section className="skillGapModulesSection">
           <div className="skillGapPanelHeader">
             <div>
-              <h2>Module-by-Module Gaps</h2>
-              <p>Detailed benchmark comparison for each preparation module</p>
+              <h2>Module-wise Gap Analysis</h2>
+              <p>Detailed benchmark comparison for each preparation module.</p>
             </div>
           </div>
 
@@ -201,7 +376,11 @@ export default function SkillGap() {
               <div className="skillGapModuleCard" key={item.name}>
                 <div className="skillGapModuleTop">
                   <h3>{item.name}</h3>
-                  <span className={`skillGapTag ${item.level.replace(/\s+/g, "").toLowerCase()}`}>
+                  <span
+                    className={`skillGapTag ${item.level
+                      .replace(/\s+/g, "")
+                      .toLowerCase()}`}
+                  >
                     {item.level}
                   </span>
                 </div>
@@ -209,15 +388,17 @@ export default function SkillGap() {
                 <div className="skillGapNumbers">
                   <div>
                     <span>Current</span>
-                    <strong>{item.current}</strong>
+                    <strong>{item.current}%</strong>
                   </div>
+
                   <div>
                     <span>Target</span>
-                    <strong>{item.target}</strong>
+                    <strong>{item.target}%</strong>
                   </div>
+
                   <div>
                     <span>Gap</span>
-                    <strong>{item.gap}</strong>
+                    <strong>{item.gap}%</strong>
                   </div>
                 </div>
 
@@ -225,9 +406,19 @@ export default function SkillGap() {
                   <div
                     className="skillGapProgressFill"
                     style={{
-                      width: `${Math.min((item.current / item.target) * 100, 100)}%`,
+                      width: `${item.progress}%`,
                     }}
                   />
+                </div>
+
+                <div className="skillGapExplanationBox">
+                  <h4>What this means</h4>
+                  <p>{item.meaning}</p>
+                </div>
+
+                <div className="skillGapExplanationBox">
+                  <h4>Recommended action</h4>
+                  <p>{item.recommendation}</p>
                 </div>
 
                 <div className="skillGapFooterRow">
@@ -240,11 +431,30 @@ export default function SkillGap() {
           </div>
         </section>
 
+        <section className="skillGapPlanPanel">
+          <div className="skillGapPanelHeader">
+            <div>
+              <h2>7-Day Improvement Plan</h2>
+              <p>A simple weekly plan to reduce your skill gaps step by step.</p>
+            </div>
+          </div>
+
+          <div className="skillGapPlanGrid">
+            {sevenDayPlan.map((item) => (
+              <div className="skillGapPlanCard" key={item.day}>
+                <span>{item.day}</span>
+                <h3>{item.title}</h3>
+                <p>{item.task}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section className="skillGapComparisonPanel">
           <div className="skillGapPanelHeader">
             <div>
-              <h2>Detailed Comparison</h2>
-              <p>View all module scores and priorities in one place</p>
+              <h2>Detailed Score Comparison</h2>
+              <p>View all module scores and priorities in one place.</p>
             </div>
           </div>
 
@@ -260,13 +470,14 @@ export default function SkillGap() {
                   <th>Priority</th>
                 </tr>
               </thead>
+
               <tbody>
                 {processedModules.map((item) => (
                   <tr key={item.name}>
                     <td>{item.name}</td>
-                    <td>{item.current}</td>
-                    <td>{item.target}</td>
-                    <td>{item.gap}</td>
+                    <td>{item.current}%</td>
+                    <td>{item.target}%</td>
+                    <td>{item.gap}%</td>
                     <td>{item.level}</td>
                     <td>{item.priority}</td>
                   </tr>

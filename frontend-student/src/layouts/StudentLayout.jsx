@@ -1,20 +1,12 @@
 import { useEffect, useState } from "react";
-import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import StudentSidebar from "../components/student/StudentSidebar";
 import StudentTopbar from "../components/student/StudentTopbar";
 import "../styles/layouts/student-layout.css";
 
 export default function StudentLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const navigate = useNavigate();
   const location = useLocation();
-
-  useEffect(() => {
-    const user = localStorage.getItem("user");
-    if (!user) {
-      navigate("/login", { replace: true });
-    }
-  }, [navigate]);
 
   useEffect(() => {
     setSidebarOpen(false);
@@ -47,6 +39,18 @@ export default function StudentLayout() {
     if (path.includes("/student/mock-tests")) {
       return "Mock Tests";
     }
+    if (path.includes("/student/analytics")) {
+      return "Analytics";
+    }
+    if (path.includes("/student/assessment")) {
+      return "Assessment";
+    }
+    if (path.includes("/student/problems")) {
+      return "Problems";
+    }
+    if (path.includes("/student/skill-gap")) {
+      return "Skill Gap Analysis";
+    }
 
     return "AI Placement Dashboard";
   };
@@ -65,10 +69,7 @@ export default function StudentLayout() {
 
       <div className="studentShellLayout">
         <div className="studentTopbarWrap">
-          <StudentTopbar
-            title={getTitle()}
-            onMenuClick={toggleSidebar}
-          />
+          <StudentTopbar title={getTitle()} onMenuClick={toggleSidebar} />
         </div>
 
         <main className="studentPageBody">

@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import "../styles/admin-landing.css";
 
 const AdminLanding = () => {
-  const navigate = useNavigate();
   const [currentFeature, setCurrentFeature] = useState(0);
 
   const features = [
@@ -20,24 +19,6 @@ const AdminLanding = () => {
 
     return () => clearInterval(interval);
   }, [features.length]);
-
-  useEffect(() => {
-    const token =
-      localStorage.getItem("admin_token") || localStorage.getItem("token");
-
-    const userRaw = localStorage.getItem("user");
-
-    if (!token || !userRaw) return;
-
-    try {
-      const parsedUser = JSON.parse(userRaw);
-      if (parsedUser?.role === "ADMIN" || parsedUser?.role === "admin") {
-        navigate("/admin/dashboard", { replace: true });
-      }
-    } catch (error) {
-      console.error("Invalid user data in localStorage", error);
-    }
-  }, [navigate]);
 
   return (
     <div className="admin-landing">

@@ -1,13 +1,19 @@
 import axios from "axios";
 
-const API = axios.create({
+const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  timeout: 15000,
 });
 
-API.interceptors.request.use(
+api.interceptors.request.use(
   (config) => {
     const token =
-      localStorage.getItem("admin_token") || localStorage.getItem("token");
+      localStorage.getItem("adminToken") ||
+      localStorage.getItem("token") ||
+      localStorage.getItem("authToken");
 
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
@@ -18,23 +24,15 @@ API.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-API.interceptors.response.use(
+api.interceptors.response.use(
   (response) => response,
   (error) => {
-    const message = error?.response?.data?.message;
-
-    if (
-      error?.response?.status === 401 &&
-      (message === "Token expired" || message === "Invalid token")
-    ) {
-      localStorage.removeItem("token");
-      localStorage.removeItem("admin_token");
-      localStorage.removeItem("user");
-      window.location.href = "/admin/login";
+    if (error?.response?.status === 401 || error?.response?.status === 403) {
+      console.warn("Admin API authorization failed");
     }
 
     return Promise.reject(error);
   }
 );
 
-export default API;
+export default api;

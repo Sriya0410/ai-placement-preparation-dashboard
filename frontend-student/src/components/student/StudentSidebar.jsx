@@ -11,8 +11,9 @@ export default function StudentSidebar({ open, onClose }) {
   const doLogout = () => {
     localStorage.removeItem("user");
     localStorage.removeItem("token");
+    localStorage.removeItem("admin_token");
     handleClose();
-    navigate("/login", { replace: true });
+    navigate("/", { replace: true });
   };
 
   const navClass = ({ isActive }) => `navItem ${isActive ? "active" : ""}`;

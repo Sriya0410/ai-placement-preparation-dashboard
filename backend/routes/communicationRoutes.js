@@ -1,35 +1,39 @@
 const express = require("express");
+
 const router = express.Router();
 
 const controller = require("../controllers/communicationController");
 const auth = require("../middleware/authMiddleware");
 const allowRoles = require("../middleware/roleMiddleware");
 
+const studentAccess = ["STUDENT", "ADMIN", "student", "admin"];
+const adminAccess = ["ADMIN", "admin"];
+
 router.post(
   "/submit",
   auth,
-  allowRoles("STUDENT", "ADMIN", "student", "admin"),
+  allowRoles(...studentAccess),
   controller.submitCommunicationAttempt
 );
 
 router.get(
   "/my-attempts",
   auth,
-  allowRoles("STUDENT", "ADMIN", "student", "admin"),
+  allowRoles(...studentAccess),
   controller.getMyCommunicationAttempts
 );
 
 router.get(
   "/summary",
   auth,
-  allowRoles("STUDENT", "ADMIN", "student", "admin"),
+  allowRoles(...studentAccess),
   controller.getCommunicationSummary
 );
 
 router.get(
   "/admin/results",
   auth,
-  allowRoles("ADMIN", "admin"),
+  allowRoles(...adminAccess),
   controller.getAdminCommunicationResults
 );
 

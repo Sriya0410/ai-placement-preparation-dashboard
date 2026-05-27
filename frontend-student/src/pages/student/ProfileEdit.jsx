@@ -5,6 +5,11 @@ import {
 } from "../../services/studentService";
 import "../../styles/pages/profile.css";
 
+const safeValue = (value) => {
+  if (value === null || value === undefined) return "";
+  return value;
+};
+
 export default function ProfileEdit() {
   const storedUser = useMemo(() => {
     try {
@@ -18,12 +23,12 @@ export default function ProfileEdit() {
     storedUser?.id || storedUser?.userId || storedUser?.user_id || null;
 
   const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    college: "",
-    branch: "",
-    cgpa: "",
+    name: safeValue(storedUser?.name),
+    email: safeValue(storedUser?.email),
+    phone: safeValue(storedUser?.phone),
+    college: safeValue(storedUser?.college),
+    branch: safeValue(storedUser?.branch),
+    cgpa: safeValue(storedUser?.cgpa),
   });
 
   const [fetchingProfile, setFetchingProfile] = useState(true);
@@ -32,25 +37,33 @@ export default function ProfileEdit() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    let isMounted = true;
+
     const fetchProfile = async () => {
       try {
         if (!userId) {
-          setError("User ID not found. Please login again.");
-          setFetchingProfile(false);
+          if (isMounted) {
+            setError("User ID not found. Please login again.");
+            setFetchingProfile(false);
+          }
           return;
         }
 
         const res = await getStudentProfile(userId);
 
+        if (!isMounted) return;
+
         if (res?.success && res?.data) {
-          setForm({
-            name: res.data.name || "",
-            email: res.data.email || "",
-            phone: res.data.phone || "",
-            college: res.data.college || "",
-            branch: res.data.branch || "",
-            cgpa: res.data.cgpa ?? "",
-          });
+          const latestProfile = {
+            name: safeValue(res.data.name),
+            email: safeValue(res.data.email),
+            phone: safeValue(res.data.phone),
+            college: safeValue(res.data.college),
+            branch: safeValue(res.data.branch),
+            cgpa: safeValue(res.data.cgpa),
+          };
+
+          setForm(latestProfile);
 
           localStorage.setItem(
             "user",
@@ -58,6 +71,12 @@ export default function ProfileEdit() {
               ...storedUser,
               ...res.data,
               id: res.data.id || userId,
+              name: latestProfile.name,
+              email: latestProfile.email,
+              phone: latestProfile.phone,
+              college: latestProfile.college,
+              branch: latestProfile.branch,
+              cgpa: latestProfile.cgpa,
             })
           );
         } else {
@@ -65,37 +84,57 @@ export default function ProfileEdit() {
         }
       } catch (err) {
         console.error("PROFILE FETCH ERROR:", err);
+
+        if (!isMounted) return;
+
         setError(
           err?.response?.data?.message ||
             err?.message ||
             "Failed to load profile"
         );
       } finally {
-        setFetchingProfile(false);
+        if (isMounted) {
+          setFetchingProfile(false);
+        }
       }
     };
 
     fetchProfile();
-  }, [userId]);
+
+    return () => {
+      isMounted = false;
+    };
+  }, [userId, storedUser]);
 
   const handleChange = (e) => {
+    const { name, value } = e.target;
+
     setForm((prev) => ({
       ...prev,
-      [e.target.name]: e.target.value,
+      [name]: value ?? "",
     }));
+
     setMessage("");
     setError("");
   };
 
   const validate = () => {
-    if (!form.name.trim()) return "Name is required";
-    if (!form.phone.trim()) return "Phone is required";
-    if (!/^[0-9]{10}$/.test(form.phone)) return "Phone must be 10 digits";
-    if (!form.college.trim()) return "College is required";
-    if (!form.branch.trim()) return "Branch is required";
-    if (form.cgpa === "") return "CGPA is required";
+    if (!String(form.name || "").trim()) return "Name is required";
+    if (!String(form.phone || "").trim()) return "Phone is required";
+
+    if (!/^[0-9]{10}$/.test(String(form.phone || "").trim())) {
+      return "Phone must be 10 digits";
+    }
+
+    if (!String(form.college || "").trim()) return "College is required";
+    if (!String(form.branch || "").trim()) return "Branch is required";
+
+    if (form.cgpa === "" || form.cgpa === null || form.cgpa === undefined) {
+      return "CGPA is required";
+    }
 
     const cgpaValue = Number(form.cgpa);
+
     if (Number.isNaN(cgpaValue) || cgpaValue < 0 || cgpaValue > 10) {
       return "CGPA must be between 0 and 10";
     }
@@ -112,6 +151,7 @@ export default function ProfileEdit() {
     }
 
     const validationError = validate();
+
     if (validationError) {
       setError(validationError);
       return;
@@ -123,32 +163,39 @@ export default function ProfileEdit() {
       setError("");
 
       const payload = {
-        name: form.name.trim(),
-        phone: form.phone.trim(),
-        college: form.college.trim(),
-        branch: form.branch.trim(),
+        name: String(form.name || "").trim(),
+        phone: String(form.phone || "").trim(),
+        college: String(form.college || "").trim(),
+        branch: String(form.branch || "").trim(),
         cgpa: Number(form.cgpa),
       };
 
       const res = await updateStudentProfile(userId, payload);
 
       if (res?.success && res?.data) {
+        const latestProfile = {
+          name: safeValue(res.data.name),
+          email: safeValue(res.data.email),
+          phone: safeValue(res.data.phone),
+          college: safeValue(res.data.college),
+          branch: safeValue(res.data.branch),
+          cgpa: safeValue(res.data.cgpa),
+        };
+
         const updatedUser = {
           ...storedUser,
           ...res.data,
           id: res.data.id || userId,
+          name: latestProfile.name,
+          email: latestProfile.email,
+          phone: latestProfile.phone,
+          college: latestProfile.college,
+          branch: latestProfile.branch,
+          cgpa: latestProfile.cgpa,
         };
 
         localStorage.setItem("user", JSON.stringify(updatedUser));
-
-        setForm({
-          name: res.data.name || "",
-          email: res.data.email || "",
-          phone: res.data.phone || "",
-          college: res.data.college || "",
-          branch: res.data.branch || "",
-          cgpa: res.data.cgpa ?? "",
-        });
+        setForm(latestProfile);
 
         setMessage(res.message || "Profile updated successfully");
       } else {
@@ -176,6 +223,9 @@ export default function ProfileEdit() {
           <div className="profileInfoBanner">Fetching latest profile...</div>
         ) : null}
 
+        {message ? <div className="profileSuccess">{message}</div> : null}
+        {error ? <div className="profileError">{error}</div> : null}
+
         <form className="profileForm" onSubmit={handleSubmit}>
           <div className="profileFormGrid">
             <label>
@@ -183,7 +233,7 @@ export default function ProfileEdit() {
               <input
                 type="text"
                 name="name"
-                value={form.name}
+                value={form.name ?? ""}
                 onChange={handleChange}
                 placeholder="Enter your full name"
               />
@@ -194,7 +244,7 @@ export default function ProfileEdit() {
               <input
                 type="email"
                 name="email"
-                value={form.email}
+                value={form.email ?? ""}
                 disabled
                 placeholder="Email"
               />
@@ -205,7 +255,7 @@ export default function ProfileEdit() {
               <input
                 type="text"
                 name="phone"
-                value={form.phone}
+                value={form.phone ?? ""}
                 onChange={handleChange}
                 placeholder="Enter phone number"
               />
@@ -216,7 +266,7 @@ export default function ProfileEdit() {
               <input
                 type="text"
                 name="college"
-                value={form.college}
+                value={form.college ?? ""}
                 onChange={handleChange}
                 placeholder="Enter college name"
               />
@@ -227,7 +277,7 @@ export default function ProfileEdit() {
               <input
                 type="text"
                 name="branch"
-                value={form.branch}
+                value={form.branch ?? ""}
                 onChange={handleChange}
                 placeholder="Enter branch"
               />
@@ -239,15 +289,12 @@ export default function ProfileEdit() {
                 type="number"
                 step="0.01"
                 name="cgpa"
-                value={form.cgpa}
+                value={form.cgpa ?? ""}
                 onChange={handleChange}
                 placeholder="Enter CGPA"
               />
             </label>
           </div>
-
-          {message ? <div className="profileSuccess">{message}</div> : null}
-          {error ? <div className="profileError">{error}</div> : null}
 
           <div className="profileActions">
             <button

@@ -1,21 +1,22 @@
-.communicationPage,
-.mockInterviewPage,
-.dashboardPage,
-.adminInterviewQuestionsPage,
-.adminInterviewResultsPage {
-  min-height: 100%;
+.communicationPage {
+  min-height: 100vh;
   padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 24px;
   color: #eef2ff;
   box-sizing: border-box;
+  background:
+    radial-gradient(circle at top left, rgba(124, 58, 237, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(20, 184, 166, 0.12), transparent 30%),
+    linear-gradient(180deg, #07112a 0%, #0a1736 100%);
 }
 
-.premiumHero,
-.dashboardHero,
-.adminHero {
-  background: linear-gradient(135deg, rgba(42, 59, 142, 0.9), rgba(98, 35, 132, 0.82));
+.premiumHero {
+  background:
+    radial-gradient(circle at top right, rgba(99, 102, 241, 0.32), transparent 28%),
+    radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.22), transparent 30%),
+    linear-gradient(135deg, rgba(19, 30, 72, 0.96), rgba(63, 28, 94, 0.9));
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 28px;
   padding: 28px;
@@ -30,13 +31,12 @@
   color: #c7d2fe;
 }
 
-.premiumHero h1,
-.dashboardHero h1,
-.adminHero h1 {
+.premiumHero h1 {
   margin: 0;
   font-size: 34px;
   line-height: 1.15;
   font-weight: 800;
+  color: #ffffff;
 }
 
 .heroText {
@@ -48,7 +48,7 @@
 
 .glass,
 .panel {
-  background: rgba(13, 20, 45, 0.7);
+  background: rgba(13, 20, 45, 0.72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -73,73 +73,68 @@
   color: #f8fafc;
 }
 
-.heroStatsGrid,
-.dashboardCards,
-.miniCards {
+.panelSubText {
+  margin: 6px 0 0;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+.heroStatsGrid {
   margin-top: 20px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 16px;
 }
 
-.statCard,
-.dashboardCard,
-.miniCard {
+.statCard {
   padding: 18px;
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.statCard span,
-.dashboardCard span,
-.miniCard span {
+.statCard span {
   display: block;
   color: #cbd5e1;
   font-size: 13px;
   margin-bottom: 6px;
 }
 
-.statCard strong,
-.dashboardCard strong,
-.miniCard strong,
-.bigScore,
-.resultHeroScore {
-  font-size: 30px;
+.statCard strong {
+  display: block;
+  font-size: 28px;
   font-weight: 800;
   color: #ffffff;
 }
 
-.commGrid,
-.mockTopGrid,
-.dashboardBottomGrid,
-.adminQuestionGrid {
+.commMessage {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: #dbeafe;
+  font-weight: 600;
+}
+
+.commGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
 
-.commForm,
-.adminQuestionForm {
+.commForm {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.commForm label,
-.adminQuestionForm label,
-.formGrid label {
+.commForm label {
   display: flex;
   flex-direction: column;
   gap: 8px;
   color: #dbe4ff;
   font-weight: 600;
   font-size: 14px;
-}
-
-.formGrid {
-  display: grid;
-  gap: 16px;
 }
 
 input,
@@ -181,62 +176,56 @@ textarea:focus {
 
 textarea {
   resize: vertical;
-  min-height: 120px;
+  min-height: 160px;
 }
 
-.primaryBtn,
-.secondaryBtn,
-.dangerBtn,
-.logoutBtn,
-.adminLogoutBtn {
+.durationQuickRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: -6px;
+}
+
+.durationChip {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+  color: #dbeafe;
+  transition: 0.2s ease;
+}
+
+.durationChip:hover,
+.durationChip.active {
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-1px);
+}
+
+.primaryBtn {
   border: none;
   cursor: pointer;
   border-radius: 16px;
   padding: 14px 18px;
   font-weight: 700;
   transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-.primaryBtn:hover,
-.secondaryBtn:hover,
-.dangerBtn:hover,
-.logoutBtn:hover,
-.adminLogoutBtn:hover {
-  transform: translateY(-1px);
-}
-
-.primaryBtn:disabled,
-.secondaryBtn:disabled,
-.dangerBtn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-.primaryBtn {
   background: linear-gradient(135deg, #7c3aed, #2563eb);
   color: #ffffff;
 }
 
-.secondaryBtn {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+.primaryBtn:hover {
+  transform: translateY(-1px);
 }
 
-.dangerBtn,
-.logoutBtn,
-.adminLogoutBtn {
-  background: rgba(239, 68, 68, 0.9);
-  color: #ffffff;
-}
-
-.continueBtn {
-  min-width: 110px;
+.primaryBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 .inputMetaRow,
-.badgeRow,
-.btnRow,
-.questionHead,
 .sectionTitleRow {
   display: flex;
   justify-content: space-between;
@@ -245,25 +234,12 @@ textarea {
   flex-wrap: wrap;
 }
 
-.scoreGrid,
-.twoColInfo,
-.formGrid.two {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.scoreGrid > div,
-.twoColInfo > div,
-.feedbackCard,
-.emptyCard,
-.questionCard,
-.adminQuestionCard,
-.readinessTag {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  padding: 16px;
+.inputMetaRow span {
+  color: #cbd5e1;
+  font-size: 13px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .scoreBlock {
@@ -272,73 +248,79 @@ textarea {
   gap: 16px;
 }
 
-.bigScore,
-.resultHeroScore {
+.resultScoreHero {
   text-align: center;
-  padding: 16px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.06);
+  padding: 20px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at top right, rgba(34, 197, 94, 0.22), transparent 32%),
+    linear-gradient(135deg, rgba(124, 58, 237, 0.22), rgba(37, 99, 235, 0.16));
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.questionList,
-.questionListAdmin {
-  display: flex;
-  flex-direction: column;
+.resultScoreHero span {
+  display: block;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.resultScoreHero strong {
+  font-size: 56px;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.scoreGrid,
+.twoColInfo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
-.questionCard h3,
-.adminQuestionCard h3 {
-  margin: 10px 0;
-  font-size: 20px;
-  line-height: 1.5;
+.scoreGrid > div,
+.twoColInfo > div,
+.feedbackCard,
+.emptyCard {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.scoreGrid span {
+  display: block;
+  color: #cbd5e1;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.scoreGrid strong {
+  display: block;
+  font-size: 24px;
   color: #ffffff;
 }
 
 .feedbackCard p,
 .emptyCard,
-.twoColInfo p,
-.questionCard p,
-.adminQuestionCard p {
+.twoColInfo p {
   margin: 0;
   line-height: 1.7;
   color: #dbe4ff;
 }
 
-.statusBadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 95px;
-  padding: 8px 12px;
+.historyPanel {
+  overflow: hidden;
+}
+
+.loadingPill {
+  padding: 7px 12px;
   border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.activeBadge {
-  background: rgba(59, 130, 246, 0.18);
-  color: #93c5fd;
-  border: 1px solid rgba(59, 130, 246, 0.35);
-}
-
-.completedBadge {
-  background: rgba(34, 197, 94, 0.16);
-  color: #86efac;
-  border: 1px solid rgba(34, 197, 94, 0.35);
-}
-
-.pendingBadge {
-  background: rgba(245, 158, 11, 0.16);
-  color: #fcd34d;
-  border: 1px solid rgba(245, 158, 11, 0.35);
-}
-
-.completedText {
-  color: #cbd5e1;
+  color: #dbeafe;
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.28);
   font-size: 13px;
-  line-height: 1.5;
+  font-weight: 700;
 }
 
 .historyTableWrap {
@@ -367,27 +349,26 @@ textarea {
   color: #dbe4ff;
 }
 
-.nextActionList {
-  margin: 0;
-  padding-left: 18px;
-  display: grid;
-  gap: 10px;
-}
-
 @media (max-width: 980px) {
   .commGrid,
-  .mockTopGrid,
-  .dashboardBottomGrid,
-  .adminQuestionGrid,
   .scoreGrid,
-  .twoColInfo,
-  .formGrid.two {
+  .twoColInfo {
     grid-template-columns: 1fr;
   }
 
-  .premiumHero h1,
-  .dashboardHero h1,
-  .adminHero h1 {
+  .premiumHero h1 {
     font-size: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .communicationPage {
+    padding: 16px;
+  }
+
+  .premiumHero,
+  .panel {
+    border-radius: 20px;
+    padding: 20px;
   }
 }

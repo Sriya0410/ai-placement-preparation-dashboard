@@ -18,6 +18,7 @@ exports.predictPlacementReadiness = async (payload) => {
       "ML Service Error:",
       error?.response?.data || error.message || error
     );
+
     throw new Error(
       error?.response?.data?.message ||
         error.message ||

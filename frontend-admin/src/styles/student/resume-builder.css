@@ -1,0 +1,1122 @@
+.resumeBuilderPage {
+  min-height: 100%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #eef2ff;
+  box-sizing: border-box;
+}
+
+.premiumHero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top right, rgba(99, 102, 241, 0.34), transparent 28%),
+    radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.26), transparent 30%),
+    linear-gradient(135deg, rgba(19, 30, 72, 0.96), rgba(63, 28, 94, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 28px;
+  padding: 30px;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.28);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+}
+
+.heroEyebrow {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 12px;
+  color: #c7d2fe;
+}
+
+.premiumHero h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.12;
+  font-weight: 800;
+  max-width: 820px;
+}
+
+.heroText {
+  margin-top: 12px;
+  max-width: 760px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.glass,
+.panel {
+  background: rgba(13, 20, 45, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+}
+
+.panel {
+  padding: 22px;
+}
+
+.panel h2 {
+  margin: 0 0 18px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.resumeBuilderGrid,
+.resumeTopStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.resumeTopStats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.resumeSectionsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.resumeScoreGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sectionHalf {
+  height: fit-content;
+}
+
+.smallPanel {
+  padding: 18px 20px;
+}
+
+.miniLabel {
+  display: block;
+  font-size: 13px;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+}
+
+.miniValue {
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.topActionButtons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.builderActions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.resumeFormGrid {
+  display: grid;
+  gap: 16px;
+}
+
+.resumeFormGrid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.resumeFormGrid label,
+.panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #dbe4ff;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  outline: none;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.darkSelect {
+  background: rgba(10, 16, 40, 0.95) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.darkSelect option {
+  background: #0b1430;
+  color: #ffffff;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(124, 58, 237, 0.7);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+.secondaryBtn,
+.primaryBtn,
+.dangerBtn,
+.addBtn,
+.removeBtn {
+  border: none;
+  cursor: pointer;
+  border-radius: 16px;
+  padding: 12px 16px;
+  font-weight: 700;
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.secondaryBtn:hover,
+.primaryBtn:hover,
+.dangerBtn:hover,
+.addBtn:hover,
+.removeBtn:hover {
+  transform: translateY(-1px);
+}
+
+.secondaryBtn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.primaryBtn {
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  color: #ffffff;
+  box-shadow: 0 14px 28px rgba(77, 91, 255, 0.22);
+}
+
+.dangerBtn,
+.removeBtn {
+  background: rgba(239, 68, 68, 0.92);
+  color: #ffffff;
+  margin-top: 12px;
+}
+
+.addBtn {
+  background: rgba(37, 99, 235, 0.16);
+  color: #dbeafe;
+  border: 1px solid rgba(96, 165, 250, 0.22);
+}
+
+.uploadBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resumeMessage {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: #dbeafe;
+  font-weight: 600;
+}
+
+.resumePreviewPanel {
+  overflow: hidden;
+  align-self: start;
+}
+
+.resumePreviewCard {
+  background: #ffffff;
+  color: #111827;
+  border-radius: 20px;
+  min-height: 1123px;
+  width: 100%;
+  max-width: 794px;
+  margin: 0 auto;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+}
+
+.resumeTemplate {
+  padding: 22px;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.resumeSection {
+  margin-top: 14px;
+}
+
+.resumeSection h2 {
+  margin: 0 0 8px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+}
+
+.resumeSection p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #334155;
+}
+
+.resumeItem {
+  margin-bottom: 10px;
+}
+
+.resumeItemTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.resumeItemTop strong {
+  font-size: 13px;
+}
+
+.resumeItemTop span {
+  font-size: 11px;
+}
+
+.resumeItem small {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+.resumeRole {
+  margin-top: 4px !important;
+  font-weight: 700;
+}
+
+.previewSkills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.previewSkills span {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.resumeMiniLinks {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.resumeLiveLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+.resumeLiveLink:hover {
+  transform: translateY(-1px);
+}
+
+.previewPlaceholder {
+  color: #9ca3af !important;
+  font-style: italic;
+}
+
+.resumeList {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.resumeList li {
+  font-size: 12px;
+  color: #334155;
+  margin-bottom: 5px;
+  line-height: 1.5;
+}
+
+.repeatCard {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.suggestionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.suggestionCard {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+
+.goodCard {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.25);
+}
+
+/* modern */
+.template-modern {
+  background:
+    radial-gradient(circle at top right, rgba(56, 189, 248, 0.16), transparent 22%),
+    radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.12), transparent 26%),
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+
+.modernHeroHeader {
+  display: grid;
+  grid-template-columns: 1.55fr 0.95fr;
+  gap: 14px;
+  align-items: stretch;
+  margin-bottom: 14px;
+}
+
+.modernNameWrap {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #ffffff;
+  padding: 18px;
+  border-radius: 20px;
+}
+
+.modernBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.modernNameWrap h1 {
+  margin: 10px 0 0;
+  font-size: 28px;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.modernSummary {
+  margin-top: 10px !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+}
+
+.modernSideCard {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #ffffff;
+  padding: 16px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.modernSideCard h3 {
+  margin: 0 0 2px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.modernSideCard p {
+  margin: 0;
+  font-size: 11px;
+  color: #ffffff;
+  word-break: break-word;
+}
+
+.modernMainGrid {
+  display: grid;
+  grid-template-columns: 1.22fr 0.88fr;
+  gap: 14px;
+}
+
+.modernPrimary,
+.modernSecondary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.template-modern .resumeSection h2 {
+  color: #1d4ed8;
+  border-bottom: 1px solid #dbeafe;
+  padding-bottom: 5px;
+}
+
+.modernProjectCard,
+.modernBlock {
+  padding: 10px 12px;
+  border: 1px solid #dceaff;
+  border-radius: 14px;
+  background: rgba(248, 251, 255, 0.96);
+}
+
+.modernSkills span {
+  background: linear-gradient(135deg, #dbeafe, #ede9fe);
+  color: #1e3a8a;
+  box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.12);
+}
+
+.template-modern .resumeLiveLink {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+/* minimal */
+.template-minimal {
+  background: #ffffff;
+  color: #111827;
+}
+
+.minimalHeader {
+  text-align: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.minimalHeader h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #111827;
+}
+
+.minimalContactLine {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.minimalLinks {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.minimalLinks .resumeLiveLink {
+  font-size: 10px;
+  color: #374151;
+  background: #f3f4f6;
+}
+
+.minimalBody {
+  margin-top: 14px;
+}
+
+.minimalSection {
+  margin-top: 12px;
+}
+
+.minimalSection h2 {
+  margin: 0 0 8px;
+  color: #111827;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 5px;
+}
+
+.minimalSection p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #374151;
+}
+
+.minimalInlineText {
+  color: #374151 !important;
+}
+
+.minimalItem,
+.minimalProject {
+  padding: 8px 0;
+  border-bottom: 1px dashed #e5e7eb;
+}
+
+.minimalItemTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.minimalItemTop strong {
+  color: #111827;
+  font-size: 12px;
+}
+
+.minimalItemTop span {
+  color: #6b7280;
+  font-size: 10px;
+}
+
+.minimalItem small {
+  display: inline-block;
+  margin-top: 3px;
+  color: #6b7280;
+  font-size: 10px;
+}
+
+.minimalTwoCols {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  gap: 14px;
+}
+
+.miniTopGap {
+  margin-top: 14px !important;
+}
+
+/* executive */
+.template-executive {
+  background: linear-gradient(180deg, #fffdfa 0%, #fffaf2 100%);
+  font-family: Georgia, "Times New Roman", serif;
+  border-top: 8px solid #7c5b36;
+}
+
+.executiveTop {
+  display: grid;
+  grid-template-columns: 1.45fr 0.92fr;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #d6c3a8;
+}
+
+.executiveNameBlock h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.05;
+  color: #3d2a18;
+  letter-spacing: 0.01em;
+}
+
+.executiveNameBlock p {
+  margin: 10px 0 0;
+  color: #5e4630;
+  line-height: 1.6;
+  font-size: 12px;
+}
+
+.executiveContact {
+  background: rgba(124, 91, 54, 0.06);
+  border: 1px solid rgba(124, 91, 54, 0.16);
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: #4a3523;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.template-executive .resumeLiveLink {
+  background: rgba(124, 91, 54, 0.1);
+  color: #4a3523;
+}
+
+.executiveSection {
+  margin-top: 12px;
+}
+
+.executiveSection h2 {
+  margin: 0 0 8px;
+  color: #6f4e37;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border-bottom: 1px solid #d8c3a5;
+  padding-bottom: 5px;
+}
+
+.executiveSection p,
+.executiveSection li,
+.executiveSection small,
+.executiveSection span,
+.executiveSection strong {
+  color: #2f241b;
+}
+
+.executiveItem {
+  margin-bottom: 10px;
+}
+
+.executiveSkillGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.executiveSkillItem {
+  padding: 8px 10px;
+  border: 1px solid #decbb3;
+  background: #fff;
+  border-radius: 8px;
+  font-size: 11px;
+  color: #3b2a1c;
+}
+
+.executiveBottomGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.executiveAchievementList {
+  margin-top: 6px;
+}
+
+/* sidebar */
+.template-sidebar {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+
+.sidebarResumeLayout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.5fr;
+  min-height: 100%;
+}
+
+.sidebarLeft {
+  background: linear-gradient(180deg, #0f172a, #1e293b);
+  color: #ffffff;
+  padding: 20px 18px;
+}
+
+.sidebarRight {
+  padding: 20px 18px;
+  background: #ffffff;
+}
+
+.sidebarProfileBlock {
+  margin-bottom: 16px;
+}
+
+.sidebarProfileBlock h1 {
+  margin: 10px 0 8px;
+  font-size: 28px;
+  line-height: 1.06;
+  color: #ffffff;
+}
+
+.sidebarProfileBlock p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sidebarLeft .resumeSection h2 {
+  color: #93c5fd;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 5px;
+}
+
+.sidebarLeft .resumeSection p,
+.sidebarLeft .resumeItemTop strong,
+.sidebarLeft .resumeItemTop span,
+.sidebarLeft .resumeList li {
+  color: #f8fafc;
+}
+
+.sidebarLeft .previewSkills span {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.sidebarLeft .resumeLiveLink {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  margin-top: 4px;
+  width: fit-content;
+}
+
+.sidebarRight .resumeSection h2 {
+  color: #1d4ed8;
+  border-bottom: 1px solid #dbeafe;
+  padding-bottom: 5px;
+}
+
+.sidebarRight .modernProjectCard,
+.sidebarRight .modernBlock {
+  padding: 10px 12px;
+  border: 1px solid #dceaff;
+  border-radius: 14px;
+  background: rgba(248, 251, 255, 0.96);
+}
+
+.sidebarRight .resumeLiveLink {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+/* ats */
+.template-ats {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+}
+
+.atsHeader {
+  text-align: left;
+  border-bottom: 2px solid #111827;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.atsHeader h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #111827;
+  font-weight: 800;
+}
+
+.atsHeader p {
+  margin: 6px 0 0;
+  color: #374151;
+  font-size: 12px;
+}
+
+.atsLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.template-ats .resumeSection h2 {
+  color: #111827;
+  border-bottom: 1px solid #d1d5db;
+  padding-bottom: 5px;
+}
+
+.template-ats .resumeSection p,
+.template-ats .resumeList li,
+.template-ats .resumeItemTop strong,
+.template-ats .resumeItemTop span,
+.template-ats .resumeRole,
+.template-ats small {
+  color: #374151;
+}
+
+.template-ats .resumeLiveLink {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+/* score page extras */
+.scoreHeroPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 220px;
+  background:
+    radial-gradient(circle at top right, rgba(96, 165, 250, 0.18), transparent 28%),
+    radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.18), transparent 30%),
+    rgba(13, 20, 45, 0.72);
+}
+
+.scoreLabelText {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #cbd5e1;
+  margin-bottom: 12px;
+}
+
+.resumeMainScore {
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 900;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.resumeScoreTag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  box-shadow: 0 14px 28px rgba(77, 91, 255, 0.22);
+}
+
+.scoreProgressWrap {
+  margin-top: 18px;
+}
+
+.scoreProgressTrack {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.scoreProgressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+}
+
+.savedResumeHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.savedResumeSubtext {
+  margin: 4px 0 0;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.savedResumeCard {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+}
+
+.savedResumeCard .resumeTemplate {
+  min-height: auto;
+}
+
+.savedResumeCard .modernHeroHeader,
+.savedResumeCard .modernMainGrid {
+  gap: 16px;
+}
+
+.savedResumeCard .modernNameWrap h1 {
+  font-size: 30px;
+}
+
+.savedResumeCard .modernSummary,
+.savedResumeCard .resumeSection p,
+.savedResumeCard .resumeList li {
+  line-height: 1.65;
+}
+
+@media (max-width: 1200px) {
+  .resumeBuilderGrid,
+  .resumeTopStats,
+  .resumeSectionsGrid,
+  .resumeScoreGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+  .modernHeroHeader,
+  .modernMainGrid,
+  .minimalTwoCols,
+  .executiveTop,
+  .executiveBottomGrid,
+  .suggestionGrid,
+  .sidebarResumeLayout,
+  .savedResumeCard .modernHeroHeader,
+  .savedResumeCard .modernMainGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .resumeFormGrid.two,
+  .executiveSkillGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .builderActions,
+  .topActionButtons {
+    flex-direction: column;
+  }
+
+  .builderActions button,
+  .topActionButtons button,
+  .topActionButtons label,
+  .topActionButtons select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .resumeBuilderPage {
+    padding: 16px;
+  }
+
+  .premiumHero {
+    padding: 22px;
+    border-radius: 22px;
+  }
+
+  .premiumHero h1 {
+    font-size: 28px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .panel h2 {
+    font-size: 20px;
+  }
+
+  .resumeTemplate {
+    padding: 16px;
+  }
+
+  .modernNameWrap h1,
+  .minimalHeader h1,
+  .executiveNameBlock h1,
+  .sidebarProfileBlock h1,
+  .atsHeader h1 {
+    font-size: 24px;
+  }
+
+  .resumeMainScore {
+    font-size: 48px;
+  }
+
+  .sidebarLeft,
+  .sidebarRight {
+    padding: 16px;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .premiumHero,
+  .resumeTopStats,
+  .resumeSectionsGrid,
+  .glass.panel:not(.resumePreviewPanel),
+  .resumeMessage {
+    display: none !important;
+  }
+
+  .resumeBuilderPage {
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .resumePreviewPanel {
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+    width: 100% !important;
+    max-width: 210mm !important;
+    padding: 0 !important;
+  }
+
+  .resumePreviewCard,
+  .resumeTemplate,
+  .template-modern,
+  .template-minimal,
+  .template-executive,
+  .template-sidebar,
+  .template-ats,
+  .modernNameWrap,
+  .modernSideCard,
+  .modernProjectCard,
+  .modernBlock,
+  .executiveContact,
+  .executiveSkillItem,
+  .resumeScoreTag,
+  .resumeLiveLink,
+  .previewSkills span {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .resumePreviewCard {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+}

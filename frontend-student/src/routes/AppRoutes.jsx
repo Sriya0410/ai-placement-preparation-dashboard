@@ -40,10 +40,12 @@ export default function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Public pages */}
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
+        {/* Protected student pages */}
         <Route element={<ProtectedRoute />}>
           <Route path="/student" element={<StudentLayout />}>
             <Route index element={<Navigate to="dashboard" replace />} />
@@ -87,6 +89,7 @@ export default function AppRoutes() {
           </Route>
         </Route>
 
+        {/* Optional short aliases */}
         <Route
           path="/dashboard"
           element={<Navigate to="/student/dashboard" replace />}
@@ -143,7 +146,6 @@ export default function AppRoutes() {
           path="/profile/password"
           element={<Navigate to="/student/profile/password" replace />}
         />
-
         <Route
           path="/aptitude"
           element={<Navigate to="/student/aptitude" replace />}
@@ -160,12 +162,12 @@ export default function AppRoutes() {
           path="/aptitude/history"
           element={<Navigate to="/student/aptitude/history" replace />}
         />
-
         <Route
           path="/skill-gap"
           element={<Navigate to="/student/skill-gap" replace />}
         />
 
+        {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

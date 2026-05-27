@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import API from "../../services/api";
 import "../../styles/pages/login.css";
@@ -19,15 +19,6 @@ const Login = () => {
     localStorage.removeItem("admin_token");
     localStorage.removeItem("user");
   };
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    const user = localStorage.getItem("user");
-
-    if (token && user) {
-      navigate("/student/dashboard", { replace: true });
-    }
-  }, [navigate]);
 
   const handleChange = (e) => {
     setForm((prev) => ({

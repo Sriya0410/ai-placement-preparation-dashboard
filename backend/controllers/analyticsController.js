@@ -1,8 +1,38 @@
 const db = require("../config/db");
 
+const safeScore = (value) => {
+  const num = Math.round(Number(value || 0));
+  if (Number.isNaN(num)) return 0;
+  return Math.max(0, Math.min(num, 100));
+};
+
+const calculateProfileScore = (user = {}) => {
+  const fields = [
+    user.name,
+    user.email,
+    user.phone,
+    user.college,
+    user.branch,
+    user.cgpa,
+  ];
+
+  const filled = fields.filter((item) => String(item || "").trim()).length;
+  return Math.round((filled / fields.length) * 100);
+};
+
+const getSingleScore = async (query, params = []) => {
+  try {
+    const [[row]] = await db.query(query, params);
+    return safeScore(row?.score);
+  } catch (error) {
+    console.error("Score query failed:", error.message);
+    return 0;
+  }
+};
+
 exports.getStudentAnalytics = async (req, res) => {
   try {
-    const userId = req.user?.id;
+    const userId = req.user?.id || req.user?.userId || req.user?.user_id;
 
     if (!userId) {
       return res.status(400).json({
@@ -11,20 +41,25 @@ exports.getStudentAnalytics = async (req, res) => {
       });
     }
 
-    const [trendRows] = await db.query(
-      `
-      SELECT DATE(created_at) AS date,
-             COALESCE(AVG(average_core_score), 0) AS score
-      FROM readiness_predictions
-      WHERE user_id = ?
-      GROUP BY DATE(created_at)
-      ORDER BY date ASC
-      LIMIT 7
-      `,
-      [userId]
-    );
+    let profileScore = 0;
 
-    const [[coding]] = await db.query(
+    try {
+      const [[user]] = await db.query(
+        `
+        SELECT id, name, email, phone, college, branch, cgpa
+        FROM users
+        WHERE id = ?
+        LIMIT 1
+        `,
+        [userId]
+      );
+
+      profileScore = calculateProfileScore(user || {});
+    } catch (error) {
+      console.error("Profile score query failed:", error.message);
+    }
+
+    const codingScore = await getSingleScore(
       `
       SELECT COALESCE(
         MAX(
@@ -41,7 +76,7 @@ exports.getStudentAnalytics = async (req, res) => {
       [userId]
     );
 
-    const [[aptitude]] = await db.query(
+    const aptitudeScore = await getSingleScore(
       `
       SELECT COALESCE(MAX(percentage), 0) AS score
       FROM aptitude_tests
@@ -50,7 +85,7 @@ exports.getStudentAnalytics = async (req, res) => {
       [userId]
     );
 
-    const [[communication]] = await db.query(
+    const communicationScore = await getSingleScore(
       `
       SELECT COALESCE(MAX(overall_score), 0) AS score
       FROM communication_attempts
@@ -59,7 +94,7 @@ exports.getStudentAnalytics = async (req, res) => {
       [userId]
     );
 
-    const [[interview]] = await db.query(
+    const interviewScore = await getSingleScore(
       `
       SELECT COALESCE(MAX(overall_score), 0) AS score
       FROM mock_interview_attempts
@@ -68,7 +103,7 @@ exports.getStudentAnalytics = async (req, res) => {
       [userId]
     );
 
-    const [[resume]] = await db.query(
+    const resumeScore = await getSingleScore(
       `
       SELECT COALESCE(MAX(ats_score), 0) AS score
       FROM resume_scores
@@ -78,33 +113,72 @@ exports.getStudentAnalytics = async (req, res) => {
     );
 
     const skills = [
-      { name: "Coding", score: Math.round(Number(coding?.score || 0)) },
-      { name: "Aptitude", score: Math.round(Number(aptitude?.score || 0)) },
-      { name: "Communication", score: Math.round(Number(communication?.score || 0)) },
-      { name: "Interview", score: Math.round(Number(interview?.score || 0)) },
-      { name: "Resume", score: Math.round(Number(resume?.score || 0)) },
+      { name: "Coding", score: codingScore },
+      { name: "Aptitude", score: aptitudeScore },
+      { name: "Communication", score: communicationScore },
+      { name: "Interview", score: interviewScore },
+      { name: "Resume", score: resumeScore },
+      { name: "Profile", score: profileScore },
     ];
 
-    const safeTrend =
-      trendRows && trendRows.length
+    const averageScore = safeScore(
+      skills.reduce((sum, item) => sum + item.score, 0) / skills.length
+    );
+
+    let trendRows = [];
+
+    try {
+      const [rows] = await db.query(
+        `
+        SELECT DATE(created_at) AS date,
+               COALESCE(AVG(average_core_score), 0) AS score
+        FROM readiness_predictions
+        WHERE user_id = ?
+        GROUP BY DATE(created_at)
+        ORDER BY date ASC
+        LIMIT 7
+        `,
+        [userId]
+      );
+
+      trendRows = rows || [];
+    } catch (error) {
+      console.error("Trend query failed:", error.message);
+    }
+
+    const trend =
+      trendRows.length > 0
         ? trendRows.map((item) => ({
             date: item.date,
-            score: Math.round(Number(item.score || 0)),
+            score: safeScore(item.score),
           }))
         : [
             {
               date: "Current",
-              score: Math.round(
-                skills.reduce((sum, item) => sum + item.score, 0) / skills.length
-              ),
+              score: averageScore,
             },
           ];
 
     return res.status(200).json({
       success: true,
       data: {
-        trend: safeTrend,
+        averageScore,
+        readinessLabel:
+          averageScore >= 80
+            ? "Placement Ready"
+            : averageScore >= 60
+            ? "Improving"
+            : "Needs Focus",
+        trend,
         skills,
+        scores: {
+          coding: codingScore,
+          aptitude: aptitudeScore,
+          communication: communicationScore,
+          interview: interviewScore,
+          resume: resumeScore,
+          profile: profileScore,
+        },
       },
     });
   } catch (error) {
@@ -116,6 +190,7 @@ exports.getStudentAnalytics = async (req, res) => {
     });
   }
 };
+
 exports.getAdminAnalytics = async (req, res) => {
   try {
     const role = req.user?.role;
@@ -128,18 +203,20 @@ exports.getAdminAnalytics = async (req, res) => {
     }
 
     const [students] = await db.query(`
-      SELECT id, name, email, branch
+      SELECT id, name, email, branch, phone, college, cgpa
       FROM users
-      WHERE role = 'student'
+      WHERE role = 'student' OR role = 'STUDENT'
     `);
 
     const departmentMap = {};
+
     const weakModuleStats = {
       Coding: 0,
       Aptitude: 0,
       Communication: 0,
       Interview: 0,
       Resume: 0,
+      Profile: 0,
     };
 
     const topPerformers = [];
@@ -152,7 +229,7 @@ exports.getAdminAnalytics = async (req, res) => {
     for (const student of students) {
       const userId = student.id;
 
-      const [[coding]] = await db.query(
+      const coding = await getSingleScore(
         `
         SELECT COALESCE(
           MAX(
@@ -169,7 +246,7 @@ exports.getAdminAnalytics = async (req, res) => {
         [userId]
       );
 
-      const [[aptitude]] = await db.query(
+      const aptitude = await getSingleScore(
         `
         SELECT COALESCE(MAX(percentage), 0) AS score
         FROM aptitude_tests
@@ -178,7 +255,7 @@ exports.getAdminAnalytics = async (req, res) => {
         [userId]
       );
 
-      const [[communication]] = await db.query(
+      const communication = await getSingleScore(
         `
         SELECT COALESCE(MAX(overall_score), 0) AS score
         FROM communication_attempts
@@ -187,7 +264,7 @@ exports.getAdminAnalytics = async (req, res) => {
         [userId]
       );
 
-      const [[interview]] = await db.query(
+      const interview = await getSingleScore(
         `
         SELECT COALESCE(MAX(overall_score), 0) AS score
         FROM mock_interview_attempts
@@ -196,7 +273,7 @@ exports.getAdminAnalytics = async (req, res) => {
         [userId]
       );
 
-      const [[resume]] = await db.query(
+      const resume = await getSingleScore(
         `
         SELECT COALESCE(MAX(ats_score), 0) AS score
         FROM resume_scores
@@ -205,20 +282,20 @@ exports.getAdminAnalytics = async (req, res) => {
         [userId]
       );
 
+      const profile = calculateProfileScore(student);
+
       const scores = {
-        Coding: Math.round(Number(coding?.score || 0)),
-        Aptitude: Math.round(Number(aptitude?.score || 0)),
-        Communication: Math.round(Number(communication?.score || 0)),
-        Interview: Math.round(Number(interview?.score || 0)),
-        Resume: Math.round(Number(resume?.score || 0)),
+        Coding: coding,
+        Aptitude: aptitude,
+        Communication: communication,
+        Interview: interview,
+        Resume: resume,
+        Profile: profile,
       };
 
-      const avgScore = Math.round(
-        (scores.Coding +
-          scores.Aptitude +
-          scores.Communication +
-          scores.Interview +
-          scores.Resume) / 5
+      const avgScore = safeScore(
+        Object.values(scores).reduce((sum, score) => sum + score, 0) /
+          Object.values(scores).length
       );
 
       if (avgScore >= 80) placementReady++;
@@ -241,10 +318,10 @@ exports.getAdminAnalytics = async (req, res) => {
       let weakestModule = "Coding";
       let weakestScore = scores.Coding;
 
-      Object.entries(scores).forEach(([module, score]) => {
+      Object.entries(scores).forEach(([moduleName, score]) => {
         if (score < weakestScore) {
           weakestScore = score;
-          weakestModule = module;
+          weakestModule = moduleName;
         }
       });
 
@@ -255,6 +332,7 @@ exports.getAdminAnalytics = async (req, res) => {
         email: student.email,
         branch,
         avgScore,
+        scores,
       });
 
       if (avgScore < 60) {
@@ -264,13 +342,14 @@ exports.getAdminAnalytics = async (req, res) => {
           branch,
           weakestModule,
           avgScore,
+          scores,
         });
       }
     }
 
     const departmentPerformance = Object.values(departmentMap).map((item) => ({
       branch: item.branch,
-      avgScore: Math.round(item.totalScore / item.count),
+      avgScore: safeScore(item.totalScore / item.count),
     }));
 
     const weakModuleStatsArray = Object.entries(weakModuleStats).map(

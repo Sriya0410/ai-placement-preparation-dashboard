@@ -13,7 +13,7 @@ export default function AdminSidebar({ open, onClose }) {
     localStorage.removeItem("admin_token");
     localStorage.removeItem("token");
     handleClose();
-    navigate("/admin/login", { replace: true });
+    navigate("/admin", { replace: true });
   };
 
   const navClass = ({ isActive }) =>

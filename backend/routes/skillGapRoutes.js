@@ -1,13 +1,40 @@
 const express = require("express");
+
 const router = express.Router();
 
-const authMiddleware = require("../middleware/authMiddleware");
+const auth = require("../middleware/authMiddleware");
+const allowRoles = require("../middleware/roleMiddleware");
+
 const {
   getStudentSkillGap,
   getAdminSkillGap,
 } = require("../controllers/skillGapController");
 
-router.get("/student", authMiddleware, getStudentSkillGap);
-router.get("/admin", authMiddleware, getAdminSkillGap);
+const studentAccess = [
+  "STUDENT",
+  "ADMIN",
+  "student",
+  "admin",
+  "Student",
+  "Admin",
+  "USER",
+  "user",
+];
+
+const adminAccess = ["ADMIN", "admin", "Admin"];
+
+router.get(
+  "/student",
+  auth,
+  allowRoles(...studentAccess),
+  getStudentSkillGap
+);
+
+router.get(
+  "/admin",
+  auth,
+  allowRoles(...adminAccess),
+  getAdminSkillGap
+);
 
 module.exports = router;

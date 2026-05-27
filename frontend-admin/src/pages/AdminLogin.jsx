@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../styles/admin-login.css";
 import API from "../services/api";
@@ -13,28 +13,6 @@ const AdminLogin = () => {
 
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-
-  useEffect(() => {
-    const token =
-      localStorage.getItem("admin_token") || localStorage.getItem("token");
-    const rawUser = localStorage.getItem("user");
-
-    if (!token || !rawUser) return;
-
-    try {
-      const parsedUser = JSON.parse(rawUser);
-      const role = String(parsedUser?.role || "").toUpperCase();
-
-      if (role === "ADMIN") {
-        navigate("/admin/dashboard", { replace: true });
-      }
-    } catch (error) {
-      console.error("Invalid user data in localStorage", error);
-      localStorage.removeItem("admin_token");
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
-    }
-  }, [navigate]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -54,7 +32,6 @@ const AdminLogin = () => {
       localStorage.removeItem("user");
 
       const res = await API.post("/admin/auth/login", form);
-      console.log("LOGIN RESPONSE:", res.data);
 
       const loggedInUser = res?.data?.user;
       const token = res?.data?.token;
