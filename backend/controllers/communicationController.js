@@ -13,9 +13,13 @@ const safeDuration = (value) => {
   return Math.round(duration);
 };
 
+const getUserIdFromRequest = (req) => {
+  return req.user?.id || req.user?.userId || req.user?.user_id;
+};
+
 const submitCommunicationAttempt = async (req, res) => {
   try {
-    const userId = req.user?.id || req.user?.userId || req.user?.user_id;
+    const userId = getUserIdFromRequest(req);
 
     const {
       topic,
@@ -99,6 +103,7 @@ const submitCommunicationAttempt = async (req, res) => {
       message: "Communication attempt saved successfully",
       data: {
         id: result.insertId,
+        user_id: userId,
         topic: cleanTopic,
         transcript: cleanTranscript,
         duration_seconds: finalDuration,
@@ -119,7 +124,7 @@ const submitCommunicationAttempt = async (req, res) => {
 
 const getMyCommunicationAttempts = async (req, res) => {
   try {
-    const userId = req.user?.id || req.user?.userId || req.user?.user_id;
+    const userId = getUserIdFromRequest(req);
 
     if (!userId) {
       return res.status(401).json({
@@ -146,11 +151,10 @@ const getMyCommunicationAttempts = async (req, res) => {
         strengths,
         improvements,
         duration_seconds,
-        attempt_date,
-        created_at
+        attempt_date
       FROM communication_attempts
       WHERE user_id = ?
-      ORDER BY id DESC
+      ORDER BY attempt_date DESC, id DESC
       `,
       [userId]
     );
@@ -174,7 +178,7 @@ const getMyCommunicationAttempts = async (req, res) => {
 
 const getCommunicationSummary = async (req, res) => {
   try {
-    const userId = req.user?.id || req.user?.userId || req.user?.user_id;
+    const userId = getUserIdFromRequest(req);
 
     if (!userId) {
       return res.status(401).json({
@@ -259,14 +263,13 @@ const getAdminCommunicationResults = async (req, res) => {
         c.improvements,
         c.duration_seconds,
         c.attempt_date,
-        c.created_at,
         u.name,
         u.email,
         u.branch,
         u.college
       FROM communication_attempts c
       JOIN users u ON u.id = c.user_id
-      ORDER BY c.id DESC
+      ORDER BY c.attempt_date DESC, c.id DESC
       `
     );
 

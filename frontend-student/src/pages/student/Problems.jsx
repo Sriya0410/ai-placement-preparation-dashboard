@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+
 import { Link } from "react-router-dom";
 import {
   getProblems,
@@ -16,16 +17,24 @@ export default function Problems() {
   });
   const [loading, setLoading] = useState(true);
 
+  const user = useMemo(() => {
+    try {
+      return JSON.parse(localStorage.getItem("user")) || {};
+    } catch {
+      return {};
+    }
+  }, []);
+
   useEffect(() => {
     loadInitial();
-  }, []);
+  }, [user?.id]);
 
   const loadInitial = async () => {
     try {
       setLoading(true);
 
       const [problemRes, categoryRes] = await Promise.all([
-        getProblems(),
+        getProblems({ userId: user?.id || 0 }),
         getProblemCategories(),
       ]);
 
@@ -57,6 +66,7 @@ export default function Problems() {
       setLoading(true);
 
       const res = await getProblems({
+        userId: user?.id || 0,
         search: filters.search,
         category: filters.category,
         difficulty: filters.difficulty,
@@ -83,10 +93,11 @@ export default function Problems() {
   return (
     <div className="problemsPage">
       <div className="problemsTopBar">
-  <Link to="/student/coding-practice" className="backBtn">
-    ← Back to Coding Practice
-  </Link>
-</div>
+        <Link to="/student/coding-practice" className="backBtn">
+          ← Back to Coding Practice
+        </Link>
+      </div>
+
       <div className="problemsShell">
         <div className="problemsHeader">
           <div>
@@ -167,7 +178,7 @@ export default function Problems() {
                 </p>
 
                 <div className="problemStatsRow">
-                  <span>Acceptance: {problem.acceptance_rate || 0}%</span>
+                  <span>Acceptance: {problem.acceptance_rate || "0.0"}%</span>
                   <span>
                     {problem.accepted_submissions || 0}/
                     {problem.total_submissions || 0}

@@ -2,7 +2,14 @@ const pool = require("../config/db");
 
 async function getProblems(req, res) {
   try {
-    const { search = "", category = "", difficulty = "" } = req.query;
+    const {
+      search = "",
+      category = "",
+      difficulty = "",
+      userId = 0,
+    } = req.query;
+
+    const currentUserId = Number(userId) || 0;
 
     let sql = `
       SELECT
@@ -24,22 +31,28 @@ async function getProblems(req, res) {
         p.created_at,
         p.updated_at,
         c.name AS category_name,
+
         (
           SELECT COUNT(*)
           FROM problem_submissions ps
           WHERE ps.problem_id = p.id
+          AND ps.user_id = ?
         ) AS total_submissions,
+
         (
           SELECT COUNT(*)
           FROM problem_submissions ps
-          WHERE ps.problem_id = p.id AND ps.verdict = 'Accepted'
+          WHERE ps.problem_id = p.id
+          AND ps.user_id = ?
+          AND ps.verdict = 'Accepted'
         ) AS accepted_submissions
+
       FROM problems p
       LEFT JOIN problem_categories c ON c.id = p.category_id
       WHERE 1 = 1
     `;
 
-    const values = [];
+    const values = [currentUserId, currentUserId];
 
     if (search.trim()) {
       sql += ` AND (p.title LIKE ? OR p.description LIKE ?)`;
@@ -66,6 +79,8 @@ async function getProblems(req, res) {
 
       return {
         ...row,
+        total_submissions: total,
+        accepted_submissions: accepted,
         acceptance_rate:
           total > 0 ? ((accepted / total) * 100).toFixed(1) : "0.0",
       };
@@ -106,6 +121,7 @@ async function getProblemCategories(_req, res) {
 async function getProblemById(req, res) {
   try {
     const id = Number(req.params.id);
+    const currentUserId = Number(req.query.userId) || 0;
 
     if (!id || Number.isNaN(id)) {
       return res.status(400).json({
@@ -118,20 +134,26 @@ async function getProblemById(req, res) {
       `SELECT
          p.*,
          c.name AS category_name,
+
          (
            SELECT COUNT(*)
            FROM problem_submissions ps
            WHERE ps.problem_id = p.id
+           AND ps.user_id = ?
          ) AS total_submissions,
+
          (
            SELECT COUNT(*)
            FROM problem_submissions ps
-           WHERE ps.problem_id = p.id AND ps.verdict = 'Accepted'
+           WHERE ps.problem_id = p.id
+           AND ps.user_id = ?
+           AND ps.verdict = 'Accepted'
          ) AS accepted_submissions
+
        FROM problems p
        LEFT JOIN problem_categories c ON c.id = p.category_id
        WHERE p.id = ?`,
-      [id]
+      [currentUserId, currentUserId, id]
     );
 
     if (!problem) {
@@ -164,6 +186,8 @@ async function getProblemById(req, res) {
       success: true,
       data: {
         ...problem,
+        total_submissions: total,
+        accepted_submissions: accepted,
         acceptance_rate:
           total > 0 ? ((accepted / total) * 100).toFixed(1) : "0.0",
         starter_codes: starterCodes,

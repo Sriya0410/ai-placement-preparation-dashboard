@@ -40,7 +40,11 @@ const upload = multer({
   },
 });
 
-/* STUDENT ROUTES */
+/*
+|--------------------------------------------------------------------------
+| Student Resume Routes
+|--------------------------------------------------------------------------
+*/
 
 router.get(
   "/my",
@@ -78,8 +82,6 @@ router.get(
   controller.getMyResumeScore
 );
 
-/* TEMPLATE ROUTES */
-
 router.get(
   "/templates",
   auth,
@@ -94,7 +96,11 @@ router.put(
   controller.updateMyResumeTemplate
 );
 
-/* ADMIN ROUTES */
+/*
+|--------------------------------------------------------------------------
+| Admin Resume Routes
+|--------------------------------------------------------------------------
+*/
 
 router.get(
   "/admin/list",

@@ -1,0 +1,303 @@
+.adminMockSubmissionsPage {
+  min-height: 100vh;
+  padding: 26px;
+  color: #e8eefc;
+  background:
+    radial-gradient(circle at top left, rgba(236, 72, 153, 0.15), transparent 32%),
+    radial-gradient(circle at top right, rgba(139, 92, 246, 0.14), transparent 30%),
+    linear-gradient(180deg, #07112a 0%, #08142f 100%);
+}
+
+.adminMockHero,
+.adminMockPanel,
+.adminMockStatCard {
+  background: rgba(9, 18, 45, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+.adminMockHero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 30px;
+  border-radius: 30px;
+  margin-bottom: 24px;
+}
+
+.adminMockHero h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 36px;
+  line-height: 1.12;
+}
+
+.adminMockHero p {
+  max-width: 820px;
+  margin: 10px 0 0;
+  color: #9eb0d0;
+  line-height: 1.7;
+}
+
+.adminMockEyebrow {
+  margin: 0 0 8px;
+  color: #f0abfc;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+.adminMockSecondaryBtn,
+.adminMockFilters button {
+  border: none;
+  cursor: pointer;
+  border-radius: 15px;
+  padding: 12px 16px;
+  font-weight: 850;
+  color: #e8eefc;
+  background: rgba(255, 255, 255, 0.1);
+  transition: 0.2s ease;
+}
+
+.adminMockSecondaryBtn:hover,
+.adminMockFilters button:hover {
+  transform: translateY(-1px);
+}
+
+.adminMockMessage {
+  padding: 14px 16px;
+  border-radius: 18px;
+  margin-bottom: 18px;
+  color: #fce7f3;
+  background: rgba(236, 72, 153, 0.14);
+  border: 1px solid rgba(236, 72, 153, 0.28);
+  font-weight: 750;
+}
+
+.adminMockStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.adminMockStatCard {
+  padding: 20px;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.adminMockStatCard::after {
+  content: "";
+  position: absolute;
+  right: -35px;
+  bottom: -45px;
+  width: 120px;
+  height: 120px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.adminMockStatCard.success::after {
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.adminMockStatCard.warning::after {
+  background: rgba(250, 204, 21, 0.12);
+}
+
+.adminMockStatCard.danger::after {
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.adminMockStatCard span {
+  display: block;
+  color: #9eb0d0;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.adminMockStatCard strong {
+  display: block;
+  margin-top: 10px;
+  color: #ffffff;
+  font-size: 28px;
+  line-height: 1.1;
+  position: relative;
+  z-index: 1;
+}
+
+.adminMockStatCard p {
+  margin: 10px 0 0;
+  color: #94a3b8;
+  line-height: 1.5;
+  font-size: 13px;
+  position: relative;
+  z-index: 1;
+}
+
+.adminMockPanel {
+  padding: 24px;
+  border-radius: 26px;
+  margin-bottom: 24px;
+}
+
+.adminMockPanelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.adminMockPanel h2 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.adminMockPanel p {
+  color: #9eb0d0;
+  line-height: 1.7;
+}
+
+.adminMockFilters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.adminMockFilters input,
+.adminMockFilters select {
+  min-height: 44px;
+  border-radius: 15px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  outline: none;
+  padding: 0 14px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.adminMockFilters input {
+  min-width: 290px;
+}
+
+.adminMockFilters select option {
+  color: #111827;
+}
+
+.adminMockTableWrap {
+  overflow-x: auto;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+}
+
+.adminMockTable {
+  width: 100%;
+  min-width: 1160px;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.adminMockTable th,
+.adminMockTable td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+}
+
+.adminMockTable th {
+  color: #f0abfc;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.adminMockTable td {
+  color: #e5e7eb;
+  font-size: 14px;
+}
+
+.adminMockTable tr:hover td {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.mockScorePill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.mockScorePill.strong {
+  color: #bbf7d0;
+  background: rgba(34, 197, 94, 0.16);
+}
+
+.mockScorePill.moderate {
+  color: #fef08a;
+  background: rgba(250, 204, 21, 0.16);
+}
+
+.mockScorePill.weak {
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.16);
+}
+
+.mockScorePill.pending {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+@media (max-width: 1320px) {
+  .adminMockStatsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .adminMockSubmissionsPage {
+    padding: 16px;
+  }
+
+  .adminMockHero,
+  .adminMockPanelHeader {
+    flex-direction: column;
+  }
+
+  .adminMockHero,
+  .adminMockPanel,
+  .adminMockStatCard {
+    border-radius: 22px;
+  }
+
+  .adminMockHero h1 {
+    font-size: 28px;
+  }
+
+  .adminMockStatsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .adminMockFilters {
+    width: 100%;
+  }
+
+  .adminMockFilters input,
+  .adminMockFilters select,
+  .adminMockFilters button {
+    width: 100%;
+    min-width: 0;
+  }
+}

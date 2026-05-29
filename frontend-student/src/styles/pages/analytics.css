@@ -2,16 +2,10 @@
   min-height: 100vh;
   padding: 26px 18px 38px;
   background:
-    radial-gradient(circle at top left, rgba(124, 58, 237, 0.16), transparent 30%),
-    radial-gradient(circle at top right, rgba(20, 184, 166, 0.10), transparent 28%),
-    linear-gradient(180deg, #07112a 0%, #0a1736 100%);
+    radial-gradient(circle at top left, rgba(124, 58, 237, 0.18), transparent 32%),
+    radial-gradient(circle at top right, rgba(20, 184, 166, 0.13), transparent 30%),
+    linear-gradient(180deg, #07112a 0%, #08142f 100%);
   color: #eaf1ff;
-}
-
-.analyticsShell {
-  width: 100%;
-  max-width: 1520px;
-  margin: 0 auto;
 }
 
 .analyticsStateCard {
@@ -21,6 +15,12 @@
   padding: 24px;
   color: #dce8ff;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
+}
+
+.analyticsStateCard.error {
+  color: #fecaca;
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(127, 29, 29, 0.4);
 }
 
 .analyticsHero {
@@ -39,7 +39,7 @@
 .analyticsInsightCard,
 .analyticsSummaryPanel {
   background: rgba(9, 18, 45, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.085);
   border-radius: 26px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
   backdrop-filter: blur(12px);
@@ -47,14 +47,17 @@
 
 .analyticsHeroContent {
   padding: 30px;
+  background:
+    linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(20, 184, 166, 0.08)),
+    rgba(9, 18, 45, 0.9);
 }
 
 .analyticsKicker {
   margin: 0 0 10px;
   color: #8b5cf6;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-weight: 800;
   font-size: 12px;
 }
 
@@ -77,11 +80,26 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.analyticsHeroScore::after {
+  content: "";
+  position: absolute;
+  right: -45px;
+  bottom: -55px;
+  width: 150px;
+  height: 150px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.18);
 }
 
 .analyticsHeroScore span {
   color: #8ea5cb;
   font-size: 13px;
+  font-weight: 700;
+  z-index: 1;
 }
 
 .analyticsHeroScore strong {
@@ -89,10 +107,12 @@
   line-height: 1;
   margin: 12px 0 10px;
   color: #ffffff;
+  z-index: 1;
 }
 
 .analyticsHeroScore small {
   color: #9eb0d0;
+  z-index: 1;
 }
 
 .analyticsMiniStats {
@@ -111,6 +131,7 @@
   font-size: 13px;
   color: #8ea5cb;
   margin-bottom: 8px;
+  font-weight: 700;
 }
 
 .analyticsMiniCard strong {
@@ -198,11 +219,15 @@
 
 .analyticsTableWrap {
   overflow-x: auto;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .analyticsTable {
   width: 100%;
+  min-width: 640px;
   border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.035);
 }
 
 .analyticsTable th,
@@ -213,14 +238,21 @@
 }
 
 .analyticsTable th {
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 800;
   color: #8fb1df;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(255, 255, 255, 0.035);
 }
 
 .analyticsTable td {
   font-size: 14px;
   color: #eef4ff;
+}
+
+.analyticsTable tr:hover td {
+  background: rgba(255, 255, 255, 0.035);
 }
 
 .analyticsBadge {
@@ -231,7 +263,7 @@
   padding: 7px 12px;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .analyticsBadge.strong {
@@ -272,8 +304,14 @@
     border-radius: 20px;
   }
 
-  .analyticsHeroContent {
-    padding: 22px;
+  .analyticsHeroContent,
+  .analyticsHeroScore,
+  .analyticsMiniCard,
+  .analyticsMainPanel,
+  .analyticsPanel,
+  .analyticsInsightCard,
+  .analyticsSummaryPanel {
+    padding: 20px;
   }
 
   .analyticsHeroContent h1 {

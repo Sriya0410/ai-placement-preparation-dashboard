@@ -12,6 +12,7 @@ export default function AdminSidebar({ open, onClose }) {
     localStorage.removeItem("user");
     localStorage.removeItem("admin_token");
     localStorage.removeItem("token");
+
     handleClose();
     navigate("/admin", { replace: true });
   };
@@ -55,7 +56,7 @@ export default function AdminSidebar({ open, onClose }) {
             className={navClass}
             onClick={handleClose}
           >
-            Analytics
+            Overall Analytics
           </NavLink>
 
           <NavLink
@@ -74,7 +75,15 @@ export default function AdminSidebar({ open, onClose }) {
             className={navClass}
             onClick={handleClose}
           >
-            Problems
+            Coding Problems
+          </NavLink>
+
+          <NavLink
+            to="/admin/code-submissions"
+            className={navClass}
+            onClick={handleClose}
+          >
+            Code Submissions
           </NavLink>
 
           <div className="adminNavDivider" />
@@ -89,11 +98,19 @@ export default function AdminSidebar({ open, onClose }) {
           </NavLink>
 
           <NavLink
-            to="/admin/interview-results"
+            to="/admin/communication-submissions"
             className={navClass}
             onClick={handleClose}
           >
-            Interview Results
+            Communication Submissions
+          </NavLink>
+
+          <NavLink
+            to="/admin/mock-submissions"
+            className={navClass}
+            onClick={handleClose}
+          >
+            Mock Interview Submissions
           </NavLink>
 
           <div className="adminNavDivider" />
@@ -124,6 +141,14 @@ export default function AdminSidebar({ open, onClose }) {
             onClick={handleClose}
           >
             Aptitude Questions
+          </NavLink>
+
+          <NavLink
+            to="/admin/aptitude-submissions"
+            className={navClass}
+            onClick={handleClose}
+          >
+            Aptitude Submissions
           </NavLink>
 
           <div className="adminNavDivider" />

@@ -235,147 +235,212 @@ function SectionEditor({
   onRemove,
   onClear,
   onToggleSection,
+  isOpen,
+  onOpen,
+  stepNumber,
 }) {
-  if (!enabled) {
-    return (
-      <div className="glass panel sectionHalf disabledSectionCard">
-        <div>
-          <h2>{title}</h2>
-          <p className="sectionSubText">
-            This section is hidden from preview and will not be saved until you add it back.
-          </p>
-        </div>
+  const itemCount = Array.isArray(items)
+    ? items.filter((item) =>
+        Object.values(item || {}).some((value) => String(value || "").trim())
+      ).length
+    : 0;
 
-        <button
-          type="button"
-          className="addBtn"
-          onClick={() => onToggleSection(section, true)}
-        >
-          + Add {title} Section
-        </button>
-      </div>
-    );
-  }
+  const isExperience = section === "experience";
 
   return (
-    <div className="glass panel sectionHalf">
-      <div className="sectionHeader">
-        <div>
-          <h2>{title}</h2>
-          {subtitle ? <p className="sectionSubText">{subtitle}</p> : null}
-        </div>
+    <div
+      className={`glass panel accordionSection ${isOpen ? "open" : ""} ${
+        enabled ? "" : "disabledSectionCard"
+      }`}
+    >
+      <button
+        type="button"
+        className="accordionHeader"
+        onClick={() => onOpen(section)}
+      >
+        <span className="accordionStep">{stepNumber}</span>
 
-        <div className="sectionHeaderActions">
-          <button type="button" className="addBtn" onClick={() => onAdd(section)}>
-            + Add
-          </button>
+        <span className="accordionTitleBlock">
+          <strong>{title}</strong>
+          {subtitle ? <small>{subtitle}</small> : null}
+        </span>
+
+        <span className="accordionMeta">
+          {enabled ? `${itemCount} item${itemCount === 1 ? "" : "s"}` : "Hidden"}
+        </span>
+
+        <span className={`accordionArrow ${isOpen ? "rotate" : ""}`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </span>
+      </button>
+
+      {!isOpen ? null : !enabled ? (
+        <div className="accordionBody">
+          <div className="emptySectionNotice">
+            <h3>
+              {isExperience
+                ? "No experience added"
+                : `${title} section is hidden`}
+            </h3>
+
+            <p>
+              {isExperience
+                ? "Freshers can keep this section hidden. Your projects will show your practical work."
+                : "This section is hidden from preview and will not be saved until you add it back."}
+            </p>
+          </div>
 
           <button
             type="button"
-            className="clearSectionBtn"
-            onClick={() => onClear(section)}
+            className="addBtn"
+            onClick={() => onToggleSection(section, true)}
           >
-            Clear
-          </button>
-
-          <button
-            type="button"
-            className="removeSectionBtn"
-            onClick={() => onToggleSection(section, false)}
-          >
-            Remove Section
+            + Add {title} Section
           </button>
         </div>
-      </div>
-
-      {items.length ? (
-        items.map((item, index) => (
-          <div className="repeatCard" key={`${section}-${index}`}>
-            <div className="resumeFormGrid two">
-              {fields.map((fieldObj) => {
-                const {
-                  name,
-                  label,
-                  type = "text",
-                  placeholder = "",
-                  options = [],
-                } = fieldObj;
-
-                const isOtherSelected = item[name] === "Other";
-
-                return (
-                  <label key={name}>
-                    {label}
-
-                    {type === "textarea" ? (
-                      <textarea
-                        rows="4"
-                        value={item[name] || ""}
-                        onChange={(e) =>
-                          onChange(section, index, name, e.target.value)
-                        }
-                        placeholder={placeholder || label}
-                      />
-                    ) : type === "select" ? (
-                      <>
-                        <select
-                          className="darkSelect"
-                          value={item[name] || ""}
-                          onChange={(e) =>
-                            onDropdownChange(section, index, name, e.target.value)
-                          }
-                        >
-                          <option value="">Select {label}</option>
-
-                          {options.map((option) => (
-                            <option key={option} value={option}>
-                              {option}
-                            </option>
-                          ))}
-                        </select>
-
-                        {isOtherSelected ? (
-                          <input
-                            className="otherInput"
-                            value={item[`${name}_custom`] || ""}
-                            onChange={(e) =>
-                              onChange(
-                                section,
-                                index,
-                                `${name}_custom`,
-                                e.target.value
-                              )
-                            }
-                            placeholder={`Enter custom ${label.toLowerCase()}`}
-                          />
-                        ) : null}
-                      </>
-                    ) : (
-                      <input
-                        value={item[name] || ""}
-                        onChange={(e) =>
-                          onChange(section, index, name, e.target.value)
-                        }
-                        placeholder={placeholder || label}
-                      />
-                    )}
-                  </label>
-                );
-              })}
+      ) : (
+        <div className="accordionBody">
+          <div className="sectionHeader compact">
+            <div>
+              <h2>{title}</h2>
+              {subtitle ? <p className="sectionSubText">{subtitle}</p> : null}
             </div>
 
-            <button
-              type="button"
-              className="removeBtn"
-              onClick={() => onRemove(section, index)}
-            >
-              Remove Item
-            </button>
+            <div className="sectionHeaderActions">
+              <button type="button" className="addBtn" onClick={() => onAdd(section)}>
+                + Add
+              </button>
+
+              <button type="button" className="clearSectionBtn" onClick={() => onClear(section)}>
+                Clear
+              </button>
+
+              <button
+                type="button"
+                className="removeSectionBtn"
+                onClick={() => onToggleSection(section, false)}
+              >
+                {isExperience ? "No Experience / Hide" : "Hide"}
+              </button>
+            </div>
           </div>
-        ))
-      ) : (
-        <div className="repeatCard">
-          <p className="previewPlaceholder">No {title.toLowerCase()} added yet.</p>
+
+          {items.length ? (
+            items.map((item, index) => (
+              <div
+                className={`repeatCard ${isExperience ? "experienceRepeatCard" : ""}`}
+                key={`${section}-${index}`}
+              >
+                <div className="repeatCardTop">
+                  <div>
+                    <span className="repeatCardTitle">
+                      {title} {index + 1}
+                    </span>
+
+                    {isExperience ? (
+                      <small className="repeatCardHint">
+                        Internship, training, workshop, freelance, or academic project experience.
+                      </small>
+                    ) : null}
+                  </div>
+
+                  <button
+                    type="button"
+                    className="deleteItemBtn"
+                    onClick={() => onRemove(section, index)}
+                    title={`Delete ${title} ${index + 1}`}
+                  >
+                    Delete
+                  </button>
+                </div>
+
+                <div className="resumeFormGrid two">
+                  {fields.map((fieldObj) => {
+                    const {
+                      name,
+                      label,
+                      type = "text",
+                      placeholder = "",
+                      options = [],
+                    } = fieldObj;
+
+                    const isOtherSelected = item[name] === "Other";
+
+                    return (
+                      <label key={name}>
+                        {label}
+
+                        {type === "textarea" ? (
+                          <textarea
+                            rows="4"
+                            value={item[name] || ""}
+                            onChange={(e) =>
+                              onChange(section, index, name, e.target.value)
+                            }
+                            placeholder={placeholder || label}
+                          />
+                        ) : type === "select" ? (
+                          <>
+                            <select
+                              className="darkSelect"
+                              value={item[name] || ""}
+                              onChange={(e) =>
+                                onDropdownChange(section, index, name, e.target.value)
+                              }
+                            >
+                              <option value="">Select {label}</option>
+
+                              {options.map((option) => (
+                                <option key={option} value={option}>
+                                  {option}
+                                </option>
+                              ))}
+                            </select>
+
+                            {isOtherSelected ? (
+                              <input
+                                className="otherInput"
+                                value={item[`${name}_custom`] || ""}
+                                onChange={(e) =>
+                                  onChange(
+                                    section,
+                                    index,
+                                    `${name}_custom`,
+                                    e.target.value
+                                  )
+                                }
+                                placeholder={`Enter custom ${label.toLowerCase()}`}
+                              />
+                            ) : null}
+                          </>
+                        ) : (
+                          <input
+                            value={item[name] || ""}
+                            onChange={(e) =>
+                              onChange(section, index, name, e.target.value)
+                            }
+                            placeholder={placeholder || label}
+                          />
+                        )}
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="repeatCard emptyRepeatCard">
+              <p className="previewPlaceholder">
+                No {title.toLowerCase()} added yet.
+              </p>
+
+              <button type="button" className="addBtn" onClick={() => onAdd(section)}>
+                + Add {title}
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -392,73 +457,49 @@ function ResumeContentSections({
   filledCertifications,
   filledAchievements,
 }) {
-  const skillsText = filledSkills
-    .map((item) => {
-      const type = getDisplayValue(item, "skill_type");
-      return variant === "ats" && type ? `${item.skill_name} (${type})` : item.skill_name;
-    })
-    .join(" • ");
+  const groupedSkills = filledSkills.reduce((groups, item) => {
+    const type = getDisplayValue(item, "skill_type") || "Technical Skills";
+    if (!groups[type]) groups[type] = [];
+    groups[type].push(item.skill_name);
+    return groups;
+  }, {});
 
   return (
     <>
       {sectionVisibility.skills && filledSkills.length ? (
-  variant === "ats" ? (
-    <section className="atsSection">
-      <h2>Technical Skills</h2>
-      <div className="atsSkillGroups">
-        {Object.entries(
-          filledSkills.reduce((groups, item) => {
-            const type = getDisplayValue(item, "skill_type") || "Technical Skills";
-
-            if (!groups[type]) {
-              groups[type] = [];
-            }
-
-            groups[type].push(item.skill_name);
-            return groups;
-          }, {})
-        ).map(([type, skills]) => (
-          <p key={type}>
-            <strong>{type}:</strong> {skills.join(", ")}
-          </p>
-        ))}
-      </div>
-    </section>
-  ) : (
-    <section className="resumeSection">
-      <h2>Technical Skills</h2>
-
-      <div className="skillGroupList">
-        {Object.entries(
-          filledSkills.reduce((groups, item) => {
-            const type = getDisplayValue(item, "skill_type") || "Technical Skills";
-
-            if (!groups[type]) {
-              groups[type] = [];
-            }
-
-            groups[type].push(item.skill_name);
-            return groups;
-          }, {})
-        ).map(([type, skills]) => (
-          <div className="skillGroupBlock" key={type}>
-            <h3>{type}</h3>
-
-            <div
-              className={`previewSkills ${
-                variant === "executive" ? "executiveSkills" : "modernSkills"
-              }`}
-            >
-              {skills.map((skill, index) => (
-                <span key={`${type}-${index}`}>{skill}</span>
+        variant === "ats" ? (
+          <section className="atsSection">
+            <h2>Technical Skills</h2>
+            <div className="atsSkillGroups">
+              {Object.entries(groupedSkills).map(([type, skills]) => (
+                <p key={type}>
+                  <strong>{type}:</strong> {skills.join(", ")}
+                </p>
               ))}
             </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-) : null}
+          </section>
+        ) : (
+          <section className="resumeSection">
+            <h2>Technical Skills</h2>
+            <div className="skillGroupList">
+              {Object.entries(groupedSkills).map(([type, skills]) => (
+                <div className="skillGroupBlock" key={type}>
+                  <h3>{type}</h3>
+                  <div
+                    className={`previewSkills ${
+                      variant === "executive" ? "executiveSkills" : "modernSkills"
+                    }`}
+                  >
+                    {skills.map((skill, index) => (
+                      <span key={`${type}-${index}`}>{skill}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )
+      ) : null}
 
       {sectionVisibility.projects && filledProjects.length ? (
         variant === "ats" ? (
@@ -467,7 +508,11 @@ function ResumeContentSections({
             {filledProjects.map((project, index) => (
               <div className="atsItem" key={index}>
                 <strong>{project.title}</strong>
-                <p>{[project.tech_stack, getDisplayValue(project, "project_type")].filter(Boolean).join(" | ")}</p>
+                <p>
+                  {[project.tech_stack, getDisplayValue(project, "project_type")]
+                    .filter(Boolean)
+                    .join(" | ")}
+                </p>
                 <p>{project.description}</p>
               </div>
             ))}
@@ -486,6 +531,11 @@ function ResumeContentSections({
                 </div>
                 <p className="resumeRole">{project.tech_stack}</p>
                 <p>{project.description}</p>
+
+                <div className="resumeMiniLinks">
+                  <SafeLink href={normalizeUrl(project.github_url)} label="GitHub" />
+                  <SafeLink href={normalizeUrl(project.live_url)} label="Live Demo" />
+                </div>
               </div>
             ))}
           </section>
@@ -500,7 +550,12 @@ function ResumeContentSections({
               <div className="atsItem" key={index}>
                 <strong>{exp.role}</strong>
                 <p>
-                  {[exp.company_name, getDisplayValue(exp, "experience_type"), exp.start_date, exp.end_date]
+                  {[
+                    exp.company_name,
+                    getDisplayValue(exp, "experience_type"),
+                    exp.start_date,
+                    exp.end_date,
+                  ]
                     .filter(Boolean)
                     .join(" | ")}
                 </p>
@@ -510,7 +565,7 @@ function ResumeContentSections({
           </section>
         ) : (
           <section className="resumeSection">
-            <h2>Internship / Work Experience</h2>
+            <h2>Experience</h2>
             {filledExperience.map((exp, index) => (
               <div
                 key={index}
@@ -630,19 +685,17 @@ function ResumeContentSections({
   );
 }
 
-function ResumePreview(props) {
-  const {
-    template,
-    form,
-    sectionVisibility,
-    filledEducation,
-    filledSkills,
-    filledProjects,
-    filledExperience,
-    filledCertifications,
-    filledAchievements,
-  } = props;
-
+function ResumePreview({
+  template,
+  form,
+  sectionVisibility,
+  filledEducation,
+  filledSkills,
+  filledProjects,
+  filledExperience,
+  filledCertifications,
+  filledAchievements,
+}) {
   const contactLine = [form.email, form.phone].filter(Boolean).join(" • ");
 
   if (template === "ats") {
@@ -683,7 +736,9 @@ function ResumePreview(props) {
       <div className="resumeTemplate minimalTemplate">
         <div className="minimalHeader">
           <h1>{form.full_name || "Your Name"}</h1>
-          <p className="minimalContactLine">{contactLine || "your@email.com • +91 xxxxxxxxxx"}</p>
+          <p className="minimalContactLine">
+            {contactLine || "your@email.com • +91 xxxxxxxxxx"}
+          </p>
 
           <div className="minimalLinks">
             <SafeLink href={normalizeUrl(form.linkedin_url)} label="LinkedIn" />
@@ -934,6 +989,7 @@ export default function ResumeBuilder() {
   const [downloading, setDownloading] = useState(false);
   const [message, setMessage] = useState("");
   const [latestScore, setLatestScore] = useState(null);
+  const [activeBuilderSection, setActiveBuilderSection] = useState("finalize");
 
   const availableTemplates = useMemo(() => {
     const normalized = (templates?.length ? templates : fallbackTemplates).filter(
@@ -957,6 +1013,10 @@ export default function ResumeBuilder() {
     availableTemplates.find((item) => item.template_key === template)?.template_name ||
     "Modern Luxe";
 
+  const handleOpenBuilderSection = (section) => {
+    setActiveBuilderSection((prev) => (prev === section ? "" : section));
+  };
+
   const loadResume = async () => {
     try {
       const [resumeRes, templateRes, scoreRes] = await Promise.all([
@@ -979,9 +1039,7 @@ export default function ResumeBuilder() {
       const loadedCertifications = data.certifications?.length ? data.certifications : [];
       const loadedAchievements = data.achievements?.length ? data.achievements : [];
 
-      const incomingTemplate = data.selected_template || "modern";
-      const validKeys = new Set([...availableTemplates.map((item) => item.template_key), "modern"]);
-      setTemplate(validKeys.has(incomingTemplate) ? incomingTemplate : "modern");
+      setTemplate(data.selected_template || "modern");
 
       setSectionVisibility({
         education: true,
@@ -1025,7 +1083,7 @@ export default function ResumeBuilder() {
 
   const handleArrayChange = (section, index, field, value) => {
     setForm((prev) => {
-      const updated = [...prev[section]];
+      const updated = [...(prev[section] || [])];
       updated[index] = {
         ...updated[index],
         [field]: value,
@@ -1040,7 +1098,7 @@ export default function ResumeBuilder() {
 
   const handleDropdownChange = (section, index, field, value) => {
     setForm((prev) => {
-      const updated = [...prev[section]];
+      const updated = [...(prev[section] || [])];
 
       updated[index] = {
         ...updated[index],
@@ -1063,9 +1121,20 @@ export default function ResumeBuilder() {
     }));
 
     if (enabled) {
+      setActiveBuilderSection(section);
+
       setForm((prev) => ({
         ...prev,
-        [section]: prev[section]?.length ? prev[section] : [{ ...blankMap[section] }],
+        [section]: prev[section]?.length
+          ? prev[section]
+          : [{ ...blankMap[section] }],
+      }));
+    } else {
+      setActiveBuilderSection((prev) => (prev === section ? "" : prev));
+
+      setForm((prev) => ({
+        ...prev,
+        [section]: [],
       }));
     }
   };
@@ -1080,13 +1149,19 @@ export default function ResumeBuilder() {
       ...prev,
       [section]: [...(prev[section] || []), { ...blankMap[section] }],
     }));
+
+    setActiveBuilderSection(section);
   };
 
   const handleRemove = (section, index) => {
-    setForm((prev) => ({
-      ...prev,
-      [section]: prev[section].filter((_, itemIndex) => itemIndex !== index),
-    }));
+    setForm((prev) => {
+      const updated = (prev[section] || []).filter((_, itemIndex) => itemIndex !== index);
+
+      return {
+        ...prev,
+        [section]: updated,
+      };
+    });
   };
 
   const handleClear = (section) => {
@@ -1123,7 +1198,9 @@ export default function ResumeBuilder() {
   const filledExperience = useMemo(
     () =>
       sectionVisibility.experience
-        ? form.experience.filter((item) => String(item.company_name || "").trim())
+        ? form.experience.filter((item) =>
+            Object.values(item || {}).some((value) => String(value || "").trim())
+          )
         : [],
     [form.experience, sectionVisibility.experience]
   );
@@ -1360,6 +1437,7 @@ export default function ResumeBuilder() {
       }
 
       setMessage(res?.message || "Resume saved successfully");
+      window.location.href = "/student/resume-score";
     } catch (error) {
       console.error(error);
       setMessage(error?.response?.data?.message || "Failed to save resume");
@@ -1405,6 +1483,65 @@ export default function ResumeBuilder() {
     }
   };
 
+  const applyUploadedResumeToForm = (resumeData) => {
+    if (!resumeData) return;
+
+    const nextTemplate =
+      resumeData.selected_template || form.selected_template || template || "modern";
+
+    const nextEducation = Array.isArray(resumeData.education)
+      ? resumeData.education
+      : [];
+
+    const nextSkills = Array.isArray(resumeData.skills)
+      ? resumeData.skills
+      : [];
+
+    const nextProjects = Array.isArray(resumeData.projects)
+      ? resumeData.projects
+      : [];
+
+    const nextExperience = Array.isArray(resumeData.experience)
+      ? resumeData.experience
+      : [];
+
+    const nextCertifications = Array.isArray(resumeData.certifications)
+      ? resumeData.certifications
+      : [];
+
+    const nextAchievements = Array.isArray(resumeData.achievements)
+      ? resumeData.achievements
+      : [];
+
+    setTemplate(nextTemplate);
+
+    setForm((prev) => ({
+      ...prev,
+      full_name: resumeData.full_name || "",
+      email: resumeData.email || "",
+      phone: resumeData.phone || "",
+      linkedin_url: resumeData.linkedin_url || "",
+      github_url: resumeData.github_url || "",
+      portfolio_url: resumeData.portfolio_url || "",
+      objective: resumeData.objective || "",
+      education: nextEducation.length ? nextEducation : [{ ...emptyEducation }],
+      skills: nextSkills.length ? nextSkills : [{ ...emptySkill }],
+      projects: nextProjects.length ? nextProjects : [{ ...emptyProject }],
+      experience: nextExperience,
+      certifications: nextCertifications,
+      achievements: nextAchievements,
+    }));
+
+    setSectionVisibility({
+      education: nextEducation.length > 0,
+      skills: nextSkills.length > 0,
+      projects: nextProjects.length > 0,
+      experience: nextExperience.length > 0,
+      certifications: nextCertifications.length > 0,
+      achievements: nextAchievements.length > 0,
+    });
+  };
+
   const handleUploadResume = async (e) => {
     try {
       const file = e.target.files?.[0];
@@ -1429,14 +1566,24 @@ export default function ResumeBuilder() {
 
       const res = await uploadAndAnalyzeResume(formData);
 
+      const uploadedResume = res?.data?.parsed_resume || res?.data?.resume;
+
+      if (uploadedResume) {
+        applyUploadedResumeToForm(uploadedResume);
+      }
+
       if (res?.data?.score) {
         setLatestScore(res.data.score);
       } else if (res?.data?.ats_score !== undefined) {
         setLatestScore(res.data);
+      } else {
+        await refreshLatestScore();
       }
 
-      setMessage(res?.message || "Uploaded resume analyzed successfully");
-      window.location.href = "/student/resume-score";
+      setMessage(
+        res?.message ||
+          "Resume uploaded successfully. Template auto-filled. Click Save Resume to open resume score."
+      );
     } catch (error) {
       console.error(error);
       setMessage(error?.response?.data?.message || "Failed to upload and analyze resume");
@@ -1567,396 +1714,450 @@ export default function ResumeBuilder() {
         </div>
       </div>
 
-      <div className="glass panel">
-        <h2>Choose Resume Template</h2>
-        <div className="templateCardGrid">
-          {availableTemplates.map((item) => (
+      <div className="resumeBuilderWorkspace">
+        <div className="resumeInputColumn">
+          
+
+          <div className="glass panel accordionSection">
             <button
               type="button"
-              key={item.template_key}
-              className={
-                template === item.template_key ? "templateCard active" : "templateCard"
-              }
-              onClick={() => setTemplate(item.template_key)}
+              className="accordionHeader"
+              onClick={() => handleOpenBuilderSection("finalize")}
             >
-              <strong>
-                {item.template_name}
-                {item.is_ats_friendly ? " • ATS" : ""}
-              </strong>
-              <span>{item.description || item.template_category || "Resume template"}</span>
+              <span className="accordionStep">1</span>
+
+              <span className="accordionTitleBlock">
+                <strong>Choose Resume Template</strong>
+                <small>Select a template first, then save, analyze, upload, or download.</small>
+              </span>
+
+              <span className="accordionMeta">{activeTemplateName}</span>
+
+              <span
+                className={`accordionArrow ${
+                  activeBuilderSection === "finalize" ? "rotate" : ""
+                }`}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </span>
             </button>
-          ))}
-        </div>
-      </div>
 
-      <div className="resumeBuilderGrid">
-        <div className="glass panel">
-          <h2>Personal & Professional Details</h2>
+            {activeBuilderSection === "finalize" ? (
+              <div className="accordionBody">
+                <div className="finalizeIntroCard">
+                  <span>Step 1</span>
+                  <h2>Choose Resume Template</h2>
+                  <p>
+                    Start by selecting a template. Your preview will update instantly on the right side.
+                  </p>
+                </div>
 
-          <div className="resumeFormGrid two">
-            <label>
-              Full Name
-              <input
-                name="full_name"
-                value={form.full_name}
-                onChange={handleTopChange}
-                placeholder="Enter your full name"
-              />
-            </label>
+                <div className="templateCardGrid compact">
+                  {availableTemplates.map((item) => (
+                    <button
+                      type="button"
+                      key={item.template_key}
+                      className={
+                        template === item.template_key ? "templateCard active" : "templateCard"
+                      }
+                      onClick={() => setTemplate(item.template_key)}
+                    >
+                      <strong>
+                        {item.template_name}
+                        {item.is_ats_friendly ? " • ATS" : ""}
+                      </strong>
+                      <span>{item.description || item.template_category || "Resume template"}</span>
+                    </button>
+                  ))}
+                </div>
 
-            <label>
-              Email Address
-              <input
-                name="email"
-                value={form.email}
-                onChange={handleTopChange}
-                placeholder="Enter your email"
-              />
-            </label>
+                
 
-            <label>
-              Phone Number
-              <input
-                name="phone"
-                value={form.phone}
-                onChange={handleTopChange}
-                placeholder="Enter your phone number"
-              />
-            </label>
-
-            <label>
-              LinkedIn Profile URL
-              <input
-                name="linkedin_url"
-                value={form.linkedin_url}
-                onChange={handleTopChange}
-                placeholder="Enter LinkedIn URL"
-              />
-            </label>
-
-            <label>
-              GitHub Profile URL
-              <input
-                name="github_url"
-                value={form.github_url}
-                onChange={handleTopChange}
-                placeholder="Enter GitHub URL"
-              />
-            </label>
-
-            <label>
-              Portfolio / Personal Website URL
-              <input
-                name="portfolio_url"
-                value={form.portfolio_url}
-                onChange={handleTopChange}
-                placeholder="Enter portfolio URL"
-              />
-            </label>
-          </div>
-
-          <label>
-            Professional Summary / Career Objective
-            <textarea
-              name="objective"
-              rows="5"
-              value={form.objective}
-              onChange={handleTopChange}
-              placeholder="Write a strong summary with your target role, technical skills, project experience, and career goal."
-            />
-          </label>
-        </div>
-
-        <div className="glass panel resumePreviewPanel">
-          <div className="previewTopBar">
-            <h2>Professional Resume Preview</h2>
-            <span className="previewTemplateName">{activeTemplateName}</span>
-          </div>
-
-          <div className={`resumePreviewCard template-${template}`} id="resume-preview">
-            <ResumePreview
-              template={template}
-              form={form}
-              sectionVisibility={sectionVisibility}
-              filledEducation={filledEducation}
-              filledSkills={filledSkills}
-              filledProjects={filledProjects}
-              filledExperience={filledExperience}
-              filledCertifications={filledCertifications}
-              filledAchievements={filledAchievements}
-            />
-          </div>
-        </div>
-      </div>
-
-      <div className="glass panel">
-        <h2>Resume Sections</h2>
-        <p className="sectionSubText">
-          Remove sections that are not needed. Hidden sections will disappear from preview
-          and will be saved as empty when you save the resume.
-        </p>
-
-        <div className="sectionToggleGrid">
-          {Object.keys(sectionVisibility).map((key) => (
-            <button
-              type="button"
-              key={key}
-              className={sectionVisibility[key] ? "sectionToggle active" : "sectionToggle"}
-              onClick={() => handleToggleSection(key, !sectionVisibility[key])}
-            >
-              {sectionVisibility[key] ? "✓ " : "+ "}
-              {key.charAt(0).toUpperCase() + key.slice(1)}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="resumeSectionsGrid">
-        <SectionEditor
-          title="Education"
-          subtitle="Add your academic details."
-          section="education"
-          enabled={sectionVisibility.education}
-          items={form.education}
-          fields={[
-            {
-              name: "institution_name",
-              label: "Institution Name",
-              placeholder: "College / University",
-            },
-            {
-              name: "degree",
-              label: "Degree",
-              type: "select",
-              options: DROPDOWN_OPTIONS.degree,
-            },
-            {
-              name: "specialization",
-              label: "Specialization",
-              type: "select",
-              options: DROPDOWN_OPTIONS.specialization,
-            },
-            {
-              name: "start_year",
-              label: "Start Year",
-              placeholder: "2023",
-            },
-            {
-              name: "end_year",
-              label: "End Year",
-              placeholder: "2026",
-            },
-            {
-              name: "cgpa_percentage",
-              label: "CGPA / Percentage",
-              placeholder: "8.5 CGPA / 85%",
-            },
-          ]}
-          onChange={handleArrayChange}
-          onDropdownChange={handleDropdownChange}
-          onAdd={handleAdd}
-          onRemove={handleRemove}
-          onClear={handleClear}
-          onToggleSection={handleToggleSection}
-        />
-
-        <SectionEditor
-          title="Skills"
-          subtitle="Add technical and soft skills."
-          section="skills"
-          enabled={sectionVisibility.skills}
-          items={form.skills}
-          fields={[
-            {
-              name: "skill_name",
-              label: "Skill Name",
-              placeholder: "React / Java / SQL",
-            },
-            {
-              name: "skill_type",
-              label: "Skill Type",
-              type: "select",
-              options: DROPDOWN_OPTIONS.skill_type,
-            },
-          ]}
-          onChange={handleArrayChange}
-          onDropdownChange={handleDropdownChange}
-          onAdd={handleAdd}
-          onRemove={handleRemove}
-          onClear={handleClear}
-          onToggleSection={handleToggleSection}
-        />
-
-        <SectionEditor
-          title="Projects"
-          subtitle="Add project title, stack, and impact."
-          section="projects"
-          enabled={sectionVisibility.projects}
-          items={form.projects}
-          fields={[
-            {
-              name: "project_type",
-              label: "Project Type",
-              type: "select",
-              options: DROPDOWN_OPTIONS.project_type,
-            },
-            {
-              name: "title",
-              label: "Project Title",
-              placeholder: "AI-Based Phishing URL Detection",
-            },
-            {
-              name: "tech_stack",
-              label: "Tech Stack",
-              placeholder: "Python, ML, Flask, MySQL",
-            },
-            {
-              name: "github_url",
-              label: "GitHub URL",
-              placeholder: "https://github.com/...",
-            },
-            {
-              name: "live_url",
-              label: "Live URL",
-              placeholder: "https://...",
-            },
-            {
-              name: "description",
-              label: "Description",
-              type: "textarea",
-              placeholder:
-                "Developed..., implemented..., improved..., achieved...",
-            },
-          ]}
-          onChange={handleArrayChange}
-          onDropdownChange={handleDropdownChange}
-          onAdd={handleAdd}
-          onRemove={handleRemove}
-          onClear={handleClear}
-          onToggleSection={handleToggleSection}
-        />
-
-        <SectionEditor
-          title="Experience"
-          subtitle="Add internship, training, or work experience."
-          section="experience"
-          enabled={sectionVisibility.experience}
-          items={form.experience}
-          fields={[
-            {
-              name: "experience_type",
-              label: "Experience Type",
-              type: "select",
-              options: DROPDOWN_OPTIONS.experience_type,
-            },
-            {
-              name: "company_name",
-              label: "Company / Organization",
-              placeholder: "Company name",
-            },
-            {
-              name: "role",
-              label: "Role",
-              placeholder: "Frontend Intern",
-            },
-            {
-              name: "start_date",
-              label: "Start Date",
-              placeholder: "Jan 2026",
-            },
-            {
-              name: "end_date",
-              label: "End Date",
-              placeholder: "Mar 2026",
-            },
-            {
-              name: "description",
-              label: "Description",
-              type: "textarea",
-              placeholder: "Worked on..., developed..., tested...",
-            },
-          ]}
-          onChange={handleArrayChange}
-          onDropdownChange={handleDropdownChange}
-          onAdd={handleAdd}
-          onRemove={handleRemove}
-          onClear={handleClear}
-          onToggleSection={handleToggleSection}
-        />
-
-        <SectionEditor
-          title="Certifications"
-          subtitle="Add courses and certifications."
-          section="certifications"
-          enabled={sectionVisibility.certifications}
-          items={form.certifications}
-          fields={[
-            {
-              name: "title",
-              label: "Certification Title",
-              placeholder: "Java Full Stack Certification",
-            },
-            {
-              name: "provider",
-              label: "Provider",
-              type: "select",
-              options: DROPDOWN_OPTIONS.provider,
-            },
-            {
-              name: "year",
-              label: "Year",
-              placeholder: "2026",
-            },
-          ]}
-          onChange={handleArrayChange}
-          onDropdownChange={handleDropdownChange}
-          onAdd={handleAdd}
-          onRemove={handleRemove}
-          onClear={handleClear}
-          onToggleSection={handleToggleSection}
-        />
-
-        <SectionEditor
-          title="Achievements"
-          subtitle="Add achievements, leadership, or activities."
-          section="achievements"
-          enabled={sectionVisibility.achievements}
-          items={form.achievements}
-          fields={[
-            {
-              name: "achievement_text",
-              label: "Achievement",
-              type: "textarea",
-              placeholder:
-                "Won first prize in coding contest / led college event / completed hackathon",
-            },
-          ]}
-          onChange={handleArrayChange}
-          onDropdownChange={handleDropdownChange}
-          onAdd={handleAdd}
-          onRemove={handleRemove}
-          onClear={handleClear}
-          onToggleSection={handleToggleSection}
-        />
-      </div>
-
-      <div className="glass panel">
-        <h2>ATS Improvement Suggestions</h2>
-
-        {atsTips.length ? (
-          <div className="suggestionGrid">
-            {atsTips.map((tip, index) => (
-              <div className="suggestionCard" key={index}>
-                {tip}
+                
               </div>
-            ))}
+            ) : null}
           </div>
-        ) : (
-          <div className="suggestionCard goodCard">
-            Your resume has strong ATS basics. Run Analyze ATS Score for the final
-            backend score.
+
+          <div className="glass panel accordionSection">
+            <button
+              type="button"
+              className="accordionHeader"
+              onClick={() => handleOpenBuilderSection("personal")}
+            >
+              <span className="accordionStep">2</span>
+
+              <span className="accordionTitleBlock">
+                <strong>Personal & Professional Details</strong>
+                <small>Add contact details and career summary.</small>
+              </span>
+
+              <span className="accordionMeta">
+                {form.full_name || form.email ? "Started" : "Required"}
+              </span>
+
+              <span
+                className={`accordionArrow ${
+                  activeBuilderSection === "personal" ? "rotate" : ""
+                }`}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </span>
+            </button>
+
+            {activeBuilderSection === "personal" ? (
+              <div className="accordionBody">
+                <div className="resumeFormGrid two">
+                  <label>
+                    Full Name
+                    <input
+                      name="full_name"
+                      value={form.full_name}
+                      onChange={handleTopChange}
+                      placeholder="Enter your full name"
+                    />
+                  </label>
+
+                  <label>
+                    Email Address
+                    <input
+                      name="email"
+                      value={form.email}
+                      onChange={handleTopChange}
+                      placeholder="Enter your email"
+                    />
+                  </label>
+
+                  <label>
+                    Phone Number
+                    <input
+                      name="phone"
+                      value={form.phone}
+                      onChange={handleTopChange}
+                      placeholder="Enter your phone number"
+                    />
+                  </label>
+
+                  <label>
+                    LinkedIn Profile URL
+                    <input
+                      name="linkedin_url"
+                      value={form.linkedin_url}
+                      onChange={handleTopChange}
+                      placeholder="Enter LinkedIn URL"
+                    />
+                  </label>
+
+                  <label>
+                    GitHub Profile URL
+                    <input
+                      name="github_url"
+                      value={form.github_url}
+                      onChange={handleTopChange}
+                      placeholder="Enter GitHub URL"
+                    />
+                  </label>
+
+                  <label>
+                    Portfolio / Personal Website URL
+                    <input
+                      name="portfolio_url"
+                      value={form.portfolio_url}
+                      onChange={handleTopChange}
+                      placeholder="Enter portfolio URL"
+                    />
+                  </label>
+                </div>
+
+                <label className="fullWidthLabel">
+                  Professional Summary / Career Objective
+                  <textarea
+                    name="objective"
+                    rows="5"
+                    value={form.objective}
+                    onChange={handleTopChange}
+                    placeholder="Write a strong summary with your target role, technical skills, project experience, and career goal."
+                  />
+                </label>
+              </div>
+            ) : null}
           </div>
-        )}
+
+          <SectionEditor
+            title="Education"
+            subtitle="Add your academic details."
+            section="education"
+            stepNumber={3}
+            isOpen={activeBuilderSection === "education"}
+            onOpen={handleOpenBuilderSection}
+            enabled={sectionVisibility.education}
+            items={form.education}
+            fields={[
+              {
+                name: "institution_name",
+                label: "Institution Name",
+                placeholder: "College / University",
+              },
+              {
+                name: "degree",
+                label: "Degree",
+                type: "select",
+                options: DROPDOWN_OPTIONS.degree,
+              },
+              {
+                name: "specialization",
+                label: "Specialization",
+                type: "select",
+                options: DROPDOWN_OPTIONS.specialization,
+              },
+              {
+                name: "start_year",
+                label: "Start Year",
+                placeholder: "2023",
+              },
+              {
+                name: "end_year",
+                label: "End Year",
+                placeholder: "2026",
+              },
+              {
+                name: "cgpa_percentage",
+                label: "CGPA / Percentage",
+                placeholder: "8.5 CGPA / 85%",
+              },
+            ]}
+            onChange={handleArrayChange}
+            onDropdownChange={handleDropdownChange}
+            onAdd={handleAdd}
+            onRemove={handleRemove}
+            onClear={handleClear}
+            onToggleSection={handleToggleSection}
+          />
+
+          <SectionEditor
+            title="Experience"
+            subtitle="Optional for freshers. Add internship, training, workshop, freelance, or work experience if available."
+            section="experience"
+            stepNumber={4}
+            isOpen={activeBuilderSection === "experience"}
+            onOpen={handleOpenBuilderSection}
+            enabled={sectionVisibility.experience}
+            items={form.experience}
+            fields={[
+              {
+                name: "experience_type",
+                label: "Experience Type",
+                type: "select",
+                options: DROPDOWN_OPTIONS.experience_type,
+              },
+              {
+                name: "company_name",
+                label: "Company / Organization",
+                placeholder: "Company / Organization name",
+              },
+              {
+                name: "role",
+                label: "Role",
+                placeholder: "Frontend Intern / Trainee / Workshop Participant",
+              },
+              {
+                name: "start_date",
+                label: "Start Date",
+                placeholder: "Jan 2026",
+              },
+              {
+                name: "end_date",
+                label: "End Date",
+                placeholder: "Mar 2026",
+              },
+              {
+                name: "description",
+                label: "Description",
+                type: "textarea",
+                placeholder:
+                  "Example: Worked on React components, API integration, testing, documentation, or project implementation.",
+              },
+            ]}
+            onChange={handleArrayChange}
+            onDropdownChange={handleDropdownChange}
+            onAdd={handleAdd}
+            onRemove={handleRemove}
+            onClear={handleClear}
+            onToggleSection={handleToggleSection}
+          />
+
+          <SectionEditor
+            title="Skills"
+            subtitle="Add technical and soft skills."
+            section="skills"
+            stepNumber={5}
+            isOpen={activeBuilderSection === "skills"}
+            onOpen={handleOpenBuilderSection}
+            enabled={sectionVisibility.skills}
+            items={form.skills}
+            fields={[
+              {
+                name: "skill_name",
+                label: "Skill Name",
+                placeholder: "React / Java / SQL",
+              },
+              {
+                name: "skill_type",
+                label: "Skill Type",
+                type: "select",
+                options: DROPDOWN_OPTIONS.skill_type,
+              },
+            ]}
+            onChange={handleArrayChange}
+            onDropdownChange={handleDropdownChange}
+            onAdd={handleAdd}
+            onRemove={handleRemove}
+            onClear={handleClear}
+            onToggleSection={handleToggleSection}
+          />
+
+          <SectionEditor
+            title="Projects"
+            subtitle="Add project title, stack, and impact."
+            section="projects"
+            stepNumber={6}
+            isOpen={activeBuilderSection === "projects"}
+            onOpen={handleOpenBuilderSection}
+            enabled={sectionVisibility.projects}
+            items={form.projects}
+            fields={[
+              {
+                name: "project_type",
+                label: "Project Type",
+                type: "select",
+                options: DROPDOWN_OPTIONS.project_type,
+              },
+              {
+                name: "title",
+                label: "Project Title",
+                placeholder: "AI-Based Phishing URL Detection",
+              },
+              {
+                name: "tech_stack",
+                label: "Tech Stack",
+                placeholder: "Python, ML, Flask, MySQL",
+              },
+              {
+                name: "github_url",
+                label: "GitHub URL",
+                placeholder: "https://github.com/...",
+              },
+              {
+                name: "live_url",
+                label: "Live URL",
+                placeholder: "https://...",
+              },
+              {
+                name: "description",
+                label: "Description",
+                type: "textarea",
+                placeholder:
+                  "Developed..., implemented..., improved..., achieved...",
+              },
+            ]}
+            onChange={handleArrayChange}
+            onDropdownChange={handleDropdownChange}
+            onAdd={handleAdd}
+            onRemove={handleRemove}
+            onClear={handleClear}
+            onToggleSection={handleToggleSection}
+          />
+
+          <SectionEditor
+            title="Certifications"
+            subtitle="Add courses and certifications."
+            section="certifications"
+            stepNumber={7}
+            isOpen={activeBuilderSection === "certifications"}
+            onOpen={handleOpenBuilderSection}
+            enabled={sectionVisibility.certifications}
+            items={form.certifications}
+            fields={[
+              {
+                name: "title",
+                label: "Certification Title",
+                placeholder: "Java Full Stack Certification",
+              },
+              {
+                name: "provider",
+                label: "Provider",
+                type: "select",
+                options: DROPDOWN_OPTIONS.provider,
+              },
+              {
+                name: "year",
+                label: "Year",
+                placeholder: "2026",
+              },
+            ]}
+            onChange={handleArrayChange}
+            onDropdownChange={handleDropdownChange}
+            onAdd={handleAdd}
+            onRemove={handleRemove}
+            onClear={handleClear}
+            onToggleSection={handleToggleSection}
+          />
+
+          <SectionEditor
+            title="Achievements"
+            subtitle="Add achievements, leadership, or activities."
+            section="achievements"
+            stepNumber={8}
+            isOpen={activeBuilderSection === "achievements"}
+            onOpen={handleOpenBuilderSection}
+            enabled={sectionVisibility.achievements}
+            items={form.achievements}
+            fields={[
+              {
+                name: "achievement_text",
+                label: "Achievement",
+                type: "textarea",
+                placeholder:
+                  "Won first prize in coding contest / led college event / completed hackathon",
+              },
+            ]}
+            onChange={handleArrayChange}
+            onDropdownChange={handleDropdownChange}
+            onAdd={handleAdd}
+            onRemove={handleRemove}
+            onClear={handleClear}
+            onToggleSection={handleToggleSection}
+          />
+        </div>
+
+        <aside className="resumePreviewSticky">
+          <div className="glass panel resumePreviewPanel">
+            <div className="previewTopBar">
+              <div>
+                <h2>Professional Resume Preview</h2>
+                <p className="sectionSubText">This preview stays fixed while you edit.</p>
+              </div>
+              <span className="previewTemplateName">{activeTemplateName}</span>
+            </div>
+
+            <div className={`resumePreviewCard template-${template}`} id="resume-preview">
+              <ResumePreview
+                template={template}
+                form={form}
+                sectionVisibility={sectionVisibility}
+                filledEducation={filledEducation}
+                filledSkills={filledSkills}
+                filledProjects={filledProjects}
+                filledExperience={filledExperience}
+                filledCertifications={filledCertifications}
+                filledAchievements={filledAchievements}
+              />
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   );

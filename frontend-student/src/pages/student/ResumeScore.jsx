@@ -2,15 +2,34 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   getMyResume,
   getMyResumeScore,
-  getResumeTemplates,
+  analyzeMyResume,
 } from "../../services/resumeService";
 import "../../styles/student/resume-builder.css";
+
+function hasText(value = "") {
+  return String(value || "").trim().length > 0;
+}
+
+function normalizeUrl(url = "") {
+  const value = String(url || "").trim();
+  if (!value) return "";
+  if (/^https?:\/\//i.test(value)) return value;
+  return `https://${value}`;
+}
+
+function getDisplayValue(item, field) {
+  if (item?.[field] === "Other") {
+    return item?.[`${field}_custom`] || "Other";
+  }
+
+  return item?.[field] || "";
+}
 
 function SafeLink({ href, label, className = "resumeLiveLink" }) {
   if (!href) return null;
 
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+    <a href={normalizeUrl(href)} target="_blank" rel="noreferrer" className={className}>
       {label}
     </a>
   );
@@ -18,69 +37,165 @@ function SafeLink({ href, label, className = "resumeLiveLink" }) {
 
 function splitTextList(value = "") {
   return String(value || "")
+    .split(/\n|,|;/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function normalizeSuggestionText(item = "") {
+  const text = String(item || "").trim();
+  const lower = text.toLowerCase();
+
+  if (!text) return "";
+
+  if (
+    lower.includes("measurable") ||
+    lower.includes("accuracy") ||
+    lower.includes("percentage") ||
+    lower.includes("time saved") ||
+    lower.includes("users") ||
+    lower === "count" ||
+    lower.includes("records")
+  ) {
+    return "Add numbers in your projects, like 90% accuracy, 5 modules, 100 users, or 50% time saved.";
+  }
+
+  if (lower.includes("github")) {
+    return "Add GitHub links for your main projects, so recruiters can check your work.";
+  }
+
+  if (
+    lower.includes("keywords") ||
+    lower.includes("ats") ||
+    lower.includes("node") ||
+    lower.includes("rest api") ||
+    lower.includes("api")
+  ) {
+    return "Add job keywords like Node.js, REST API, Git, OOP, Problem Solving, and Debugging.";
+  }
+
+  if (lower.includes("summary") || lower.includes("objective")) {
+    return "Write a clear summary with your target role, main skills, projects, and career goal.";
+  }
+
+  if (lower.includes("technical skills") || lower.includes("skills")) {
+    return "Add more technical skills, such as programming languages, frameworks, databases, and tools.";
+  }
+
+  if (lower.includes("project")) {
+    return "Improve project details by adding title, technologies used, important features, and results.";
+  }
+
+  if (lower.includes("certification") || lower.includes("course")) {
+    return "Add certificates or online courses related to your job role.";
+  }
+
+  if (
+    lower.includes("achievement") ||
+    lower.includes("activities") ||
+    lower.includes("hackathon")
+  ) {
+    return "Add achievements, hackathons, activities, or leadership points.";
+  }
+
+  if (lower.includes("action verbs")) {
+    return "Start project points with action words like Built, Developed, Integrated, Improved, and Deployed.";
+  }
+
+  return text;
+}
+
+function cleanKeywordText(value = "") {
+  return String(value || "")
+    .replaceAll("Add important keywords:", "")
+    .replaceAll("add important keywords:", "")
+    .replaceAll("Add role-specific ATS keywords:", "")
+    .replaceAll("add role-specific ats keywords:", "")
+    .replaceAll("Important keywords:", "")
+    .replaceAll("important keywords:", "")
+    .trim();
+}
+
+function splitKeywordList(value = "") {
+  return cleanKeywordText(value)
     .split(",")
     .map((item) => item.trim())
     .filter(Boolean);
 }
 
-function hasText(value = "") {
-  return String(value || "").trim().length > 0;
+function getWeakAreaItems(value = "") {
+  const text = String(value || "").trim();
+
+  if (!text) return [];
+
+  const lower = text.toLowerCase();
+
+  if (
+    lower.includes("measurable") ||
+    lower.includes("accuracy") ||
+    lower.includes("percentage") ||
+    lower.includes("time saved") ||
+    lower.includes("users") ||
+    lower.includes("records")
+  ) {
+    return [normalizeSuggestionText(text)];
+  }
+
+  return splitTextList(text).map(normalizeSuggestionText);
+}
+
+function getScoreLabel(score) {
+  const value = Number(score || 0);
+
+  if (value >= 85) return "Excellent";
+  if (value >= 70) return "Strong";
+  if (value >= 55) return "Good";
+  if (value >= 40) return "Basic";
+  return "Needs Improvement";
+}
+
+function getScoreMessage(score) {
+  const value = Number(score || 0);
+
+  if (value >= 85) {
+    return "Your resume is strong and recruiter-ready. Only small improvements may be needed.";
+  }
+
+  if (value >= 70) {
+    return "Your resume is good. Add a few missing details to make it more ATS-friendly.";
+  }
+
+  if (value >= 55) {
+    return "Your resume has a good base. Improve skills, projects, and keywords for better results.";
+  }
+
+  if (value >= 40) {
+    return "Your resume needs more complete details. Add strong sections, skills, and project impact.";
+  }
+
+  return "Your resume needs improvement. Fill all important sections and add role-based keywords.";
 }
 
 function hasStrongSummary(resume) {
-  return hasText(resume?.objective) && resume.objective.trim().length >= 50;
-}
-
-function getScoreLevel(scoreValue) {
-  if (scoreValue >= 85) return "Excellent";
-  if (scoreValue >= 70) return "Strong";
-  if (scoreValue >= 55) return "Average";
-  if (scoreValue >= 40) return "Basic";
-  return "Weak";
-}
-
-function getScoreMessage(scoreValue) {
-  if (scoreValue >= 85) {
-    return "Excellent resume. Most important ATS requirements are satisfied.";
-  }
-
-  if (scoreValue >= 70) {
-    return "Good resume. It is placement-ready, but a few improvements can increase the score.";
-  }
-
-  if (scoreValue >= 55) {
-    return "Average resume. Improve missing sections, keywords, and project quality.";
-  }
-
-  return "Resume needs improvement before applying. Focus on sections, skills, projects, and keywords.";
+  return String(resume?.objective || "").trim().length >= 50;
 }
 
 function buildPerfectItems(resume, score) {
   const items = [];
 
-  const missing = splitTextList(score?.missing_sections).map((item) =>
-    item.toLowerCase()
-  );
-
-  const weak = splitTextList(score?.weak_areas).map((item) =>
-    item.toLowerCase()
-  );
-
-  const keywordSuggestions = splitTextList(score?.keyword_suggestions);
-
-  const education = resume?.education || [];
   const skills = resume?.skills || [];
   const projects = resume?.projects || [];
+  const education = resume?.education || [];
   const experience = resume?.experience || [];
   const certifications = resume?.certifications || [];
   const achievements = resume?.achievements || [];
 
   if (hasText(resume?.full_name) && hasText(resume?.email)) {
-    items.push("Basic contact details are added correctly.");
+    items.push("Basic contact details are added properly.");
   }
 
   if (hasText(resume?.phone)) {
-    items.push("Phone number is available for recruiter contact.");
+    items.push("Phone number is added.");
   }
 
   if (hasText(resume?.linkedin_url)) {
@@ -92,23 +207,23 @@ function buildPerfectItems(resume, score) {
   }
 
   if (hasStrongSummary(resume)) {
-    items.push("Professional summary is clear and strong.");
+    items.push("Professional summary is clear and useful.");
   }
 
-  if (education.length > 0 && !missing.includes("education")) {
-    items.push("Education section is properly available.");
+  if (education.length > 0) {
+    items.push("Education details are added.");
   }
 
   if (skills.length >= 8) {
-    items.push("Technical skills section is strong.");
-  } else if (skills.length >= 5) {
-    items.push("Technical skills section is acceptable.");
+    items.push("Good number of technical skills are added.");
+  } else if (skills.length > 0) {
+    items.push("Skills section is started.");
   }
 
   if (projects.length >= 2) {
-    items.push("Projects section is strong with multiple projects.");
+    items.push("Multiple projects are added.");
   } else if (projects.length === 1) {
-    items.push("At least one project is added.");
+    items.push("Project section is added.");
   }
 
   if (experience.length > 0) {
@@ -116,152 +231,132 @@ function buildPerfectItems(resume, score) {
   }
 
   if (certifications.length > 0) {
-    items.push("Certifications or courses are added.");
+    items.push("Certifications are added.");
   }
 
   if (achievements.length > 0) {
     items.push("Achievements or activities are added.");
   }
 
-  if (!keywordSuggestions.length) {
-    items.push("Keyword usage looks good for ATS screening.");
+  if (Number(score?.ats_score || 0) >= 85) {
+    items.push("Overall ATS score is strong.");
   }
 
-  if (!weak.length && !missing.length) {
-    items.push("No major missing sections or weak areas detected.");
-  }
-
-  return [...new Set(items)];
+  return [...new Set(items)].slice(0, 12);
 }
 
 function buildImprovementItems(resume, score) {
   const scoreValue = Number(score?.ats_score || 0);
 
   const missingSections = splitTextList(score?.missing_sections).map(
-    (item) => `Add missing section: ${item}`
+    (item) => `Add the ${item} section with clear details.`
   );
 
-  const weakAreas = splitTextList(score?.weak_areas);
-  const keywordSuggestions = splitTextList(score?.keyword_suggestions);
+  const weakAreas = getWeakAreaItems(score?.weak_areas);
+  const keywordSuggestions = splitKeywordList(score?.keyword_suggestions);
 
-  const items = [...missingSections, ...weakAreas, ...keywordSuggestions];
+  const items = [...missingSections, ...weakAreas];
 
   const skills = resume?.skills || [];
   const projects = resume?.projects || [];
   const certifications = resume?.certifications || [];
   const achievements = resume?.achievements || [];
 
+  if (keywordSuggestions.length > 0) {
+    items.push(`Add job keywords like ${keywordSuggestions.join(", ")}.`);
+  }
+
   if (!hasStrongSummary(resume)) {
     items.push(
-      "Write a stronger professional summary with target role, skills, project experience, and career goal."
+      "Write a clear summary with your target role, main skills, projects, and career goal."
     );
   }
 
   if (skills.length < 8) {
-    items.push("Add at least 8 relevant technical skills.");
+    items.push(
+      "Add more technical skills, such as programming languages, frameworks, databases, and tools."
+    );
   }
 
   if (projects.length < 2) {
     items.push(
-      "Add at least 2 strong projects with title, tech stack, features, and impact."
+      "Add at least two strong projects with technologies used, important features, and results."
     );
   }
 
   if (!hasText(resume?.github_url)) {
-    items.push("Add GitHub profile link.");
+    items.push("Add a GitHub profile link to show your coding work.");
   }
 
   if (!hasText(resume?.linkedin_url)) {
-    items.push("Add LinkedIn profile link.");
+    items.push("Add a LinkedIn profile link to make your resume more professional.");
   }
 
   if (certifications.length === 0) {
-    items.push("Add certifications or online courses.");
+    items.push("Add certificates or online courses related to your job role.");
   }
 
   if (achievements.length === 0) {
-    items.push("Add achievements, activities, hackathons, or leadership points.");
+    items.push("Add achievements, hackathons, activities, or leadership points.");
   }
 
   if (scoreValue < 70) {
     items.push(
-      "Use more action verbs like developed, implemented, optimized, integrated, and deployed."
+      "Start project points with action words like Built, Developed, Integrated, Improved, and Deployed."
     );
+
     items.push(
-      "Add measurable impact like accuracy, percentage, users, time saved, or number of records handled."
+      "Add numbers in your projects, like 90% accuracy, 5 modules, 100 users, or 50% time saved."
     );
   }
 
   if (scoreValue >= 85 && items.length === 0) {
     items.push(
-      "Only minor polishing is needed. Keep the resume concise and role-specific."
+      "Only small changes are needed. Keep your resume short, clear, and job-specific."
     );
   }
 
-  return [...new Set(items)].slice(0, 12);
+  return [...new Set(items.filter(Boolean))].slice(0, 12);
 }
 
 function getPriorityFixes(resume, score) {
   const fixes = [];
-  const scoreValue = Number(score?.ats_score || 0);
 
   const skills = resume?.skills || [];
   const projects = resume?.projects || [];
-  const education = resume?.education || [];
-  const certifications = resume?.certifications || [];
-  const achievements = resume?.achievements || [];
 
-  if (!hasText(resume?.email)) {
-    fixes.push("Add a valid email address because recruiters and ATS systems require contact details.");
-  }
-
-  if (!hasText(resume?.phone)) {
-    fixes.push("Add a phone number to make the resume recruiter-contact friendly.");
-  }
-
-  if (education.length === 0) {
-    fixes.push("Add education details such as college name, degree, specialization, year, and CGPA/percentage.");
-  }
-
-  if (skills.length < 8) {
-    fixes.push("Increase technical skills to at least 8–12 role-based skills.");
-  }
-
-  if (projects.length < 2) {
-    fixes.push("Add at least two strong projects with technologies, features, and measurable results.");
+  if (!hasText(resume?.full_name) || !hasText(resume?.email)) {
+    fixes.push("Add your full name and professional email address.");
   }
 
   if (!hasStrongSummary(resume)) {
-    fixes.push("Improve the professional summary with your target role, core skills, and project experience.");
+    fixes.push("Improve your professional summary.");
+  }
+
+  if (skills.length < 8) {
+    fixes.push("Add more role-related technical skills.");
+  }
+
+  if (projects.length < 2) {
+    fixes.push("Add at least two projects with clear descriptions.");
   }
 
   if (!hasText(resume?.github_url)) {
-    fixes.push("Add GitHub link to prove your coding and project work.");
+    fixes.push("Add GitHub link.");
   }
 
   if (!hasText(resume?.linkedin_url)) {
-    fixes.push("Add LinkedIn profile to improve professional credibility.");
+    fixes.push("Add LinkedIn link.");
   }
 
-  if (certifications.length === 0) {
-    fixes.push("Add certifications related to your target role.");
-  }
+  const backendMissing = splitTextList(score?.missing_sections).map(
+    (item) => `Add ${item} section.`
+  );
 
-  if (achievements.length === 0) {
-    fixes.push("Add achievements, activities, hackathons, or leadership points.");
-  }
-
-  if (scoreValue < 70) {
-    fixes.push("Use more ATS keywords related to your target job role.");
-    fixes.push("Rewrite project descriptions using action verbs and measurable impact.");
-  }
-
-  return [...new Set(fixes)].slice(0, 8);
+  return [...new Set([...fixes, ...backendMissing])].slice(0, 6);
 }
 
-function getDetailedScoreBreakdown(resume, score) {
-  const scoreValue = Number(score?.ats_score || 0);
-
+function getScoreBreakdown(resume) {
   const skills = resume?.skills || [];
   const projects = resume?.projects || [];
   const education = resume?.education || [];
@@ -272,473 +367,672 @@ function getDetailedScoreBreakdown(resume, score) {
   return [
     {
       title: "Contact Details",
-      value:
-        hasText(resume?.email) && hasText(resume?.phone)
+      score:
+        hasText(resume?.full_name) &&
+        hasText(resume?.email) &&
+        hasText(resume?.phone)
           ? "Good"
-          : "Needs Improvement",
-      description:
-        hasText(resume?.email) && hasText(resume?.phone)
-          ? "Email and phone number are available, so recruiters can contact the candidate easily."
-          : "Email and phone number should be clearly added at the top of the resume.",
+          : "Improve",
+      text: "Name, email, and phone number help recruiters contact you easily.",
     },
     {
-      title: "Professional Summary",
-      value: hasStrongSummary(resume) ? "Good" : "Needs Improvement",
-      description: hasStrongSummary(resume)
-        ? "The summary is long enough and suitable for ATS readability."
-        : "The summary should include target role, technical skills, project experience, and career goal.",
+      title: "Summary",
+      score: hasStrongSummary(resume) ? "Good" : "Improve",
+      text: "A clear summary should mention your role, skills, projects, and goal.",
     },
     {
-      title: "Education",
-      value: education.length > 0 ? "Good" : "Missing",
-      description:
-        education.length > 0
-          ? "Education details are available."
-          : "Add college name, degree, specialization, year, and CGPA/percentage.",
-    },
-    {
-      title: "Technical Skills",
-      value:
-        skills.length >= 8
-          ? "Strong"
-          : skills.length >= 5
-          ? "Average"
-          : "Needs Improvement",
-      description:
-        skills.length >= 8
-          ? "The resume contains a good number of technical skills."
-          : "Add more job-related technical skills such as programming languages, databases, frameworks, tools, and core CS concepts.",
+      title: "Skills",
+      score: skills.length >= 8 ? "Good" : "Improve",
+      text: "Add 8–12 relevant skills including languages, frameworks, databases, and tools.",
     },
     {
       title: "Projects",
-      value:
-        projects.length >= 2
-          ? "Strong"
-          : projects.length === 1
-          ? "Average"
-          : "Missing",
-      description:
-        projects.length >= 2
-          ? "Multiple projects are available, which improves fresher resume strength."
-          : "Add at least two strong projects with title, tech stack, features, and impact.",
+      score: projects.length >= 2 ? "Good" : "Improve",
+      text: "Projects should include title, tech stack, features, GitHub links, and measurable results.",
     },
     {
-      title: "Experience / Internship",
-      value: experience.length > 0 ? "Good" : "Optional for Fresher",
-      description:
-        experience.length > 0
-          ? "Experience or internship details are available."
-          : "If there is no internship, strengthen project descriptions to show practical experience.",
+      title: "Education",
+      score: education.length > 0 ? "Good" : "Improve",
+      text: "Education details should include college, degree, specialization, year, and CGPA/percentage.",
     },
     {
-      title: "Certifications",
-      value: certifications.length > 0 ? "Good" : "Can Improve",
-      description:
-        certifications.length > 0
-          ? "Certifications are available and add credibility."
-          : "Add relevant certifications or online courses.",
-    },
-    {
-      title: "Achievements",
-      value: achievements.length > 0 ? "Good" : "Can Improve",
-      description:
-        achievements.length > 0
-          ? "Achievements or activities are added."
-          : "Add achievements, hackathons, leadership roles, or college activities.",
-    },
-    {
-      title: "Overall ATS Readiness",
-      value: getScoreLevel(scoreValue),
-      description:
-        scoreValue >= 85
-          ? "The resume is highly ATS-friendly and ready for applications."
-          : scoreValue >= 70
-          ? "The resume is good, but a few improvements can increase the ATS score."
-          : scoreValue >= 55
-          ? "The resume is average and needs improvements before applying."
-          : "The resume needs major improvements in sections, skills, projects, and keywords.",
+      title: "Extra Sections",
+      score:
+        experience.length || certifications.length || achievements.length
+          ? "Good"
+          : "Optional",
+      text: "Certifications, internships, achievements, and activities can make your resume stronger.",
     },
   ];
 }
 
-function getFinalRecommendation(scoreValue) {
-  if (scoreValue >= 85) {
-    return "This resume is strong and ready for job applications. Minor polishing and job-specific keyword customization can make it even better.";
-  }
-
-  if (scoreValue >= 70) {
-    return "This resume is good for placements, but improving project descriptions, adding measurable impact, and increasing role-specific keywords can improve the score.";
-  }
-
-  if (scoreValue >= 55) {
-    return "This resume is average. Add missing sections, improve the professional summary, add more technical skills, and strengthen projects before applying.";
-  }
-
-  return "This resume needs major improvement. Focus first on contact details, education, skills, projects, GitHub, LinkedIn, and ATS keywords.";
-}
-
-function InfoList({ items, emptyText, type = "normal" }) {
-  if (!items.length) {
-    return <p className="scoreEmptyText">{emptyText}</p>;
-  }
-
+function CardSuggestionList({ title, description, items, emptyText, variant = "improve" }) {
   return (
-    <ul className={`scoreInfoList ${type}`}>
-      {items.map((item, index) => (
-        <li key={index}>{item}</li>
-      ))}
-    </ul>
+    <div className={`resumeImprovementsCard ${variant}`}>
+      <div className="improvementHeader">
+        <h2>{title}</h2>
+        {description ? <p>{description}</p> : null}
+      </div>
+
+      {items.length ? (
+        <div className="suggestionList">
+          {items.map((item, index) => (
+            <div className="suggestionItem" key={index}>
+              <span className="suggestionIcon">✓</span>
+              <p>{item}</p>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="scoreEmptyText">{emptyText}</p>
+      )}
+    </div>
   );
 }
 
-function SavedResumePreview({ resume, template }) {
-  const education = resume?.education || [];
-  const skills = resume?.skills || [];
-  const projects = resume?.projects || [];
-  const experience = resume?.experience || [];
-  const certifications = resume?.certifications || [];
-  const achievements = resume?.achievements || [];
+function PerfectResumeHighlights({ items }) {
+  return (
+    <CardSuggestionList
+      title="Perfect / Correct in Resume"
+      description="These parts of your resume are already good and help your ATS score."
+      items={items}
+      emptyText="No strong points detected yet. Add complete resume details and analyze again."
+      variant="good"
+    />
+  );
+}
 
-  if (template === "minimal" || template === "ats") {
-    return (
-      <div className="resumeTemplate minimalTemplate">
-        <div className="minimalHeader">
-          <h1>{resume.full_name || "Your Name"}</h1>
+function EnhancementSuggestions({ items }) {
+  return (
+    <CardSuggestionList
+      title="Resume Enhancement Suggestions"
+      description="Your resume is good. These simple changes can improve your ATS score and make it easier for recruiters to understand your skills."
+      items={items}
+      emptyText="No major improvements needed. Your resume looks strong."
+      variant="improve"
+    />
+  );
+}
 
-          <p className="minimalContactLine">
-            {[resume.email, resume.phone].filter(Boolean).join(" • ")}
-          </p>
+function ScoreBreakdown({ items }) {
+  return (
+    <div className="glass panel">
+      <h2>Resume Score Breakdown</h2>
+      <p className="scoreSectionIntro">
+        This shows which parts of your resume are strong and which parts need improvement.
+      </p>
 
-          <div className="minimalLinks">
-            <SafeLink href={resume.linkedin_url} label="LinkedIn" />
-            <SafeLink href={resume.github_url} label="GitHub" />
-            <SafeLink href={resume.portfolio_url} label="Portfolio" />
+      <div className="scoreBreakdownGrid">
+        {items.map((item, index) => (
+          <div className="scoreBreakdownCard" key={index}>
+            <div className="scoreBreakdownTop">
+              <h3>{item.title}</h3>
+              <span>{item.score}</span>
+            </div>
+
+            <p>{item.text}</p>
           </div>
-        </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
-        <section className="minimalSection">
-          <h2>Profile</h2>
-          <p>{resume.objective || "No objective saved."}</p>
-        </section>
+function ResumeContentSections({
+  variant = "modern",
+  sectionVisibility,
+  filledEducation,
+  filledSkills,
+  filledProjects,
+  filledExperience,
+  filledCertifications,
+  filledAchievements,
+}) {
+  const groupedSkills = filledSkills.reduce((groups, item) => {
+    const type = getDisplayValue(item, "skill_type") || "Technical Skills";
 
-        <section className="minimalSection">
-          <h2>Skills</h2>
-          <p className="minimalInlineText">
-            {skills.length
-              ? skills.map((item) => item.skill_name).join(" • ")
-              : "No skills saved."}
-          </p>
-        </section>
+    if (!groups[type]) {
+      groups[type] = [];
+    }
 
-        <section className="minimalSection">
-          <h2>Projects</h2>
-          {projects.length ? (
-            projects.map((project, index) => (
-              <div key={index} className="resumeItem">
-                <div className="resumeItemTop">
-                  <strong>{project.title}</strong>
-                  <span>{project.tech_stack}</span>
+    groups[type].push(item.skill_name);
+    return groups;
+  }, {});
+
+  return (
+    <>
+      {sectionVisibility.skills && filledSkills.length ? (
+        variant === "ats" ? (
+          <section className="atsSection">
+            <h2>Technical Skills</h2>
+
+            <div className="atsSkillGroups">
+              {Object.entries(groupedSkills).map(([type, skills]) => (
+                <p key={type}>
+                  <strong>{type}:</strong> {skills.join(", ")}
+                </p>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <section className="resumeSection">
+            <h2>Technical Skills</h2>
+
+            <div className="skillGroupList">
+              {Object.entries(groupedSkills).map(([type, skills]) => (
+                <div className="skillGroupBlock" key={type}>
+                  <h3>{type}</h3>
+
+                  <div
+                    className={`previewSkills ${
+                      variant === "executive" ? "executiveSkills" : "modernSkills"
+                    }`}
+                  >
+                    {skills.map((skill, index) => (
+                      <span key={`${type}-${index}`}>{skill}</span>
+                    ))}
+                  </div>
                 </div>
+              ))}
+            </div>
+          </section>
+        )
+      ) : null}
+
+      {sectionVisibility.projects && filledProjects.length ? (
+        variant === "ats" ? (
+          <section className="atsSection">
+            <h2>Projects</h2>
+
+            {filledProjects.map((project, index) => (
+              <div className="atsItem" key={index}>
+                <strong>{project.title}</strong>
+
+                <p>
+                  {[project.tech_stack, getDisplayValue(project, "project_type")]
+                    .filter(Boolean)
+                    .join(" | ")}
+                </p>
+
                 <p>{project.description}</p>
               </div>
-            ))
-          ) : (
-            <p className="previewPlaceholder">No projects saved.</p>
-          )}
-        </section>
+            ))}
+          </section>
+        ) : (
+          <section className="resumeSection">
+            <h2>{variant === "executive" ? "Key Projects" : "Academic Projects"}</h2>
 
-        <section className="minimalSection">
-          <h2>Education</h2>
-          {education.length ? (
-            education.map((edu, index) => (
-              <div key={index} className="resumeItem">
+            {filledProjects.map((project, index) => (
+              <div
+                key={index}
+                className={variant === "executive" ? "executiveBlock" : "modernProjectCard"}
+              >
                 <div className="resumeItemTop">
-                  <strong>{edu.institution_name}</strong>
-                  <span>
-                    {[edu.start_year, edu.end_year].filter(Boolean).join(" - ")}
-                  </span>
+                  <strong>{project.title}</strong>
+                  <span>{getDisplayValue(project, "project_type")}</span>
                 </div>
-                <p>{[edu.degree, edu.specialization].filter(Boolean).join(" - ")}</p>
-                {edu.cgpa_percentage ? <small>{edu.cgpa_percentage}</small> : null}
+
+                <p className="resumeRole">{project.tech_stack}</p>
+                <p>{project.description}</p>
+
+                <div className="resumeMiniLinks">
+                  <SafeLink href={project.github_url} label="GitHub" />
+                  <SafeLink href={project.live_url} label="Live Demo" />
+                </div>
               </div>
-            ))
-          ) : (
-            <p className="previewPlaceholder">No education saved.</p>
-          )}
-        </section>
+            ))}
+          </section>
+        )
+      ) : null}
 
-        {experience.length ? (
-          <section className="minimalSection">
-            <h2>Experience</h2>
-            {experience.map((exp, index) => (
-              <div key={index} className="resumeItem">
-                <div className="resumeItemTop">
-                  <strong>{exp.company_name}</strong>
-                  <span>
-                    {[exp.start_date, exp.end_date].filter(Boolean).join(" - ")}
-                  </span>
-                </div>
-                <p className="resumeRole">{exp.role}</p>
+      {sectionVisibility.experience && filledExperience.length ? (
+        variant === "ats" ? (
+          <section className="atsSection">
+            <h2>Experience / Internship</h2>
+
+            {filledExperience.map((exp, index) => (
+              <div className="atsItem" key={index}>
+                <strong>{exp.role}</strong>
+
+                <p>
+                  {[
+                    exp.company_name,
+                    getDisplayValue(exp, "experience_type"),
+                    exp.start_date,
+                    exp.end_date,
+                  ]
+                    .filter(Boolean)
+                    .join(" | ")}
+                </p>
+
                 <p>{exp.description}</p>
               </div>
             ))}
           </section>
-        ) : null}
+        ) : (
+          <section className="resumeSection">
+            <h2>Experience</h2>
 
-        {certifications.length ? (
-          <section className="minimalSection">
+            {filledExperience.map((exp, index) => (
+              <div
+                key={index}
+                className={variant === "executive" ? "executiveBlock" : "resumeItem modernBlock"}
+              >
+                <div className="resumeItemTop">
+                  <strong>{exp.company_name}</strong>
+                  <span>{getDisplayValue(exp, "experience_type")}</span>
+                </div>
+
+                <p className="resumeRole">{exp.role}</p>
+                <p>{[exp.start_date, exp.end_date].filter(Boolean).join(" - ")}</p>
+                <p>{exp.description}</p>
+              </div>
+            ))}
+          </section>
+        )
+      ) : null}
+
+      {sectionVisibility.education && filledEducation.length ? (
+        variant === "ats" ? (
+          <section className="atsSection">
+            <h2>Education</h2>
+
+            {filledEducation.map((edu, index) => (
+              <div className="atsItem" key={index}>
+                <strong>{edu.institution_name}</strong>
+
+                <p>
+                  {[
+                    getDisplayValue(edu, "degree"),
+                    getDisplayValue(edu, "specialization"),
+                    edu.start_year && edu.end_year
+                      ? `${edu.start_year} - ${edu.end_year}`
+                      : "",
+                    edu.cgpa_percentage,
+                  ]
+                    .filter(Boolean)
+                    .join(" | ")}
+                </p>
+              </div>
+            ))}
+          </section>
+        ) : (
+          <section className="resumeSection">
+            <h2>Education</h2>
+
+            {filledEducation.map((edu, index) => (
+              <div
+                key={index}
+                className={variant === "executive" ? "executiveBlock" : "resumeItem modernBlock"}
+              >
+                <div className="resumeItemTop">
+                  <strong>{edu.institution_name}</strong>
+                  <span>{[edu.start_year, edu.end_year].filter(Boolean).join(" - ")}</span>
+                </div>
+
+                <p>
+                  {[getDisplayValue(edu, "degree"), getDisplayValue(edu, "specialization")]
+                    .filter(Boolean)
+                    .join(" - ")}
+                </p>
+
+                {edu.cgpa_percentage ? <small>{edu.cgpa_percentage}</small> : null}
+              </div>
+            ))}
+          </section>
+        )
+      ) : null}
+
+      {sectionVisibility.certifications && filledCertifications.length ? (
+        variant === "ats" ? (
+          <section className="atsSection">
             <h2>Certifications</h2>
-            <ul className="resumeList">
-              {certifications.map((item, index) => (
+
+            <ul>
+              {filledCertifications.map((item, index) => (
                 <li key={index}>
-                  {[item.title, item.provider, item.year].filter(Boolean).join(" - ")}
+                  {[item.title, getDisplayValue(item, "provider"), item.year]
+                    .filter(Boolean)
+                    .join(" - ")}
                 </li>
               ))}
             </ul>
           </section>
-        ) : null}
+        ) : (
+          <section className="resumeSection">
+            <h2>Certifications & Courses</h2>
 
-        {achievements.length ? (
-          <section className="minimalSection">
-            <h2>Achievements</h2>
             <ul className="resumeList">
-              {achievements.map((item, index) => (
+              {filledCertifications.map((item, index) => (
+                <li key={index}>
+                  {[item.title, getDisplayValue(item, "provider"), item.year]
+                    .filter(Boolean)
+                    .join(" - ")}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      ) : null}
+
+      {sectionVisibility.achievements && filledAchievements.length ? (
+        variant === "ats" ? (
+          <section className="atsSection">
+            <h2>Achievements</h2>
+
+            <ul>
+              {filledAchievements.map((item, index) => (
                 <li key={index}>{item.achievement_text}</li>
               ))}
             </ul>
           </section>
-        ) : null}
-      </div>
-    );
-  }
-
-  if (template === "sidebar") {
-    return (
-      <div className="resumeTemplate sidebarTemplate">
-        <aside className="sidebarResumeSide">
-          <h1>{resume.full_name || "Your Name"}</h1>
-          <p>{resume.email || "your@email.com"}</p>
-          <p>{resume.phone || "+91 xxxxxxxxxx"}</p>
-
-          <SafeLink href={resume.linkedin_url} label="LinkedIn" />
-          <SafeLink href={resume.github_url} label="GitHub" />
-          <SafeLink href={resume.portfolio_url} label="Portfolio" />
-
-          <h2>Skills</h2>
-          <div className="previewSkills modernSkills">
-            {skills.length ? (
-              skills.map((item, index) => <span key={index}>{item.skill_name}</span>)
-            ) : (
-              <p className="previewPlaceholder">No skills saved.</p>
-            )}
-          </div>
-        </aside>
-
-        <main className="sidebarResumeMain">
+        ) : (
           <section className="resumeSection">
-            <h2>Profile</h2>
-            <p>{resume.objective || "No objective saved."}</p>
-          </section>
+            <h2>Achievements & Activities</h2>
 
-          <section className="resumeSection">
-            <h2>Projects</h2>
-            {projects.length ? (
-              projects.map((project, index) => (
-                <div key={index} className="modernProjectCard">
-                  <strong>{project.title}</strong>
-                  <p className="resumeRole">{project.tech_stack}</p>
-                  <p>{project.description}</p>
-                </div>
-              ))
-            ) : (
-              <p className="previewPlaceholder">No projects saved.</p>
-            )}
+            <ul className="resumeList">
+              {filledAchievements.map((item, index) => (
+                <li key={index}>{item.achievement_text}</li>
+              ))}
+            </ul>
           </section>
+        )
+      ) : null}
+    </>
+  );
+}
 
-          <section className="resumeSection">
-            <h2>Education</h2>
-            {education.length ? (
-              education.map((edu, index) => (
-                <div key={index} className="resumeItem modernBlock">
-                  <strong>{edu.institution_name}</strong>
-                  <p>{[edu.degree, edu.specialization].filter(Boolean).join(" - ")}</p>
-                </div>
-              ))
-            ) : (
-              <p className="previewPlaceholder">No education saved.</p>
-            )}
-          </section>
-        </main>
-      </div>
-    );
-  }
+function SavedResumePreview({ resume }) {
+  const selectedTemplate = resume?.selected_template || "modern";
+
+  const filledEducation = Array.isArray(resume?.education) ? resume.education : [];
+  const filledSkills = Array.isArray(resume?.skills) ? resume.skills : [];
+  const filledProjects = Array.isArray(resume?.projects) ? resume.projects : [];
+  const filledExperience = Array.isArray(resume?.experience) ? resume.experience : [];
+  const filledCertifications = Array.isArray(resume?.certifications)
+    ? resume.certifications
+    : [];
+  const filledAchievements = Array.isArray(resume?.achievements)
+    ? resume.achievements
+    : [];
+
+  const sectionVisibility = {
+    education: filledEducation.length > 0,
+    skills: filledSkills.length > 0,
+    projects: filledProjects.length > 0,
+    experience: filledExperience.length > 0,
+    certifications: filledCertifications.length > 0,
+    achievements: filledAchievements.length > 0,
+  };
+
+  const contactLine = [resume?.email, resume?.phone].filter(Boolean).join(" • ");
+
+  const commonProps = {
+    sectionVisibility,
+    filledEducation,
+    filledSkills,
+    filledProjects,
+    filledExperience,
+    filledCertifications,
+    filledAchievements,
+  };
 
   return (
-    <div className="resumeTemplate modernTemplate">
-      <div className="modernHeroHeader">
-        <div className="modernNameWrap">
-          <span className="modernBadge">Saved Resume</span>
-          <h1>{resume.full_name || "Your Name"}</h1>
-          <p className="modernSummary">
-            {resume.objective ||
-              "A motivated candidate with strong technical skills, project experience, and problem-solving ability seeking growth opportunities."}
+    <div className="glass panel">
+      <div className="savedResumeHeader">
+        <div>
+          <h2>Saved Resume Preview</h2>
+          <p className="savedResumeSubtext">
+            This preview uses the same template selected in Resume Builder.
           </p>
         </div>
 
-        <div className="modernSideCard">
-          <h3>Contact</h3>
-          <p>{resume.email || "your@email.com"}</p>
-          <p>{resume.phone || "+91 xxxxxxxxxx"}</p>
-          <SafeLink href={resume.linkedin_url} label="LinkedIn Profile" />
-          <SafeLink href={resume.github_url} label="GitHub Profile" />
-          <SafeLink href={resume.portfolio_url} label="Portfolio" />
-        </div>
+        <span className="resumeScoreTag">{selectedTemplate.toUpperCase()}</span>
       </div>
 
-      <div className="modernMainGrid">
-        <div className="modernPrimary">
-          <section className="resumeSection">
-            <h2>Projects</h2>
-            {projects.length ? (
-              projects.map((project, index) => (
-                <div key={index} className="modernProjectCard">
-                  <div className="resumeItemTop">
-                    <strong>{project.title}</strong>
-                    <span>{project.tech_stack}</span>
-                  </div>
-                  <p>{project.description}</p>
+      <div className="savedResumeCard">
+        {selectedTemplate === "ats" ? (
+          <div className="resumeTemplate atsTemplate">
+            <div className="atsHeader">
+              <h1>{resume?.full_name || "Your Name"}</h1>
 
-                  <div className="resumeMiniLinks">
-                    <SafeLink href={project.github_url} label="GitHub" />
-                    <SafeLink href={project.live_url} label="Live Demo" />
-                  </div>
-                </div>
-              ))
-            ) : (
-              <p className="previewPlaceholder">No projects saved.</p>
-            )}
-          </section>
-
-          <section className="resumeSection">
-            <h2>Experience</h2>
-            {experience.length ? (
-              experience.map((exp, index) => (
-                <div key={index} className="resumeItem modernBlock">
-                  <div className="resumeItemTop">
-                    <strong>{exp.company_name}</strong>
-                    <span>
-                      {[exp.start_date, exp.end_date].filter(Boolean).join(" - ")}
-                    </span>
-                  </div>
-                  <p className="resumeRole">{exp.role}</p>
-                  <p>{exp.description}</p>
-                </div>
-              ))
-            ) : (
-              <p className="previewPlaceholder">
-                Fresher profile — your projects act as practical experience.
-              </p>
-            )}
-          </section>
-        </div>
-
-        <div className="modernSecondary">
-          <section className="resumeSection">
-            <h2>Skills</h2>
-            <div className="previewSkills modernSkills">
-              {skills.length ? (
-                skills.map((item, index) => <span key={index}>{item.skill_name}</span>)
-              ) : (
-                <p className="previewPlaceholder">No skills saved.</p>
-              )}
+              <div className="atsContact">
+                {[contactLine, resume?.linkedin_url, resume?.github_url, resume?.portfolio_url]
+                  .filter(Boolean)
+                  .join(" | ")}
+              </div>
             </div>
-          </section>
 
-          <section className="resumeSection">
-            <h2>Education</h2>
-            {education.length ? (
-              education.map((edu, index) => (
-                <div key={index} className="resumeItem modernBlock">
-                  <div className="resumeItemTop">
-                    <strong>{edu.institution_name}</strong>
-                    <span>
-                      {[edu.start_year, edu.end_year].filter(Boolean).join(" - ")}
-                    </span>
+            {hasText(resume?.objective) ? (
+              <section className="atsSection">
+                <h2>Professional Summary</h2>
+                <p>{resume.objective}</p>
+              </section>
+            ) : null}
+
+            <ResumeContentSections variant="ats" {...commonProps} />
+          </div>
+        ) : selectedTemplate === "minimal" ? (
+          <div className="resumeTemplate minimalTemplate">
+            <div className="minimalHeader">
+              <h1>{resume?.full_name || "Your Name"}</h1>
+
+              <p className="minimalContactLine">
+                {contactLine || "your@email.com • +91 xxxxxxxxxx"}
+              </p>
+
+              <div className="minimalLinks">
+                <SafeLink href={resume?.linkedin_url} label="LinkedIn" />
+                <SafeLink href={resume?.github_url} label="GitHub" />
+                <SafeLink href={resume?.portfolio_url} label="Portfolio" />
+              </div>
+            </div>
+
+            <div className="minimalBody">
+              {hasText(resume?.objective) ? (
+                <section className="minimalSection">
+                  <h2>Professional Summary</h2>
+                  <p>{resume.objective}</p>
+                </section>
+              ) : null}
+
+              <ResumeContentSections variant="modern" {...commonProps} />
+            </div>
+          </div>
+        ) : selectedTemplate === "sidebar" ? (
+          <div className="resumeTemplate sidebarTemplate">
+            <aside className="sidebarResumeSide">
+              <h1>{resume?.full_name || "Your Name"}</h1>
+              <p>{resume?.email || "your@email.com"}</p>
+              <p>{resume?.phone || "+91 xxxxxxxxxx"}</p>
+
+              <SafeLink href={resume?.linkedin_url} label="LinkedIn" />
+              <SafeLink href={resume?.github_url} label="GitHub" />
+              <SafeLink href={resume?.portfolio_url} label="Portfolio" />
+
+              {filledSkills.length ? (
+                <>
+                  <h2>Skills</h2>
+
+                  <div className="sidebarSkills">
+                    {filledSkills.map((item, index) => (
+                      <span key={index}>{item.skill_name}</span>
+                    ))}
                   </div>
-                  <p>{[edu.degree, edu.specialization].filter(Boolean).join(" - ")}</p>
-                  {edu.cgpa_percentage ? <small>{edu.cgpa_percentage}</small> : null}
-                </div>
-              ))
-            ) : (
-              <p className="previewPlaceholder">No education saved.</p>
-            )}
-          </section>
+                </>
+              ) : null}
 
-          {certifications.length ? (
-            <section className="resumeSection">
-              <h2>Certifications</h2>
-              <ul className="resumeList">
-                {certifications.map((item, index) => (
-                  <li key={index}>
-                    {[item.title, item.provider, item.year].filter(Boolean).join(" - ")}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
+              {filledEducation.length ? (
+                <>
+                  <h2>Education</h2>
 
-          {achievements.length ? (
-            <section className="resumeSection">
-              <h2>Achievements</h2>
-              <ul className="resumeList">
-                {achievements.map((item, index) => (
-                  <li key={index}>{item.achievement_text}</li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-        </div>
+                  {filledEducation.map((edu, index) => (
+                    <div key={index} className="sidebarMiniBlock">
+                      <strong>{edu.institution_name}</strong>
+
+                      <p>
+                        {[getDisplayValue(edu, "degree"), getDisplayValue(edu, "specialization")]
+                          .filter(Boolean)
+                          .join(" - ")}
+                      </p>
+                    </div>
+                  ))}
+                </>
+              ) : null}
+            </aside>
+
+            <main className="sidebarResumeMain">
+              {hasText(resume?.objective) ? (
+                <section className="resumeSection">
+                  <h2>Profile</h2>
+                  <p>{resume.objective}</p>
+                </section>
+              ) : null}
+
+              <ResumeContentSections
+                variant="modern"
+                {...commonProps}
+                sectionVisibility={{
+                  ...sectionVisibility,
+                  skills: false,
+                  education: false,
+                }}
+              />
+            </main>
+          </div>
+        ) : selectedTemplate === "executive" ? (
+          <div className="resumeTemplate executiveTemplate">
+            <div className="executiveHeader">
+              <h1>{resume?.full_name || "Your Name"}</h1>
+
+              {hasText(resume?.objective) ? <p>{resume.objective}</p> : null}
+
+              <div className="executiveContact">
+                <span>{resume?.email || "your@email.com"}</span>
+                <span>{resume?.phone || "+91 xxxxxxxxxx"}</span>
+                <SafeLink href={resume?.linkedin_url} label="LinkedIn" />
+                <SafeLink href={resume?.github_url} label="GitHub" />
+                <SafeLink href={resume?.portfolio_url} label="Portfolio" />
+              </div>
+            </div>
+
+            <div className="executiveGrid">
+              <div>
+                <ResumeContentSections
+                  variant="executive"
+                  {...commonProps}
+                  sectionVisibility={{
+                    ...sectionVisibility,
+                    skills: false,
+                    education: false,
+                    certifications: false,
+                    achievements: false,
+                  }}
+                />
+              </div>
+
+              <div>
+                <ResumeContentSections
+                  variant="executive"
+                  {...commonProps}
+                  sectionVisibility={{
+                    education: sectionVisibility.education,
+                    skills: sectionVisibility.skills,
+                    projects: false,
+                    experience: false,
+                    certifications: sectionVisibility.certifications,
+                    achievements: sectionVisibility.achievements,
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="resumeTemplate modernTemplate">
+            <div className="modernHeroHeader">
+              <div className="modernNameWrap">
+                <span className="modernBadge">Portfolio Resume</span>
+
+                <h1>{resume?.full_name || "Your Name"}</h1>
+
+                <p className="modernSummary">
+                  {resume?.objective ||
+                    "A motivated candidate with strong technical skills, project experience, and problem-solving ability seeking growth opportunities."}
+                </p>
+              </div>
+
+              <div className="modernSideCard">
+                <h3>Contact</h3>
+                <p>{resume?.email || "your@email.com"}</p>
+                <p>{resume?.phone || "+91 xxxxxxxxxx"}</p>
+
+                <SafeLink href={resume?.linkedin_url} label="LinkedIn Profile" />
+                <SafeLink href={resume?.github_url} label="GitHub Profile" />
+                <SafeLink href={resume?.portfolio_url} label="Portfolio" />
+              </div>
+            </div>
+
+            <div className="modernMainGrid">
+              <div className="modernPrimary">
+                <ResumeContentSections
+                  variant="modern"
+                  {...commonProps}
+                  sectionVisibility={{
+                    ...sectionVisibility,
+                    skills: false,
+                    education: false,
+                    certifications: false,
+                    achievements: false,
+                  }}
+                />
+              </div>
+
+              <div className="modernSecondary">
+                <ResumeContentSections
+                  variant="modern"
+                  {...commonProps}
+                  sectionVisibility={{
+                    education: sectionVisibility.education,
+                    skills: sectionVisibility.skills,
+                    projects: false,
+                    experience: false,
+                    certifications: sectionVisibility.certifications,
+                    achievements: sectionVisibility.achievements,
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
 }
 
 export default function ResumeScore() {
-  const [score, setScore] = useState(null);
   const [resume, setResume] = useState(null);
-  const [templates, setTemplates] = useState([]);
+  const [score, setScore] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
-  const [template, setTemplate] = useState("modern");
+  const [analyzing, setAnalyzing] = useState(false);
+  const [message, setMessage] = useState("");
 
-  const loadData = async (isRefresh = false) => {
+  const loadData = async () => {
     try {
-      if (isRefresh) {
-        setRefreshing(true);
-      } else {
-        setLoading(true);
-      }
+      setLoading(true);
+      setMessage("");
 
-      const [scoreRes, resumeRes, templateRes] = await Promise.all([
-        getMyResumeScore(),
+      const [resumeRes, scoreRes] = await Promise.all([
         getMyResume(),
-        getResumeTemplates(),
+        getMyResumeScore().catch(() => null),
       ]);
 
-      setScore(scoreRes?.data || null);
       setResume(resumeRes?.data || null);
-      setTemplates(templateRes?.data || []);
-
-      if (resumeRes?.data?.selected_template) {
-        setTemplate(resumeRes.data.selected_template);
-      }
+      setScore(scoreRes?.data || null);
     } catch (error) {
-      console.error("Failed to load resume score page data:", error);
-      setScore(null);
-      setResume(null);
+      console.error("Resume score load error:", error);
+      setMessage(error?.response?.data?.message || "Failed to load resume score");
     } finally {
       setLoading(false);
-      setRefreshing(false);
     }
   };
 
@@ -746,267 +1040,175 @@ export default function ResumeScore() {
     loadData();
   }, []);
 
-  const scoreValue = Number(score?.ats_score || 0);
-  const scoreWidth = Math.max(0, Math.min(scoreValue, 100));
+  const handleAnalyzeAgain = async () => {
+    try {
+      setAnalyzing(true);
+      setMessage("");
 
-  const perfectItems = useMemo(() => {
-    if (!score || !resume) return [];
-    return buildPerfectItems(resume, score);
-  }, [resume, score]);
+      const res = await analyzeMyResume();
 
-  const improvementItems = useMemo(() => {
-    if (!score || !resume) return [];
-    return buildImprovementItems(resume, score);
-  }, [resume, score]);
+      if (res?.data?.score) {
+        setScore(res.data.score);
+      } else if (res?.data?.ats_score !== undefined) {
+        setScore(res.data);
+      } else {
+        await loadData();
+      }
 
-  const priorityFixes = useMemo(() => {
-    if (!score || !resume) return [];
-    return getPriorityFixes(resume, score);
-  }, [resume, score]);
-
-  const detailedBreakdown = useMemo(() => {
-    if (!score || !resume) return [];
-    return getDetailedScoreBreakdown(resume, score);
-  }, [resume, score]);
-
-  const scoreMessage = useMemo(() => {
-    return getScoreMessage(scoreValue);
-  }, [scoreValue]);
-
-  const finalRecommendation = useMemo(() => {
-    return getFinalRecommendation(scoreValue);
-  }, [scoreValue]);
-
-  const renderTemplateOptions = () => {
-    if (templates.length) {
-      return templates.map((item) => (
-        <option key={item.template_key} value={item.template_key}>
-          {item.template_name}
-          {item.is_ats_friendly ? " • ATS" : ""}
-        </option>
-      ));
+      setMessage(res?.message || "Resume analyzed successfully");
+    } catch (error) {
+      console.error("Analyze again error:", error);
+      setMessage(error?.response?.data?.message || "Failed to analyze resume");
+    } finally {
+      setAnalyzing(false);
     }
-
-    return (
-      <>
-        <option value="modern">Modern Luxe</option>
-        <option value="minimal">Minimal ATS</option>
-        <option value="executive">Executive Elite</option>
-        <option value="sidebar">Sidebar Pro</option>
-        <option value="ats">ATS Simple</option>
-      </>
-    );
   };
+
+  const finalScore = Number(score?.ats_score || 0);
+  const scoreLabel = score?.score_label || getScoreLabel(finalScore);
+  const scoreMessage = getScoreMessage(finalScore);
+
+  const perfectItems = useMemo(
+    () => buildPerfectItems(resume || {}, score || {}),
+    [resume, score]
+  );
+
+  const improvementItems = useMemo(
+    () => buildImprovementItems(resume || {}, score || {}),
+    [resume, score]
+  );
+
+  const priorityFixes = useMemo(
+    () => getPriorityFixes(resume || {}, score || {}),
+    [resume, score]
+  );
+
+  const breakdownItems = useMemo(() => getScoreBreakdown(resume || {}), [resume]);
+
+  if (loading) {
+    return (
+      <div className="resumeBuilderPage">
+        <div className="glass panel">
+          <h2>Loading Resume Score...</h2>
+          <p>Please wait while we fetch your resume details.</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!resume) {
+    return (
+      <div className="resumeBuilderPage">
+        <div className="premiumHero">
+          <div className="heroContent">
+            <p className="heroEyebrow">Resume Score</p>
+            <h1>No resume found</h1>
+            <p className="heroText">
+              Please build and save your resume first to view your ATS score.
+            </p>
+          </div>
+        </div>
+
+        <a href="/student/resume-builder" className="primaryBtn">
+          Build Resume
+        </a>
+      </div>
+    );
+  }
 
   return (
     <div className="resumeBuilderPage">
       <div className="premiumHero">
         <div className="heroContent">
-          <p className="heroEyebrow">ATS Resume Score</p>
-          <h1>See how placement-ready your resume is</h1>
+          <p className="heroEyebrow">Resume Score</p>
+
+          <h1>Your ATS Resume Score Report</h1>
+
           <p className="heroText">
-            Review your latest ATS score, perfect resume points, improvement areas,
-            detailed score breakdown, priority fixes, and saved resume preview.
+            Check what is good in your resume and what needs improvement before applying for jobs.
           </p>
         </div>
       </div>
 
-      <div className="resumeTopStats">
-        <div className="glass panel smallPanel">
-          <span className="miniLabel">Portal Status</span>
-          <strong className="miniValue">
-            {loading ? "Loading..." : score ? "Available" : "No Score"}
-          </strong>
-        </div>
+      {message ? <div className="resumeMessage">{message}</div> : null}
 
-        <div className="glass panel smallPanel">
-          <span className="miniLabel">Latest ATS Score</span>
-          <strong className="miniValue">
-            {score?.ats_score !== undefined && score?.ats_score !== null
-              ? `${score.ats_score}/100`
-              : "--"}
-          </strong>
-        </div>
+      <div className="resumeScoreGrid">
+        <div className="glass panel scoreHeroPanel">
+          <span className="scoreLabelText">ATS Resume Score</span>
 
-        <div className="glass panel smallPanel">
-          <span className="miniLabel">Template</span>
-          <select
-            className="darkSelect"
-            value={template}
-            onChange={(e) => setTemplate(e.target.value)}
-          >
-            {renderTemplateOptions()}
-          </select>
-        </div>
+          <div className="resumeMainScore">{Math.round(finalScore)}/100</div>
 
-        <div className="glass panel smallPanel">
-          <span className="miniLabel">Quick Actions</span>
-          <div className="topActionButtons">
+          <span className="resumeScoreTag">{scoreLabel}</span>
+
+          <div className="scoreProgressWrap">
+            <div className="scoreProgressTrack">
+              <div
+                className="scoreProgressFill"
+                style={{
+                  width: `${Math.min(Math.max(finalScore, 0), 100)}%`,
+                }}
+              />
+            </div>
+          </div>
+
+          <p className="scoreShortMessage">{scoreMessage}</p>
+
+          <div className="finalizeActions">
             <button
               type="button"
-              className="secondaryBtn"
-              onClick={() => loadData(true)}
-              disabled={refreshing}
+              className="primaryBtn"
+              onClick={handleAnalyzeAgain}
+              disabled={analyzing}
             >
-              {refreshing ? "Refreshing..." : "Refresh"}
+              {analyzing ? "Analyzing..." : "Analyze Again"}
             </button>
+
+            <a href="/student/resume-builder" className="secondaryBtn">
+              Edit Resume
+            </a>
           </div>
+        </div>
+
+        <div className="glass panel scorePriorityPanel">
+          <h2>Priority Fixes</h2>
+
+          <p className="scoreSectionIntro">
+            Fix these first to improve your resume score quickly.
+          </p>
+
+          {priorityFixes.length ? (
+            <ul className="scoreInfoList priority">
+              {priorityFixes.map((item, index) => (
+                <li key={index}>{item}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="scoreEmptyText">
+              No urgent fixes found. Your resume is already in good condition.
+            </p>
+          )}
         </div>
       </div>
 
-      {loading ? (
-        <div className="glass panel">
-          <h2>Loading Resume Score...</h2>
-          <p>Please wait while we fetch your latest ATS result and saved resume.</p>
-        </div>
-      ) : (
-        <>
-          {score ? (
-            <>
-              <div className="resumeScoreGrid">
-                <div className="glass panel scoreHeroPanel">
-                  <span className="scoreLabelText">ATS Score</span>
+      <div className="resumeCompactInfoGrid">
+  <PerfectResumeHighlights items={perfectItems} />
 
-                  <div className="resumeMainScore">{score.ats_score}</div>
+  <EnhancementSuggestions items={improvementItems} />
 
-                  <div className="resumeScoreTag">
-                    {score.score_label || "Scored"}
-                  </div>
+  <ScoreBreakdown items={breakdownItems} />
 
-                  <div className="scoreProgressWrap">
-                    <div className="scoreProgressTrack">
-                      <div
-                        className="scoreProgressFill"
-                        style={{ width: `${scoreWidth}%` }}
-                      />
-                    </div>
-                  </div>
+  <div className="glass panel finalRecommendationPanel compactFinalRecommendation">
+    <h2>Final Recommendation</h2>
 
-                  <p className="scoreShortMessage">{scoreMessage}</p>
-                </div>
+    <p>
+      Keep your resume simple, ATS-friendly, and job-specific. For every job role,
+      add related keywords from the job description and keep your projects clear with
+      technologies, features, GitHub links, and measurable results.
+    </p>
+  </div>
+</div>
 
-                <div className="glass panel">
-                  <h2>Feedback</h2>
-                  <p>{score.feedback || "No feedback available."}</p>
-                </div>
-              </div>
-
-              <div className="resumeScoreGrid">
-                <div className="glass panel scoreGoodPanel">
-                  <h2>Perfect / Correct in Resume</h2>
-                  <InfoList
-                    items={perfectItems}
-                    emptyText="No strong points detected yet. Add complete resume details and analyze again."
-                    type="good"
-                  />
-                </div>
-
-                <div className="glass panel scoreImprovePanel">
-                  <h2>Resume Improvements Needed</h2>
-                  <InfoList
-                    items={improvementItems}
-                    emptyText="No major improvements needed. Your resume looks strong."
-                    type="improve"
-                  />
-                </div>
-              </div>
-
-              <div className="glass panel scorePriorityPanel">
-                <h2>Priority Fixes</h2>
-                <p className="scoreSectionIntro">
-                  These are the most important changes to improve your resume score quickly.
-                </p>
-
-                <InfoList
-                  items={priorityFixes}
-                  emptyText="No urgent fixes required. Your resume is already in good condition."
-                  type="priority"
-                />
-              </div>
-
-              <div className="glass panel">
-                <h2>Detailed Score Breakdown</h2>
-                <p className="scoreSectionIntro">
-                  This section explains how different parts of your resume are performing.
-                </p>
-
-                <div className="scoreBreakdownGrid">
-                  {detailedBreakdown.map((item, index) => (
-                    <div className="scoreBreakdownCard" key={index}>
-                      <div className="scoreBreakdownTop">
-                        <h3>{item.title}</h3>
-                        <span>{item.value}</span>
-                      </div>
-                      <p>{item.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="resumeScoreGrid">
-                <div className="glass panel">
-                  <h2>Missing Sections</h2>
-                  <p>{score.missing_sections || "No major missing sections."}</p>
-                </div>
-
-                <div className="glass panel">
-                  <h2>Weak Areas</h2>
-                  <p>{score.weak_areas || "No major weak areas detected."}</p>
-                </div>
-              </div>
-
-              <div className="glass panel">
-                <h2>Keyword Suggestions</h2>
-                <p>{score.keyword_suggestions || "Your keyword usage looks fine."}</p>
-              </div>
-
-              <div className="glass panel finalRecommendationPanel">
-                <h2>Final Recommendation</h2>
-                <p>{finalRecommendation}</p>
-              </div>
-
-              <div className="glass panel">
-                <h2>Last Updated</h2>
-                <p>
-                  {score.analyzed_at
-                    ? new Date(score.analyzed_at).toLocaleString()
-                    : "Latest saved score available"}
-                </p>
-              </div>
-            </>
-          ) : (
-            <div className="glass panel">
-              <h2>No Resume Score Yet</h2>
-              <p>
-                Save your resume, analyze it, or upload an existing PDF or DOCX resume
-                from the Resume Builder page to make the score visible here.
-              </p>
-            </div>
-          )}
-
-          {resume ? (
-            <div className="glass panel">
-              <div className="savedResumeHeader">
-                <div>
-                  <h2>Saved Resume</h2>
-                  <p className="savedResumeSubtext">
-                    This is the latest resume stored in your portal.
-                  </p>
-                </div>
-              </div>
-
-              <div className={`savedResumeCard template-${template}`}>
-                <SavedResumePreview resume={resume} template={template} />
-              </div>
-            </div>
-          ) : (
-            <div className="glass panel">
-              <h2>No Saved Resume</h2>
-              <p>Create and save your resume from the Resume Builder page.</p>
-            </div>
-          )}
-        </>
-      )}
+      <SavedResumePreview resume={resume} />
     </div>
   );
 }

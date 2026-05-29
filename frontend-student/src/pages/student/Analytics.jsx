@@ -20,6 +20,8 @@ export default function Analytics() {
   useEffect(() => {
     const loadAnalytics = async () => {
       try {
+        setError("");
+
         const res = await getStudentAnalytics();
 
         if (res?.success) {
@@ -40,13 +42,13 @@ export default function Analytics() {
   const trend = useMemo(() => data?.trend || [], [data]);
 
   const highestSkill = useMemo(() => {
-    return skills.length > 0
+    return skills.length
       ? [...skills].sort((a, b) => Number(b.score) - Number(a.score))[0]
       : null;
   }, [skills]);
 
   const lowestSkill = useMemo(() => {
-    return skills.length > 0
+    return skills.length
       ? [...skills].sort((a, b) => Number(a.score) - Number(b.score))[0]
       : null;
   }, [skills]);
@@ -67,7 +69,7 @@ export default function Analytics() {
   if (error) {
     return (
       <div className="analyticsPage">
-        <div className="analyticsStateCard">{error}</div>
+        <div className="analyticsStateCard error">{error}</div>
       </div>
     );
   }
@@ -123,7 +125,7 @@ export default function Analytics() {
         <div className="analyticsMiniCard">
           <span>Modules Tracked</span>
           <strong>{skills.length}</strong>
-          <p>Coding, aptitude, communication, interview, resume, and profile</p>
+          <p>Coding, aptitude, communication, interview, resume, and profile.</p>
         </div>
       </section>
 
@@ -136,7 +138,7 @@ export default function Analytics() {
         </div>
 
         <div className="analyticsMainChart">
-          <ResponsiveContainer width="100%" height={420}>
+          <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={trend}>
               <defs>
                 <linearGradient
@@ -180,7 +182,7 @@ export default function Analytics() {
           </div>
 
           <div className="analyticsChartBox">
-            <ResponsiveContainer width="100%" height={360}>
+            <ResponsiveContainer width="100%" height="100%">
               <BarChart data={skills} barCategoryGap={24}>
                 <CartesianGrid
                   strokeDasharray="4 4"
@@ -258,6 +260,12 @@ export default function Analytics() {
                   </td>
                 </tr>
               ))}
+
+              {!skills.length ? (
+                <tr>
+                  <td colSpan="3">No module data available.</td>
+                </tr>
+              ) : null}
             </tbody>
           </table>
         </div>

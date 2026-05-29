@@ -57,6 +57,7 @@ export default function AdminInterviewQuestions() {
 
   const handleEdit = (item) => {
     setEditingId(item.id);
+
     setForm({
       category: item.category,
       difficulty: item.difficulty,
@@ -64,6 +65,11 @@ export default function AdminInterviewQuestions() {
       expected_points: item.expected_points || "",
       sample_answer: item.sample_answer || "",
       status: item.status,
+    });
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
     });
   };
 
@@ -83,73 +89,59 @@ export default function AdminInterviewQuestions() {
       <div className="adminHero glass">
         <div>
           <p className="heroEyebrow">Admin • Interview Questions</p>
-          <h1>Manage mock interview question bank</h1>
+          <h1>Manage Mock Interview Question Bank</h1>
+          <p>
+            Add, update, and organize HR, technical, behavioral, situational,
+            and communication interview questions.
+          </p>
         </div>
       </div>
 
-      <div className="adminQuestionGrid">
-        <div className="glass panel">
-          <h2>{editingId ? "Edit Question" : "Add New Question"}</h2>
+      <div className="adminQuestionFormSection glass panel">
+        <div className="sectionTitleRow">
+          <div>
+            <h2>{editingId ? "Edit Question" : "Add New Question"}</h2>
+            <p>
+              Create interview questions with expected points and sample answers
+              for student interview preparation.
+            </p>
+          </div>
 
-          <form onSubmit={handleSubmit} className="adminQuestionForm">
-            <div className="formGrid two">
-              <label>
-                Category
-                <select
-                  name="category"
-                  value={form.category}
-                  onChange={handleChange}
-                >
-                  <option value="HR">HR</option>
-                  <option value="TECHNICAL">TECHNICAL</option>
-                  <option value="BEHAVIORAL">BEHAVIORAL</option>
-                  <option value="SITUATIONAL">SITUATIONAL</option>
-                  <option value="COMMUNICATION">COMMUNICATION</option>
-                </select>
-              </label>
+          {editingId ? (
+            <span className="editModeBadge">Editing Mode</span>
+          ) : (
+            <span className="editModeBadge create">New Question</span>
+          )}
+        </div>
 
-              <label>
-                Difficulty
-                <select
-                  name="difficulty"
-                  value={form.difficulty}
-                  onChange={handleChange}
-                >
-                  <option value="EASY">EASY</option>
-                  <option value="MEDIUM">MEDIUM</option>
-                  <option value="HARD">HARD</option>
-                </select>
-              </label>
-            </div>
-
+        <form onSubmit={handleSubmit} className="adminQuestionForm">
+          <div className="formGrid three">
             <label>
-              Question
-              <textarea
-                name="question_text"
-                rows="4"
-                value={form.question_text}
+              Category
+              <select
+                name="category"
+                value={form.category}
                 onChange={handleChange}
-              />
+              >
+                <option value="HR">HR</option>
+                <option value="TECHNICAL">TECHNICAL</option>
+                <option value="BEHAVIORAL">BEHAVIORAL</option>
+                <option value="SITUATIONAL">SITUATIONAL</option>
+                <option value="COMMUNICATION">COMMUNICATION</option>
+              </select>
             </label>
 
             <label>
-              Expected Points
-              <textarea
-                name="expected_points"
-                rows="3"
-                value={form.expected_points}
+              Difficulty
+              <select
+                name="difficulty"
+                value={form.difficulty}
                 onChange={handleChange}
-              />
-            </label>
-
-            <label>
-              Sample Answer
-              <textarea
-                name="sample_answer"
-                rows="4"
-                value={form.sample_answer}
-                onChange={handleChange}
-              />
+              >
+                <option value="EASY">EASY</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="HARD">HARD</option>
+              </select>
             </label>
 
             <label>
@@ -163,32 +155,77 @@ export default function AdminInterviewQuestions() {
                 <option value="INACTIVE">INACTIVE</option>
               </select>
             </label>
+          </div>
 
-            <div className="btnRow">
-              <button type="submit" className="primaryBtn">
-                {editingId ? "Update Question" : "Create Question"}
+          <label>
+            Question
+            <textarea
+              name="question_text"
+              rows="4"
+              value={form.question_text}
+              onChange={handleChange}
+              placeholder="Enter interview question..."
+              required
+            />
+          </label>
+
+          <div className="formGrid two">
+            <label>
+              Expected Points
+              <textarea
+                name="expected_points"
+                rows="4"
+                value={form.expected_points}
+                onChange={handleChange}
+                placeholder="Enter important points expected from student..."
+              />
+            </label>
+
+            <label>
+              Sample Answer
+              <textarea
+                name="sample_answer"
+                rows="4"
+                value={form.sample_answer}
+                onChange={handleChange}
+                placeholder="Enter sample answer for reference..."
+              />
+            </label>
+          </div>
+
+          <div className="btnRow">
+            <button type="submit" className="primaryBtn">
+              {editingId ? "Update Question" : "Create Question"}
+            </button>
+
+            {editingId ? (
+              <button
+                type="button"
+                className="secondaryBtn"
+                onClick={() => {
+                  setEditingId(null);
+                  setForm(initialForm);
+                }}
+              >
+                Cancel Edit
               </button>
+            ) : null}
+          </div>
+        </form>
+      </div>
 
-              {editingId ? (
-                <button
-                  type="button"
-                  className="secondaryBtn"
-                  onClick={() => {
-                    setEditingId(null);
-                    setForm(initialForm);
-                  }}
-                >
-                  Cancel Edit
-                </button>
-              ) : null}
-            </div>
-          </form>
+      <div className="adminQuestionsSection glass panel">
+        <div className="sectionTitleRow">
+          <div>
+            <h2>All Questions</h2>
+            <p>
+              Total questions: <strong>{questions.length}</strong>
+            </p>
+          </div>
         </div>
 
-        <div className="glass panel">
-          <h2>All Questions</h2>
-
-          <div className="questionListAdmin">
+        {questions.length ? (
+          <div className="questionListAdmin fivePerRow">
             {questions.map((item) => (
               <div key={item.id} className="adminQuestionCard">
                 <div className="badgeRow">
@@ -198,16 +235,20 @@ export default function AdminInterviewQuestions() {
                 </div>
 
                 <h3>{item.question_text}</h3>
+
                 <p>{item.expected_points || "No expected points added."}</p>
 
                 <div className="btnRow">
                   <button
+                    type="button"
                     className="secondaryBtn"
                     onClick={() => handleEdit(item)}
                   >
                     Edit
                   </button>
+
                   <button
+                    type="button"
                     className="dangerBtn"
                     onClick={() => handleDelete(item.id)}
                   >
@@ -216,12 +257,10 @@ export default function AdminInterviewQuestions() {
                 </div>
               </div>
             ))}
-
-            {!questions.length ? (
-              <div className="emptyCard">No questions added yet.</div>
-            ) : null}
           </div>
-        </div>
+        ) : (
+          <div className="emptyCard">No questions added yet.</div>
+        )}
       </div>
     </div>
   );

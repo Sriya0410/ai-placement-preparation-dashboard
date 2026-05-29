@@ -9,7 +9,7 @@
   color: #eef2ff;
 }
 
-.adminHero {
+.interviewPerformanceHero {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -22,6 +22,13 @@
   border-radius: 28px;
   padding: 28px;
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+}
+
+.interviewPerformanceHero h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.15;
+  color: #ffffff;
 }
 
 .adminHeroText {
@@ -49,6 +56,19 @@
 .adminStatCard {
   padding: 20px;
   border-radius: 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.adminStatCard::after {
+  content: "";
+  position: absolute;
+  right: -32px;
+  bottom: -42px;
+  width: 115px;
+  height: 115px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
 }
 
 .adminStatCard span {
@@ -56,6 +76,7 @@
   color: #cbd5e1;
   font-size: 13px;
   margin-bottom: 8px;
+  font-weight: 700;
 }
 
 .adminStatCard strong {
@@ -63,6 +84,8 @@
   color: #ffffff;
   font-size: 34px;
   line-height: 1;
+  position: relative;
+  z-index: 1;
 }
 
 .adminStatCard p {
@@ -70,6 +93,8 @@
   color: #94a3b8;
   line-height: 1.5;
   font-size: 14px;
+  position: relative;
+  z-index: 1;
 }
 
 .adminInterviewTabs {
@@ -122,6 +147,7 @@
 
 .adminChartBox {
   width: 100%;
+  height: 340px;
   min-height: 320px;
 }
 
@@ -199,15 +225,38 @@
   color: #cbd5e1;
 }
 
+.historyTableWrap {
+  overflow-x: auto;
+  border-radius: 18px;
+}
+
+.premiumTable {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+}
+
 .premiumTable th {
   color: #dbeafe;
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .premiumTable td {
   color: #e5e7eb;
+}
+
+.premiumTable th,
+.premiumTable td {
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.premiumTable tr:hover td {
+  background: rgba(255, 255, 255, 0.035);
 }
 
 .adminInterviewQuestionsPage select,
@@ -228,7 +277,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .adminHero {
+  .interviewPerformanceHero {
     align-items: flex-start;
     flex-direction: column;
   }
@@ -244,17 +293,21 @@
     grid-template-columns: 1fr;
   }
 
-  .adminHero {
+  .interviewPerformanceHero {
     border-radius: 22px;
     padding: 22px;
   }
 
-  .adminHero h1 {
+  .interviewPerformanceHero h1 {
     font-size: 26px;
   }
 
   .attentionItem {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .adminInterviewTabs button {
+    width: 100%;
   }
 }

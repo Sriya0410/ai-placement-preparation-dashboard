@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { getAdminProblems } from "../services/adminProblemService";
 import "../styles/admin-problems.css";
@@ -6,6 +6,7 @@ import "../styles/admin-problems.css";
 export default function AdminProblems() {
   const [problems, setProblems] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [searchText, setSearchText] = useState("");
 
   useEffect(() => {
     loadProblems();
@@ -31,10 +32,36 @@ export default function AdminProblems() {
 
   const getDifficultyClass = (difficulty) => {
     const value = String(difficulty || "").toLowerCase();
+
     if (value === "easy") return "easy";
     if (value === "medium") return "medium";
     if (value === "hard") return "hard";
+
     return "";
+  };
+
+  const filteredProblems = useMemo(() => {
+    const search = searchText.trim().toLowerCase();
+
+    if (!search) return problems;
+
+    return problems.filter((problem) => {
+      const title = String(problem.title || "").toLowerCase();
+      const category = String(problem.category_name || "").toLowerCase();
+      const difficulty = String(problem.difficulty || "").toLowerCase();
+      const description = String(problem.description || "").toLowerCase();
+
+      return (
+        title.includes(search) ||
+        category.includes(search) ||
+        difficulty.includes(search) ||
+        description.includes(search)
+      );
+    });
+  }, [problems, searchText]);
+
+  const handleClearSearch = () => {
+    setSearchText("");
   };
 
   return (
@@ -53,23 +80,51 @@ export default function AdminProblems() {
           <Link to="/admin/problems/create" className="adminPrimaryBtn">
             + Add Problem
           </Link>
+
           <Link to="/admin/dashboard" className="adminSecondaryBtn">
             Back to Dashboard
           </Link>
         </div>
       </div>
 
+      <div className="adminProblemsToolbar">
+        <div className="adminSearchBox">
+          <input
+            type="text"
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+            placeholder="Search by title, category, difficulty, or description..."
+          />
+
+          {searchText ? (
+            <button type="button" onClick={handleClearSearch}>
+              Clear
+            </button>
+          ) : null}
+        </div>
+
+        <div className="adminProblemCount">
+          Showing <strong>{filteredProblems.length}</strong> of{" "}
+          <strong>{problems.length}</strong> problems
+        </div>
+      </div>
+
       {loading ? (
         <div className="adminProblemEmpty">Loading problems...</div>
-      ) : problems.length === 0 ? (
-        <div className="adminProblemEmpty">No problems found.</div>
+      ) : filteredProblems.length === 0 ? (
+        <div className="adminProblemEmpty">
+          {searchText
+            ? "No problems matched your search."
+            : "No problems found."}
+        </div>
       ) : (
         <div className="adminProblemGrid">
-          {problems.map((problem) => (
+          {filteredProblems.map((problem) => (
             <div className="adminProblemCard" key={problem.id}>
               <div className="adminProblemTop">
                 <div>
                   <h3>{problem.title}</h3>
+
                   <p className="adminProblemMeta">
                     {problem.category_name || "General"}
                   </p>
@@ -108,8 +163,6 @@ export default function AdminProblems() {
                 >
                   Test Cases
                 </Link>
-
-                
               </div>
             </div>
           ))}

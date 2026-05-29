@@ -23,7 +23,7 @@ export default function AdminLayout({ children }) {
       return "Interview Questions";
     }
     if (location.pathname === "/admin/interview-results") {
-      return "Interview Results";
+      return "Interview Performance";
     }
     if (location.pathname === "/admin/resumes") {
       return "Resume Reviews";

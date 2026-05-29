@@ -153,7 +153,8 @@ const buildModule = (name, current) => {
     priority: getPriority(gap),
     meaning: getMeaning(name, currentScore, target, gap),
     recommendation: getRecommendation(name, gap),
-    progress: target > 0 ? Math.min(Math.round((currentScore / target) * 100), 100) : 0,
+    progress:
+      target > 0 ? Math.min(Math.round((currentScore / target) * 100), 100) : 0,
   };
 };
 
@@ -372,9 +373,9 @@ exports.getAdminSkillGap = async (req, res) => {
 
     const [students] = await db.query(
       `
-      SELECT id, name, email, branch
+      SELECT id, name, email, branch, role
       FROM users
-      WHERE role = 'student' OR role = 'STUDENT'
+      WHERE role IN ('STUDENT', 'student', 'Student', 'USER', 'user')
       ORDER BY id DESC
       `
     );
@@ -389,6 +390,7 @@ exports.getAdminSkillGap = async (req, res) => {
     };
 
     const criticalList = [];
+    const studentReports = [];
 
     for (const student of students) {
       const payload = await buildSkillGapPayload(student.id);
@@ -402,16 +404,37 @@ exports.getAdminSkillGap = async (req, res) => {
       const weakestArea =
         payload.weakAreas.length > 0 ? payload.weakAreas[0] : null;
 
+      const report = {
+        id: student.id,
+        name: student.name || "Student",
+        email: student.email || "N/A",
+        department: student.branch || "Unknown",
+        role: student.role,
+        readinessScore: payload.readinessScore,
+        readinessLevel: payload.readinessLevel,
+        topFocus: payload.topFocus,
+        weakestArea: weakestArea?.name || "No major gap",
+        gap: weakestArea?.gap || 0,
+        priority: weakestArea?.priority || "Low",
+        modules: payload.modules,
+        weakAreas: payload.weakAreas,
+        strongAreas: payload.strongAreas,
+        criticalAreas: payload.criticalAreas,
+      };
+
+      studentReports.push(report);
+
       if (weakestArea && weakestArea.gap >= 15) {
         criticalList.push({
           id: student.id,
-          name: student.name,
-          email: student.email,
+          name: student.name || "Student",
+          email: student.email || "N/A",
           department: student.branch || "Unknown",
           weakestArea: weakestArea.name,
           gap: weakestArea.gap,
           priority: weakestArea.priority,
           readinessScore: payload.readinessScore,
+          readinessLevel: payload.readinessLevel,
         });
       }
     }
@@ -435,7 +458,8 @@ exports.getAdminSkillGap = async (req, res) => {
         criticalStudents: criticalList.length,
         mostWeakSkill,
         moduleStats: moduleStatsArray,
-        criticalList: criticalList.slice(0, 10),
+        criticalList: criticalList.slice(0, 20),
+        studentReports,
       },
     });
   } catch (error) {

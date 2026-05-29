@@ -312,3 +312,79 @@
   color: #ffffff;
   transform: translateX(-3px);
 }
+
+/* ===== FILTER INPUTS & DROPDOWNS FIX ===== */
+.problemsFilterBar input,
+.problemsFilterBar select {
+  min-width: 220px;
+  height: 48px;
+  padding: 0 44px 0 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  background-color: #172554;
+  color: #f8fafc;
+  outline: none;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 28px rgba(0, 0, 0, 0.18);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.problemsFilterBar input::placeholder {
+  color: #a8b8d8;
+}
+
+/* Select dropdown arrow + appearance */
+.problemsFilterBar select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background-image:
+    linear-gradient(45deg, transparent 50%, #dbeafe 50%),
+    linear-gradient(135deg, #dbeafe 50%, transparent 50%);
+  background-position:
+    calc(100% - 22px) 20px,
+    calc(100% - 16px) 20px;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* Dropdown options color fix */
+.problemsFilterBar select option {
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Hover */
+.problemsFilterBar input:hover,
+.problemsFilterBar select:hover {
+  border-color: rgba(147, 197, 253, 0.75);
+  background-color: #1e3a8a;
+}
+
+/* Focus */
+.problemsFilterBar input:focus,
+.problemsFilterBar select:focus {
+  border-color: #60a5fa;
+  background-color: #172554;
+  box-shadow:
+    0 0 0 4px rgba(59, 130, 246, 0.18),
+    0 12px 30px rgba(0, 0, 0, 0.24);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .problemsFilterBar input,
+  .problemsFilterBar select,
+  .problemsFilterBar button {
+    width: 100%;
+    min-width: 100%;
+  }
+}
+

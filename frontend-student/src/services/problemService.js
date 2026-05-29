@@ -10,8 +10,8 @@ export const getProblemCategories = async () => {
   return res.data;
 };
 
-export const getProblemById = async (id) => {
-  const res = await API.get(`/problems/${id}`);
+export const getProblemById = async (id, params = {}) => {
+  const res = await API.get(`/problems/${id}`, { params });
   return res.data;
 };
 

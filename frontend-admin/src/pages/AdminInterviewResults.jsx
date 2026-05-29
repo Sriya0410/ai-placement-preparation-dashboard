@@ -50,7 +50,7 @@ const getStatusClass = (score) => {
 
 const getModeLabel = (mode) => {
   if (!mode) return "Unknown";
-  return String(mode).replace("_", " ");
+  return String(mode).replaceAll("_", " ");
 };
 
 export default function AdminInterviewResults() {
@@ -73,10 +73,10 @@ export default function AdminInterviewResults() {
       setCommunicationResults(commRes.data?.data || []);
       setMockResults(mockRes.data?.data || []);
     } catch (error) {
-      console.error("Admin interview results load error:", error);
+      console.error("Admin interview performance load error:", error);
       setMessage(
         error?.response?.data?.message ||
-          "Failed to load interview performance results"
+          "Failed to load interview performance reports"
       );
     } finally {
       setLoading(false);
@@ -254,9 +254,9 @@ export default function AdminInterviewResults() {
         id: `comm-${item.id}`,
         name: item.name,
         email: item.email,
-        type: "Communication",
+        type: "Communication Practice",
         score: safeNumber(item.overall_score),
-        area: item.topic || "Communication Practice",
+        area: item.topic || "Speaking Practice",
       }));
 
     const mockWeak = completedMockResults
@@ -267,7 +267,7 @@ export default function AdminInterviewResults() {
         email: item.email,
         type: "Mock Interview",
         score: safeNumber(item.overall_score),
-        area: item.mode || "Interview",
+        area: getModeLabel(item.mode),
       }));
 
     return [...communicationWeak, ...mockWeak]
@@ -277,13 +277,14 @@ export default function AdminInterviewResults() {
 
   return (
     <div className="adminInterviewResultsPage">
-      <section className="adminHero glass">
+      <section className="interviewPerformanceHero glass">
         <div>
-          <p className="heroEyebrow">Admin • Performance Analysis</p>
-          <h1>Interview & Communication Results Dashboard</h1>
+          <p className="heroEyebrow">Admin • Interview Performance</p>
+          <h1>Interview Performance Dashboard</h1>
           <p className="adminHeroText">
-            Review student communication practice, mock interview performance,
-            score trends, weak students, and overall interview readiness.
+            Review student communication practice, mock interview scores,
+            performance trends, weak performers, and interview readiness from
+            one focused dashboard.
           </p>
         </div>
 
@@ -295,32 +296,32 @@ export default function AdminInterviewResults() {
       {message ? <div className="adminResultMessage">{message}</div> : null}
 
       {loading ? (
-        <div className="glass panel">Loading interview results...</div>
+        <div className="glass panel">Loading interview performance reports...</div>
       ) : (
         <>
           <section className="adminInterviewStatGrid">
             <div className="adminStatCard glass">
               <span>Communication Attempts</span>
               <strong>{analytics.totalCommunicationAttempts}</strong>
-              <p>Student speaking practice records</p>
+              <p>Speaking practice records submitted by students.</p>
             </div>
 
             <div className="adminStatCard glass">
               <span>Mock Interviews</span>
               <strong>{analytics.totalMockInterviews}</strong>
-              <p>Total mock interview attempts</p>
+              <p>Total mock interview attempts started by students.</p>
             </div>
 
             <div className="adminStatCard glass">
               <span>Avg Communication</span>
               <strong>{analytics.avgCommunicationPractice}%</strong>
-              <p>Average communication practice score</p>
+              <p>Average score from communication practice attempts.</p>
             </div>
 
             <div className="adminStatCard glass">
               <span>Avg Mock Score</span>
               <strong>{analytics.avgMockInterview}%</strong>
-              <p>Average completed interview score</p>
+              <p>Average score from completed mock interviews.</p>
             </div>
           </section>
 
@@ -330,7 +331,7 @@ export default function AdminInterviewResults() {
               className={activeTab === "overview" ? "active" : ""}
               onClick={() => setActiveTab("overview")}
             >
-              Performance Analysis
+              Performance Overview
             </button>
 
             <button
@@ -338,7 +339,7 @@ export default function AdminInterviewResults() {
               className={activeTab === "communication" ? "active" : ""}
               onClick={() => setActiveTab("communication")}
             >
-              Communication Results
+              Communication Reports
             </button>
 
             <button
@@ -346,7 +347,7 @@ export default function AdminInterviewResults() {
               className={activeTab === "mock" ? "active" : ""}
               onClick={() => setActiveTab("mock")}
             >
-              Mock Interview Results
+              Mock Interview Reports
             </button>
           </section>
 
@@ -356,11 +357,14 @@ export default function AdminInterviewResults() {
                 <div className="glass panel">
                   <div className="panelHeader">
                     <h2>Average Performance Overview</h2>
-                    <p>Overall comparison of interview-related scores.</p>
+                    <p>
+                      Overall comparison of communication, confidence, technical,
+                      and mock interview performance.
+                    </p>
                   </div>
 
                   <div className="adminChartBox">
-                    <ResponsiveContainer width="100%" height={340}>
+                    <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={overviewChartData}>
                         <CartesianGrid
                           strokeDasharray="4 4"
@@ -382,11 +386,14 @@ export default function AdminInterviewResults() {
                 <div className="glass panel">
                   <div className="panelHeader">
                     <h2>Attempt Distribution</h2>
-                    <p>Communication attempts vs completed mock interviews.</p>
+                    <p>
+                      Communication practice attempts compared with completed
+                      mock interviews.
+                    </p>
                   </div>
 
                   <div className="adminChartBox">
-                    <ResponsiveContainer width="100%" height={340}>
+                    <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Pie
                           data={attemptDistributionData}
@@ -414,11 +421,14 @@ export default function AdminInterviewResults() {
                 <div className="glass panel">
                   <div className="panelHeader">
                     <h2>Communication Performance Trend</h2>
-                    <p>Latest communication practice score movement.</p>
+                    <p>
+                      Latest communication practice trend based on overall,
+                      confidence, and clarity scores.
+                    </p>
                   </div>
 
                   <div className="adminChartBox">
-                    <ResponsiveContainer width="100%" height={330}>
+                    <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={communicationTrendData}>
                         <CartesianGrid
                           strokeDasharray="4 4"
@@ -453,11 +463,14 @@ export default function AdminInterviewResults() {
                 <div className="glass panel">
                   <div className="panelHeader">
                     <h2>Mock Interview Performance Trend</h2>
-                    <p>Latest mock interview score movement.</p>
+                    <p>
+                      Latest mock interview trend based on overall,
+                      communication, and technical scores.
+                    </p>
                   </div>
 
                   <div className="adminChartBox">
-                    <ResponsiveContainer width="100%" height={330}>
+                    <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={mockTrendData}>
                         <CartesianGrid
                           strokeDasharray="4 4"
@@ -494,11 +507,13 @@ export default function AdminInterviewResults() {
                 <div className="glass panel">
                   <div className="panelHeader">
                     <h2>Mode-wise Mock Interview Performance</h2>
-                    <p>Average score by HR, Technical, and Mixed interviews.</p>
+                    <p>
+                      Average score by HR, technical, and mixed interview modes.
+                    </p>
                   </div>
 
                   <div className="adminChartBox">
-                    <ResponsiveContainer width="100%" height={330}>
+                    <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={mockModeChartData}>
                         <CartesianGrid
                           strokeDasharray="4 4"
@@ -520,7 +535,9 @@ export default function AdminInterviewResults() {
                 <div className="glass panel">
                   <div className="panelHeader">
                     <h2>Students Needing Attention</h2>
-                    <p>Students with lowest scores across both sections.</p>
+                    <p>
+                      Students with low communication or mock interview scores.
+                    </p>
                   </div>
 
                   <div className="attentionList">
@@ -554,8 +571,11 @@ export default function AdminInterviewResults() {
           {activeTab === "communication" ? (
             <section className="glass panel">
               <div className="panelHeader">
-                <h2>Communication Results</h2>
-                <p>Detailed speaking practice performance records.</p>
+                <h2>Communication Reports</h2>
+                <p>
+                  Student speaking practice records with confidence and clarity
+                  scores.
+                </p>
               </div>
 
               <div className="historyTableWrap">
@@ -597,7 +617,7 @@ export default function AdminInterviewResults() {
                       ))
                     ) : (
                       <tr>
-                        <td colSpan="8">No communication attempts found</td>
+                        <td colSpan="8">No communication reports found.</td>
                       </tr>
                     )}
                   </tbody>
@@ -609,8 +629,11 @@ export default function AdminInterviewResults() {
           {activeTab === "mock" ? (
             <section className="glass panel">
               <div className="panelHeader">
-                <h2>Mock Interview Results</h2>
-                <p>Detailed mock interview score records.</p>
+                <h2>Mock Interview Reports</h2>
+                <p>
+                  Student mock interview records with communication, technical,
+                  and problem-solving scores.
+                </p>
               </div>
 
               <div className="historyTableWrap">
@@ -635,7 +658,7 @@ export default function AdminInterviewResults() {
                         <tr key={item.id}>
                           <td>{item.name || "--"}</td>
                           <td>{item.email || "--"}</td>
-                          <td>{item.mode || "--"}</td>
+                          <td>{getModeLabel(item.mode)}</td>
                           <td>{safeNumber(item.overall_score)}%</td>
                           <td>{safeNumber(item.communication_score)}%</td>
                           <td>{safeNumber(item.technical_score)}%</td>
@@ -664,7 +687,7 @@ export default function AdminInterviewResults() {
                       ))
                     ) : (
                       <tr>
-                        <td colSpan="9">No mock interview attempts found</td>
+                        <td colSpan="9">No mock interview reports found.</td>
                       </tr>
                     )}
                   </tbody>
