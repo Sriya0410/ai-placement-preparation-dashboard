@@ -64,15 +64,15 @@ function AdminProtectedRoute() {
 export default function AppRoutes() {
   return (
     <Routes>
-      {/* Landing page should open first */}
+      {/* Public landing page */}
       <Route path="/" element={<AdminLanding />} />
       <Route path="/admin" element={<AdminLanding />} />
 
-      {/* Login routes */}
+      {/* Public login page */}
       <Route path="/login" element={<Navigate to="/admin/login" replace />} />
       <Route path="/admin/login" element={<AdminLogin />} />
 
-      {/* Protected admin routes */}
+      {/* Protected admin pages */}
       <Route path="/admin" element={<AdminProtectedRoute />}>
         <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="analytics" element={<AdminAnalytics />} />
@@ -125,7 +125,7 @@ export default function AppRoutes() {
         />
       </Route>
 
-      {/* Old direct routes redirect to admin protected routes */}
+      {/* Old direct routes redirect to protected admin routes */}
       <Route
         path="/dashboard"
         element={<Navigate to="/admin/dashboard" replace />}
@@ -203,7 +203,7 @@ export default function AppRoutes() {
         element={<Navigate to="/admin/aptitude-submissions" replace />}
       />
 
-      {/* Unknown routes go to landing page */}
+      {/* Any wrong URL should go to landing page */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
