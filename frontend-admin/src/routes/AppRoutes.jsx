@@ -1,70 +1,12 @@
-import React from "react";
-import { Routes, Route, Navigate, Outlet, useLocation } from "react-router-dom";
-
-import AdminLanding from "../pages/AdminLanding";
-import AdminLogin from "../pages/AdminLogin";
-import AdminDashboard from "../pages/AdminDashboard";
-import AdminAnalytics from "../pages/AdminAnalytics";
-
-import AdminProblems from "../pages/AdminProblems";
-import AdminProblemCreate from "../pages/AdminProblemCreate";
-import AdminEditProblem from "../pages/AdminEditProblem";
-import AdminProblemTestCases from "../pages/AdminProblemTestCases";
-import AdminCodeSubmissions from "../pages/AdminCodeSubmissions";
-import AdminCodeSubmissionView from "../pages/AdminCodeSubmissionView";
-
-import AdminInterviewQuestions from "../pages/AdminInterviewQuestions";
-import AdminInterviewResults from "../pages/AdminInterviewResults";
-import AdminCommunicationSubmissions from "../pages/AdminCommunicationSubmissions";
-import AdminMockInterviewSubmissions from "../pages/AdminMockInterviewSubmissions";
-
-import AdminResumes from "../pages/AdminResumes";
-import AdminResumeAnalytics from "../pages/AdminResumeAnalytics";
-import AdminResumeView from "../pages/AdminResumeView";
-
-import AdminAptitude from "../pages/AdminAptitude";
-import AdminAptitudeSubmissions from "../pages/AdminAptitudeSubmissions";
-import AdminAptitudeSubmissionView from "../pages/AdminAptitudeSubmissionView";
-
-import AdminSkillGap from "../pages/AdminSkillGap";
-
-import AdminLayout from "../layouts/AdminLayout";
-
-function AdminProtectedRoute() {
-  const location = useLocation();
-
-  const token =
-    localStorage.getItem("admin_token") || localStorage.getItem("token");
-
-  let user = null;
-
-  try {
-    user = JSON.parse(localStorage.getItem("user") || "null");
-  } catch {
-    user = null;
-  }
-
-  const role = String(user?.role || "").toLowerCase();
-
-  if (!token) {
-    return <Navigate to="/admin/login" state={{ from: location }} replace />;
-  }
-
-  if (!user || role !== "admin") {
-    return <Navigate to="/admin/login" state={{ from: location }} replace />;
-  }
-
-  return (
-    <AdminLayout>
-      <Outlet />
-    </AdminLayout>
-  );
-}
-
 export default function AppRoutes() {
   return (
     <Routes>
+      {/* Landing pages */}
+      <Route path="/" element={<AdminLanding />} />
       <Route path="/admin" element={<AdminLanding />} />
+
+      {/* Login pages */}
+      <Route path="/login" element={<AdminLogin />} />
       <Route path="/admin/login" element={<AdminLogin />} />
 
       <Route path="/admin" element={<AdminProtectedRoute />}>
@@ -198,14 +140,8 @@ export default function AppRoutes() {
         element={<Navigate to="/admin/aptitude-submissions" replace />}
       />
 
-      <Route path="*" element={<Navigate to="/admin" replace />} />
+      {/* Unknown route should go to landing page */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
-}
-
-function NavigateToAdminResume() {
-  const location = useLocation();
-  const resumeId = location.pathname.split("/").filter(Boolean).pop();
-
-  return <Navigate to={`/admin/resume/${resumeId}`} replace />;
 }
