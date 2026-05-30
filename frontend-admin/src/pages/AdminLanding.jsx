@@ -1,16 +1,19 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/admin-landing.css";
 
 const AdminLanding = () => {
   const [currentFeature, setCurrentFeature] = useState(0);
 
-  const features = [
-    "📊 Real-time Student Analytics",
-    "🧠 AI Readiness Monitoring",
-    "📈 Placement Performance Insights",
-    "🛡 Secure Admin Control Panel",
-  ];
+  const features = useMemo(
+    () => [
+      "📊 Real-time Student Analytics",
+      "🧠 AI Readiness Monitoring",
+      "📈 Placement Performance Insights",
+      "🛡 Secure Admin Control Panel",
+    ],
+    []
+  );
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -48,7 +51,9 @@ const AdminLanding = () => {
 
           <div className="admin-buttons">
             <Link to="/admin/login">
-              <button className="admin-btn-primary">Admin Login</button>
+              <button type="button" className="admin-btn-primary">
+                Admin Login
+              </button>
             </Link>
           </div>
         </div>
